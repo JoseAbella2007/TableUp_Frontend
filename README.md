@@ -1,19 +1,49 @@
-# React + Vite
+TableUp - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend del sistema de gestión de reservas de mesas para restaurantes TableUp.
 
-Currently, two official plugins are available:
+Estructura del proyecto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+El proyecto está desarrollado con React y Vite, utilizando una estructura modular para facilitar el mantenimiento y la organización del código.
 
-## React Compiler
+Organización de carpetas
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+components/: componentes reutilizables de la interfaz.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+pages/: páginas principales de la aplicación.
 
-## Expanding the ESLint configuration
+services/: servicios encargados de comunicarse con el backend.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+context/: contextos globales para compartir estados entre componentes.
+
+routes/: configuración de las rutas de navegación.
+
+Tecnologías utilizadas
+
+React
+
+Vite
+
+React Router DOM
+
+Tailwind CSS
+
+SweetAlert2
+
+Instalación y ejecución
+
+Instalar las dependencias:
+
+pnpm install
+
+Iniciar el servidor de desarrollo:
+
+pnpm run dev
+
+Variables de entorno
+
+Crear un archivo .env tomando como referencia .env.example y configurar las variables necesarias.
+
+Backend
+
+El frontend se comunica con el backend de TableUp para gestionar usuarios, mesas y reservas.
