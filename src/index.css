@@ -19,26 +19,30 @@
   --font-body: "Jost", "Helvetica Neue", Arial, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* Estilos base dentro de @layer base: así cualquier clase de Tailwind
+   (por ejemplo font-body en un h3) los puede reemplazar. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  margin: 0;
-  background: var(--color-fondo);
-  color: var(--color-tinta);
-  font-family: var(--font-body);
-  font-weight: 300;
-  line-height: 1.65;
-}
+  body {
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.65;
+  }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.05;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.05;
+  }
 }
 
 /* Botones del sitio. .btn = borde dorado que se rellena al pasar el mouse.
