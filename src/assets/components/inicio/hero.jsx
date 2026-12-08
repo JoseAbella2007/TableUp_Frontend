@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { RUTAS } from "../../routes/rutas";
 import Emblema from "./emblema";
+import Datos from "./datos";
 
 // Animación de entrada: cada elemento aparece subiendo, uno después del otro.
 const aparecer = (demora = 0) => ({
@@ -49,6 +50,7 @@ const Hero = () => {
           <Emblema />
         </div>
       </div>
+      <Datos />
     </section>
   );
 };
