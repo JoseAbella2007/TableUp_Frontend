@@ -40,3 +40,71 @@ h4 {
   font-weight: 400;
   line-height: 1.05;
 }
+
+/* Botones del sitio. .btn = borde dorado que se rellena al pasar el mouse.
+   .btn-solido = relleno dorado con brillo. Se usan junto con clases de Tailwind. */
+@layer components {
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 30px;
+    border: 1px solid var(--color-oro);
+    color: var(--color-oro-oscuro);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, var(--color-oro-claro), var(--color-oro-brillo));
+    transform: translateY(101%);
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn:hover {
+    color: var(--color-tinta);
+  }
+
+  .btn:hover::before {
+    transform: none;
+  }
+
+  .btn-solido {
+    color: var(--color-tinta);
+    background: linear-gradient(90deg, var(--color-oro-claro), var(--color-oro-brillo), var(--color-oro-claro));
+    background-size: 200% 100%;
+    animation: brillo 4s linear infinite;
+  }
+
+  .btn-solido::before {
+    display: none;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--color-oro-oscuro);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes brillo {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-solido {
+    animation: none;
+  }
+}
