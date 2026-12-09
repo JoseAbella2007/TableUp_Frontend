@@ -5,4 +5,5 @@ export const RUTAS = {
   GALERIA: "/galeria",
   NOSOTROS: "/quienes-somos",
   CONTACTO: "/contacto",
+  MIS_RESERVAS: "/mis-reservas",
 };
