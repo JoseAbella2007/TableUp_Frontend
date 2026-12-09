@@ -1,8 +1,15 @@
+
+import { Routes, Route } from "react-router-dom";
+
 import Home from "./assets/pages/home";
+import MisReservas from "./pages/MisReservas";
 
 function App() {
   return (
-    <Home />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/mis-reservas" element={<MisReservas />} />
+    </Routes>
   );
 }
 
