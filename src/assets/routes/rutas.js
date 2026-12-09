@@ -7,5 +7,9 @@ export const RUTAS = {
   CONTACTO: "/contacto",
   MIS_RESERVAS: "/mis-reservas",
   LOGIN: "/login",
+  REGISTRO: "/registro",
+  ADMIN: "/admin",
+  ADMIN_USUARIOS: "/admin/usuarios",
+  ADMIN_RESERVAS: "/admin/reservas",
   ADMIN_MESAS: "/admin/mesas",
 };
