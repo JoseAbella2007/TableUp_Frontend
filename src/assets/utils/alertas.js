@@ -25,6 +25,18 @@ export const avisoExito = (titulo) =>
     timerProgressBar: true,
   });
 
+export const avisoAdvertencia = (titulo) =>
+  Swal.fire({
+    ...estilo,
+    toast: true,
+    position: "top-end",
+    icon: "warning",
+    title: titulo,
+    showConfirmButton: false,
+    timer: 3500,
+    timerProgressBar: true,
+  });
+
 // Devuelve true si la persona confirma.
 export const confirmar = async ({ titulo, texto, boton }) => {
   const respuesta = await Swal.fire({
