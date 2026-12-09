@@ -1,5 +1,5 @@
 import axios from "axios";
-import { obtenerToken, cerrarSesion } from "./sesion";
+import { obtenerToken, borrarSesion } from "./sesion";
 import { RUTAS } from "../routes/rutas";
 
 const api = axios.create({
@@ -14,12 +14,13 @@ api.interceptors.request.use((config) => {
 });
 
 // Después de cada respuesta: un 401 con sesión iniciada significa que el token
-// venció o no es válido → se cierra la sesión y se manda al login.
+// venció o no es válido → se borra la sesión y se manda al login
+// (la página se recarga, así el contexto de sesión arranca limpio).
 api.interceptors.response.use(
   (respuesta) => respuesta,
   (error) => {
     if (error.response?.status === 401 && obtenerToken()) {
-      cerrarSesion();
+      borrarSesion();
       window.location.assign(`${RUTAS.LOGIN}?sesion=expirada`);
     }
     return Promise.reject(error);
