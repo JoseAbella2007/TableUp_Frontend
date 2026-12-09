@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { RUTAS } from "../routes/rutas";
+// Importar api.js acá activa sus interceptores (token y 401) desde que arranca la app.
+import "../service/api";
 import { ROLES, obtenerToken, obtenerUsuario, guardarSesion, borrarSesion, tiempoRestante } from "../service/sesion";
 
 const AuthContext = createContext(null);
