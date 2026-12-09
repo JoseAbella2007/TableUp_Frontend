@@ -3,9 +3,14 @@
 /* Identidad de Ónix: cada variable de @theme genera clases de Tailwind.
    Ej: --color-oro → bg-oro, text-oro, border-oro · --font-display → font-display */
 @theme {
-  --color-fondo: #ffffff;
+  --color-fondo: #efe8da; /* arena: fondo de las secciones claras */
   --color-marfil: #f7f4ee;
-  --color-card: #fbf9f5;
+  --color-card: #f7f4ee;
+  --color-onix: #0f1412; /* verde-negro: fondo de las secciones oscuras */
+  --color-onix-claro: #161d1a;
+  --color-arena: #efe8da;
+  --color-niebla: #a39c8e;
+  --color-sobre-oro: #1b1a17; /* texto sobre los botones dorados (no cambia con el tema) */
   --color-tinta: #1b1a17;
   --color-suave: #6f6a60;
   --color-oro: #a8843a;
@@ -43,6 +48,18 @@
     font-weight: 400;
     line-height: 1.05;
   }
+
+  /* Tema oscuro para una sección: redefine los colores solo adentro de ella.
+     Así text-tinta, text-suave, text-oro-oscuro, bg-fondo y .btn se adaptan solos. */
+  .tema-oscuro {
+    --color-fondo: var(--color-onix);
+    --color-card: var(--color-onix-claro);
+    --color-tinta: var(--color-arena);
+    --color-suave: var(--color-niebla);
+    --color-oro-oscuro: var(--color-oro-claro);
+    background-color: var(--color-fondo);
+    color: var(--color-tinta);
+  }
 }
 
 /* Botones del sitio. .btn = borde dorado que se rellena al pasar el mouse.
@@ -77,7 +94,7 @@
   }
 
   .btn:hover {
-    color: var(--color-tinta);
+    color: var(--color-sobre-oro);
   }
 
   .btn:hover::before {
@@ -85,7 +102,7 @@
   }
 
   .btn-solido {
-    color: var(--color-tinta);
+    color: var(--color-sobre-oro);
     background: linear-gradient(90deg, var(--color-oro-claro), var(--color-oro-brillo), var(--color-oro-claro));
     background-size: 200% 100%;
     animation: brillo 4s linear infinite;

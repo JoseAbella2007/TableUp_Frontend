@@ -13,7 +13,7 @@ const LINKS = [
 
 const Footer = () => {
   return (
-    <footer className="border-t border-oro/30 px-4 pt-14 pb-8">
+    <footer className="tema-oscuro border-t border-oro/40 bg-vino px-4 pt-14 pb-8 [--color-oro:var(--color-oro-claro)] [--color-suave:#e2d3c4]">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <Link to={RUTAS.INICIO} className="inline-flex items-center gap-3" aria-label="Ónix, ir al inicio">

@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { RUTAS } from "../../routes/rutas";
 import Emblema from "./emblema";
 import Datos from "./datos";
+import FondoHero from "./fondo-hero";
+import { hayCloudinary } from "../../data/medios";
 
 // Animación de entrada: cada elemento aparece subiendo, uno después del otro.
 const aparecer = (demora = 0) => ({
@@ -15,9 +17,11 @@ const Hero = () => {
   return (
     <section
       id="inicio"
-      className="overflow-hidden bg-[radial-gradient(ellipse_at_70%_30%,#f1ebdd_0,transparent_55%),radial-gradient(ellipse_at_10%_90%,#faf6ec_0,transparent_50%)] px-4 pt-11 pb-18 lg:pt-21"
+      className="tema-oscuro relative overflow-hidden bg-[radial-gradient(ellipse_at_70%_30%,rgba(168,132,58,.16)_0,transparent_55%),radial-gradient(ellipse_at_10%_90%,rgba(168,132,58,.08)_0,transparent_50%)] px-4 pt-11 pb-18 lg:pt-21"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.25fr_0.75fr]">
+      <FondoHero />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.25fr_0.75fr]">
         <div>
           <motion.p {...aparecer(0)} className="mb-5 flex items-center gap-2.5 text-oro-oscuro">
             <span aria-hidden="true">★ ★</span>
@@ -45,12 +49,17 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        {/* En celular el emblema va arriba del texto (order-first). */}
-        <div className="order-first lg:order-none">
-          <Emblema />
-        </div>
+        {/* Sin video, el emblema ocupa la derecha. En celular va arriba del texto (order-first). */}
+        {!hayCloudinary && (
+          <div className="order-first lg:order-none">
+            <Emblema />
+          </div>
+        )}
       </div>
-      <Datos />
+
+      <div className="relative">
+        <Datos />
+      </div>
     </section>
   );
 };

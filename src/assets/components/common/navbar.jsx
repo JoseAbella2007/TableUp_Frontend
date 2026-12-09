@@ -27,7 +27,7 @@ const Navbar = () => {
   const cerrarMenu = () => setAbierto(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-oro/30 bg-white/80 backdrop-blur-md">
+    <header className="tema-oscuro sticky top-0 z-50 border-b border-oro/30 bg-onix/90 backdrop-blur-md">
       <nav
         className="mx-auto flex h-19 max-w-6xl items-center justify-between gap-5 px-4"
         aria-label="Principal"

@@ -16,7 +16,7 @@ const Franja = () => {
   const repetidas = [...FRASES, ...FRASES];
 
   return (
-    <div className="overflow-hidden border-y border-oro/30 bg-marfil py-5" aria-hidden="true">
+    <div className="overflow-hidden border-y border-oro/30 bg-oro-brillo py-5" aria-hidden="true">
       <motion.div
         className="flex w-max"
         animate={sinMovimiento ? undefined : { x: ["0%", "-50%"] }}

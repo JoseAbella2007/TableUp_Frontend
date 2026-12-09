@@ -7,7 +7,7 @@ import { RESTAURANTE, MAPA_EMBED, MAPA_LINK } from "../../data/restaurante";
 // Horarios y ubicación del restaurante, con mapa y llamado a reservar.
 const Ubicacion = () => {
   return (
-    <section id="ubicacion" className="scroll-mt-19 bg-marfil px-4 py-19 lg:py-26">
+    <section id="ubicacion" className="tema-oscuro scroll-mt-19 px-4 py-19 lg:py-26">
       <div className="mx-auto max-w-6xl">
         <Encabezado etiqueta="Visitanos" titulo="Te esperamos," destacado="sin apuro." />
 
