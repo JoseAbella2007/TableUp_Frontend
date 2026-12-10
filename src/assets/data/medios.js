@@ -14,6 +14,13 @@ export const urlImagen = (id, ancho = 1600) => `${BASE}/image/upload/f_auto,q_au
 export const srcSetImagen = (id, anchos = [640, 1024, 1600, 2400]) =>
   anchos.map((ancho) => `${urlImagen(id, ancho)} ${ancho}w`).join(", ");
 
+// Miniatura recortada a 4:3 (c_fill + ar_4:3). g_auto elige solo la parte importante de la foto.
+export const urlMiniatura = (id, ancho = 800) =>
+  `${BASE}/image/upload/f_auto,q_auto,c_fill,ar_4:3,g_auto,w_${ancho}/${id}`;
+
+export const srcSetMiniatura = (id, anchos = [400, 600, 800]) =>
+  anchos.map((ancho) => `${urlMiniatura(id, ancho)} ${ancho}w`).join(", ");
+
 // vc_auto = mejor códec de video para cada navegador.
 export const urlVideo = (id, ancho = 1280) => `${BASE}/video/upload/q_auto,vc_auto,c_limit,w_${ancho}/${id}.mp4`;
 
