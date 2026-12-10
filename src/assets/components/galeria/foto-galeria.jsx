@@ -33,7 +33,7 @@ const FotoGaleria = ({ foto, onAbrir }) => {
 
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-onix/85 to-transparent px-4 pt-10 pb-3 text-arena transition duration-500 lg:translate-y-3 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
         <span className="font-display text-xl italic">{foto.titulo}</span>
-        <span className="text-[10px] tracking-[0.25em] text-oro-claro uppercase">{foto.menu}</span>
+        <span className="text-[10px] tracking-[0.25em] text-oro-claro uppercase">{foto.etiqueta}</span>
       </span>
     </button>
   );

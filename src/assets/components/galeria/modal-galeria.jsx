@@ -87,7 +87,7 @@ const ModalGaleria = ({ fotos, indice, onCambiar, onCerrar }) => {
             className="max-h-[65vh] w-auto max-w-full border border-oro/30 object-contain sm:max-h-[70vh]"
           />
           <figcaption className="mt-4 max-w-2xl px-2 text-center text-arena">
-            <span className="text-[11px] tracking-[0.3em] text-oro-claro uppercase">Menú {foto.menu}</span>
+            <span className="text-[11px] tracking-[0.3em] text-oro-claro uppercase">{foto.etiqueta}</span>
             <span className="mt-1 block font-display text-3xl italic">{foto.titulo}</span>
             <span className="mt-1 block text-sm text-niebla">{foto.alt}</span>
           </figcaption>
