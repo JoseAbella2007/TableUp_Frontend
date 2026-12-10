@@ -23,7 +23,7 @@ const Galeria = () => {
           etiqueta="Galería"
           titulo="Galería"
           destacado="lo que pasa en la mesa."
-          bajada="Un recorrido por los platos de nuestros tres menús: Raíz, Ónix y Huerta. Tocá una foto para verla en grande."
+          bajada="Nuestro salón, la barra y el patio, y los platos de los tres menús: Raíz, Ónix y Huerta. Tocá una foto para verla en grande."
         />
 
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
