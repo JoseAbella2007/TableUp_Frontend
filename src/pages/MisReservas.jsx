@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Swal from "sweetalert2";
 
+import { useAuth } from "../assets/context/AuthContext";
 import {
   obtenerMisReservas,
   cancelarReserva,
@@ -14,8 +15,8 @@ function MisReservas() {
   const [error, setError] = useState("");
   const [cancelandoId, setCancelandoId] = useState(null);
 
-  // Temporal: hasta integrar el login del equipo.
-  const token = sessionStorage.getItem("token");
+  // El token sale del contexto de sesión (la ruta ya está protegida con RutaPrivada).
+  const { token } = useAuth();
 
   useEffect(() => {
     let activo = true;
