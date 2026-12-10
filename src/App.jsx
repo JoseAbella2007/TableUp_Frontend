@@ -8,6 +8,7 @@ import Proximamente from "./assets/pages/proximamente";
 import MisReservas from "./pages/MisReservas";
 import AdminInicio from "./assets/pages/admin-inicio";
 import AdminMesas from "./assets/pages/admin-mesas";
+import Galeria from "./assets/pages/galeria";
 
 function App() {
   return (
@@ -15,7 +16,7 @@ function App() {
       <Route element={<Layout />}>
         {/* Públicas */}
         <Route path={RUTAS.INICIO} element={<Home />} />
-        <Route path={RUTAS.GALERIA} element={<Proximamente titulo="Galería" />} />
+        <Route path={RUTAS.GALERIA} element={<Galeria />} />
         <Route path={RUTAS.NOSOTROS} element={<Proximamente titulo="Quiénes somos" />} />
         <Route path={RUTAS.CONTACTO} element={<Proximamente titulo="Contacto" />} />
         {/* Provisorias hasta que estén el login y el registro (#5) */}
