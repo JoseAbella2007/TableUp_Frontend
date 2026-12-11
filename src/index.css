@@ -118,6 +118,16 @@
   }
 }
 
+/* Barra de tiempo de los avisos (components/common/avisos.jsx) */
+@keyframes encoger {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes brillo {
   to {
     background-position: 200% 0;
