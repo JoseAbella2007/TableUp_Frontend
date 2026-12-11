@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { AnimatePresence, motion, useAnimate, useReducedMotion } from "framer-motion";
 import { enviarMensajeContacto } from "../../service/contactoService";
 import { LIMITES, validarCampo, validarContacto } from "../../utils/validarContacto";
 
@@ -16,6 +17,8 @@ const FormularioContacto = () => {
   const refNombre = useRef(null);
   const refCorreo = useRef(null);
   const refMensaje = useRef(null);
+  const [refFormulario, animar] = useAnimate();
+  const sinMovimiento = useReducedMotion();
 
   const enviando = estado === "enviando";
 
@@ -45,6 +48,8 @@ const FormularioContacto = () => {
 
     const primero = CAMPOS.find((campo) => nuevosErrores[campo]);
     if (primero) {
+      // El formulario "tiembla" un poco para avisar que falta algo.
+      if (!sinMovimiento) animar(refFormulario.current, { x: [0, -10, 10, -6, 6, 0] }, { duration: 0.45 });
       const refs = { nombre: refNombre, correo: refCorreo, mensaje: refMensaje };
       refs[primero].current?.focus();
       return;
@@ -84,8 +89,22 @@ const FormularioContacto = () => {
   const largoMensaje = datos.mensaje.trim().length;
 
   return (
-    <form noValidate onSubmit={enviar} className="grid gap-5 border border-oro/30 bg-card p-6 sm:p-8">
-      <h2 className="text-3xl">Escribinos</h2>
+    <form
+      ref={refFormulario}
+      noValidate
+      onSubmit={enviar}
+      className="relative grid gap-5 overflow-hidden border border-oro/30 bg-card p-6 shadow-[0_30px_60px_-34px_rgba(15,20,18,0.55)] sm:p-8"
+    >
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-oro via-vino to-salvia" />
+      <h2 className="flex items-center gap-3 text-3xl">
+        Escribinos
+        <motion.i
+          aria-hidden="true"
+          className="fa-regular fa-paper-plane text-xl text-oro"
+          animate={sinMovimiento ? undefined : { x: [0, 6, 0], y: [0, -4, 0], rotate: [0, -8, 0] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </h2>
 
       <div>
         <label htmlFor="contacto-nombre" className="text-[11px] tracking-[0.3em] text-oro-oscuro uppercase">
@@ -162,25 +181,54 @@ const FormularioContacto = () => {
       </div>
 
       <button type="submit" disabled={enviando} className="btn btn-solido justify-self-start disabled:cursor-wait disabled:opacity-60">
-        {enviando ? "Enviando…" : "Enviar mensaje"}
+        {enviando ? (
+          <>
+            <i className="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Enviando…
+          </>
+        ) : (
+          "Enviar mensaje"
+        )}
       </button>
 
       {/* Avisos del envío: se leen solos con lector de pantalla */}
       <div aria-live="polite" role="status">
-        {estado === "enviado" && (
-          <p className="border border-salvia/50 bg-salvia/10 px-4 py-3 text-tinta">
-            <i className="fa-solid fa-circle-check mr-2 text-salvia" aria-hidden="true"></i>
-            ¡Gracias! Te respondemos a la brevedad.
-          </p>
-        )}
+        <AnimatePresence>
+          {estado === "enviado" && (
+            <motion.p
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
+              transition={{ type: "spring", stiffness: 220, damping: 20 }}
+              className="flex items-center gap-3 border border-salvia/50 bg-salvia/15 px-4 py-3 text-tinta"
+            >
+              <motion.i
+                aria-hidden="true"
+                className="fa-solid fa-circle-check text-xl text-salvia"
+                initial={{ scale: 0, rotate: -90 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.15 }}
+              />
+              ¡Gracias! Te respondemos a la brevedad.
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
       <div aria-live="assertive">
-        {estado === "fallo" && (
-          <p role="alert" className="border border-vino/50 bg-vino/10 px-4 py-3 text-tinta">
-            <i className="fa-solid fa-triangle-exclamation mr-2 text-vino" aria-hidden="true"></i>
-            {MENSAJE_ERROR_ENVIO}
-          </p>
-        )}
+        <AnimatePresence>
+          {estado === "fallo" && (
+            <motion.p
+              role="alert"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.4 }}
+              className="flex items-center gap-3 border border-vino/50 bg-vino/10 px-4 py-3 text-tinta"
+            >
+              <i className="fa-solid fa-triangle-exclamation text-xl text-vino" aria-hidden="true"></i>
+              {MENSAJE_ERROR_ENVIO}
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
     </form>
   );
