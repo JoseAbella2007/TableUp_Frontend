@@ -5,9 +5,16 @@ import RutaPrivada from "./assets/components/rutas/ruta-privada";
 import RutaAdmin from "./assets/components/rutas/ruta-admin";
 import Home from "./assets/pages/home";
 import Proximamente from "./assets/pages/proximamente";
+import QuienesSomos from "./assets/pages/quienes-somos";
+import Contacto from "./assets/pages/contacto";
 import MisReservas from "./pages/MisReservas";
+import MisReservas from "./assets/pages/MisReservas";
 import AdminInicio from "./assets/pages/admin-inicio";
 import AdminMesas from "./assets/pages/admin-mesas";
+import Galeria from "./assets/pages/galeria";
+import NoEncontrada from "./assets/pages/no-encontrada";
+import Login from "./assets/pages/Login";
+import Registro from "./assets/pages/Registro";
 
 function App() {
   return (
@@ -15,12 +22,12 @@ function App() {
       <Route element={<Layout />}>
         {/* Públicas */}
         <Route path={RUTAS.INICIO} element={<Home />} />
-        <Route path={RUTAS.GALERIA} element={<Proximamente titulo="Galería" />} />
-        <Route path={RUTAS.NOSOTROS} element={<Proximamente titulo="Quiénes somos" />} />
-        <Route path={RUTAS.CONTACTO} element={<Proximamente titulo="Contacto" />} />
+        <Route path={RUTAS.GALERIA} element={<Galeria />} />
+        <Route path={RUTAS.NOSOTROS} element={<QuienesSomos />} />
+        <Route path={RUTAS.CONTACTO} element={<Contacto />} />
         {/* Provisorias hasta que estén el login y el registro (#5) */}
-        <Route path={RUTAS.LOGIN} element={<Proximamente titulo="Iniciar sesión" />} />
-        <Route path={RUTAS.REGISTRO} element={<Proximamente titulo="Registrarse" />} />
+        <Route path={RUTAS.LOGIN} element={<Login />} />
+        <Route path={RUTAS.REGISTRO} element={<Registro />} />
 
         {/* Solo con sesión iniciada */}
         <Route element={<RutaPrivada />}>
@@ -35,6 +42,9 @@ function App() {
           <Route path={RUTAS.ADMIN_RESERVAS} element={<Proximamente titulo="Gestión de reservas" />} />
           <Route path={RUTAS.ADMIN_MESAS} element={<AdminMesas />} />
         </Route>
+
+        {/* Cualquier otra dirección: página 404 (con navbar y footer) */}
+        <Route path="*" element={<NoEncontrada />} />
       </Route>
     </Routes>
   );
