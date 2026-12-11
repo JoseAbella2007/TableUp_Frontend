@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Encabezado from "../components/common/encabezado";
 import TablaMesas from "../components/admin/tabla-mesas";
 import ModalMesa from "../components/admin/modal-mesa";
+import EstadoError from "../components/common/estado-error";
 import { listarMesas, crearMesa, editarMesa, cambiarEstadoMesa, eliminarMesa } from "../service/mesasService";
 import { analizarError } from "../utils/errores";
 import { avisoExito, confirmar, mostrarError } from "../utils/alertas";
@@ -143,17 +144,7 @@ const AdminMesas = () => {
           </div>
         )}
 
-        {!cargando && errorCarga && (
-          <div role="alert" className="mt-12 border border-[#e07a6a]/50 bg-[#e07a6a]/10 p-6">
-            <p className="font-display text-2xl">{errorCarga.titulo}</p>
-            <p className="mt-1 text-suave">{errorCarga.mensaje}</p>
-            {errorCarga.reintentable && (
-              <button type="button" onClick={recargar} className="btn mt-5">
-                <i className="fa-solid fa-rotate-right" aria-hidden="true"></i> Reintentar
-              </button>
-            )}
-          </div>
-        )}
+        {!cargando && errorCarga && <EstadoError info={errorCarga} onReintentar={recargar} />}
 
         {!cargando && !errorCarga && mesas.length === 0 && (
           <div className="mt-12 border border-dashed border-oro/40 p-10 text-center">
