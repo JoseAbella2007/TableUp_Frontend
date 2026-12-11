@@ -2,8 +2,9 @@
 // Si cambia un horario o la dirección, se cambia solo acá.
 export const RESTAURANTE = {
   nombre: "Ónix",
-  direccion: "Av. Mate de Luna 1850",
-  ciudad: "San Miguel de Tucumán",
+  direccion: "Av. Aconquija 3200",
+  ciudad: "Yerba Buena, Tucumán",
+  referencia: "Al pie del cerro San Javier",
   telefono: "+54 381 400-1850",
   email: "hola@onix.com.ar",
   horarios: [

@@ -21,7 +21,7 @@ const Footer = () => {
             <span className="font-display text-xl font-medium tracking-[0.42em]">ÓNIX</span>
           </Link>
           <p className="mt-3 max-w-[32ch] text-sm text-suave">
-            Cocina de autor del norte argentino, en el corazón de Tucumán.
+            Cocina de autor del norte argentino, al pie del cerro San Javier.
           </p>
         </div>
 
