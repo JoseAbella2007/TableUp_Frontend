@@ -3,7 +3,7 @@
 export const ZONAS = [
   { valor: "salon", texto: "Salón" },
   { valor: "ventanal", texto: "Ventanal" },
-  { valor: "terraza", texto: "Terraza" },
+  { valor: "patio", texto: "Patio" },
 ];
 
 export const CAPACIDAD_MIN = 1;
