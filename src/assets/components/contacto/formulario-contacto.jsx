@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from "framer-motion";
 import { enviarMensajeContacto } from "../../service/contactoService";
-import { LIMITES, validarCampo, validarContacto } from "../../utils/validarContacto";
+import { LIMITES, PATRON_CORREO, PATRON_NOMBRE, validarCampo, validarContacto } from "../../utils/validarContacto";
 
 const VACIO = { nombre: "", correo: "", mensaje: "" };
 const CAMPOS = ["nombre", "correo", "mensaje"];
@@ -108,7 +108,7 @@ const FormularioContacto = () => {
 
       <div>
         <label htmlFor="contacto-nombre" className="text-[11px] tracking-[0.3em] text-oro-oscuro uppercase">
-          Nombre
+          Nombre <span aria-hidden="true" className="text-vino">*</span>
         </label>
         <input
           ref={refNombre}
@@ -116,7 +116,10 @@ const FormularioContacto = () => {
           name="nombre"
           type="text"
           autoComplete="name"
-          maxLength={LIMITES.nombre.max + 10}
+          required
+          minLength={LIMITES.nombre.min}
+          maxLength={LIMITES.nombre.max}
+          pattern={PATRON_NOMBRE}
           value={datos.nombre}
           onChange={cambiar}
           onBlur={salir}
@@ -130,7 +133,7 @@ const FormularioContacto = () => {
 
       <div>
         <label htmlFor="contacto-correo" className="text-[11px] tracking-[0.3em] text-oro-oscuro uppercase">
-          Correo electrónico
+          Correo electrónico <span aria-hidden="true" className="text-vino">*</span>
         </label>
         <input
           ref={refCorreo}
@@ -139,6 +142,9 @@ const FormularioContacto = () => {
           type="email"
           autoComplete="email"
           inputMode="email"
+          required
+          maxLength={LIMITES.correo.max}
+          pattern={PATRON_CORREO}
           value={datos.correo}
           onChange={cambiar}
           onBlur={salir}
@@ -152,13 +158,15 @@ const FormularioContacto = () => {
 
       <div>
         <label htmlFor="contacto-mensaje" className="text-[11px] tracking-[0.3em] text-oro-oscuro uppercase">
-          Mensaje
+          Mensaje <span aria-hidden="true" className="text-vino">*</span>
         </label>
         <textarea
           ref={refMensaje}
           id="contacto-mensaje"
           name="mensaje"
           rows={6}
+          required
+          minLength={LIMITES.mensaje.min}
           maxLength={LIMITES.mensaje.max}
           value={datos.mensaje}
           onChange={cambiar}
@@ -179,6 +187,10 @@ const FormularioContacto = () => {
           </p>
         </div>
       </div>
+
+      <p className="-mt-2 text-xs text-suave">
+        <span aria-hidden="true" className="text-vino">*</span> Todos los campos son obligatorios.
+      </p>
 
       <button type="submit" disabled={enviando} className="btn btn-solido justify-self-start disabled:cursor-wait disabled:opacity-60">
         {enviando ? (
