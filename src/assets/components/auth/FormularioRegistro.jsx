@@ -89,39 +89,20 @@ const manejarEnvio = async (e) => {
     setMensaje("");
 
     try {
-    const { confirmarContraseña, ...datosRegistro } = datos;
+const { confirmarContraseña, ...datosRegistro } = datos;
 
-    await registrarUsuario(datosRegistro);
+const respuesta = await registrarUsuario(datosRegistro);
 
-    setMensaje("¡Tu cuenta fue creada correctamente!");
-    setDatos({
-        nombre: "",
-        correo: "",
-        contraseña: "",
-        confirmarContraseña: "",
-    });
+setMensaje(respuesta.mensaje || "Usuario registrado correctamente.");
     } catch (error) {
-    const erroresBackend = error.response?.data?.errores;
-
-    if (erroresBackend?.length) {
-        const nuevosErrores = {};
-
-        erroresBackend.forEach((error) => {
-        nuevosErrores[error.campo] = error.mensaje;
-        });
-
-        setErrores(nuevosErrores);
-    } else {
         setMensaje(
-        error.response?.data?.mensaje ||
-        "No se pudo completar el registro. Intentá nuevamente."
+            error.response?.data?.mensaje ||
+            "No se pudo registrar el usuario."
         );
-    }
     } finally {
-    setCargando(false);
+        setCargando(false);
     }
 };
-
 const campos = [
     {
         name: "nombre",
@@ -130,7 +111,7 @@ const campos = [
         type: "text",
         autocomplete: "name",
         minLength: 3,
-        maxLength: 55,
+        maxLength: 50,
     },
     {
         name: "correo",
@@ -139,7 +120,7 @@ const campos = [
         type: "email",
         autocomplete: "email",
         minLength: 5,
-        maxLength: 55,
+        maxLength: 50,
     },
     {
         name: "contraseña",
@@ -148,7 +129,7 @@ const campos = [
         type: "password",
         autocomplete: "new-password",
         minLength: 8,
-        maxLength: 25,
+        maxLength: 18,
     },
     {
         name: "confirmarContraseña",
@@ -157,7 +138,7 @@ const campos = [
         type: "password",
         autocomplete: "new-password",
         minLength: 8,
-        maxLength: 25,
+        maxLength: 18,
     },
 ];
 
@@ -277,14 +258,13 @@ return (
             </p>
             )}
 
-            <button
-            type="submit"
-            disabled={cargando}
-            className="w-full rounded-lg bg-oro-claro py-3.5 text-sobre-oro font-medium tracking-wide transition hover:bg-oro-brillo disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-            {cargando ? "Creando cuenta..." : "Crear mi cuenta"}
-            </button>
-
+<button
+type="submit"
+disabled={cargando}
+className="w-full rounded-lg bg-oro-claro py-3.5 text-sobre-oro font-medium tracking-wide transition hover:bg-oro-brillo disabled:opacity-50 disabled:cursor-not-allowed"
+>
+{cargando ? "Registrando..." : "Registrarse"}
+</button>
         </form>
 
         <p className="text-center text-sm text-suave mt-8">

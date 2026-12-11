@@ -1,9 +1,12 @@
 
 import { useState } from "react";
+import { useAuth } from "../../context/AuthContext";
 import { iniciarSesion } from "../../service/autenticacion";
 import { Eye, EyeOff } from "lucide-react";
 
 const FormularioLogin = () => {
+const { iniciarSesion: guardarAutenticacion } = useAuth();
+
 const [datos, setDatos] = useState({
     correo: "",
     contraseña: "",
@@ -57,14 +60,13 @@ const manejarEnvio = async (e) => {
     setCargando(true);
     setMensaje("");
 
-    try {
+try {
     const respuesta = await iniciarSesion(datos);
-
-    console.log("Inicio de sesión:", respuesta);
-
-    setMensaje("Inicio de sesión correcto.");
-
-    } catch (error) {
+    guardarAutenticacion(
+        respuesta.token,
+        respuesta.usuario
+    );
+} catch (error) {
     setMensaje(
         error.response?.data?.mensaje ||
         "No se pudo iniciar sesión. Verificá tus datos."
