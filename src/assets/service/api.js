@@ -27,4 +27,23 @@ api.interceptors.response.use((respuesta) => respuesta, alRecibirError);
 // También para los servicios que usan axios directo (por ejemplo, el de reservas).
 axios.interceptors.response.use((respuesta) => respuesta, alRecibirError);
 
+export const iniciarSesion = async (datos) => {
+    const respuesta = await api.post(
+        "/autenticacion/login",
+        datos
+    );
+
+    return respuesta.data;
+};
+
+export const registrarUsuario = async (datos) => {
+    const respuesta = await api.post(
+        "/autenticacion/registro",
+        datos
+    );
+
+    return respuesta.data;
+};
+console.log("URL del backend:", import.meta.env.VITE_API_URL);
+
 export default api;
