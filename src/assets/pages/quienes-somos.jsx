@@ -59,7 +59,7 @@ const QuienesSomos = () => {
               </motion.p>
               <motion.p variants={hijo}>
                 Para mostrarlo creamos <strong className="font-medium text-tinta">Ónix</strong>, un restaurante de
-                cocina de autor del norte argentino en San Miguel de Tucumán, con tres menús de pasos: Raíz, Ónix y
+                cocina de autor del norte argentino al pie del cerro San Javier, en Tucumán, con tres menús de pasos: Raíz, Ónix y
                 Huerta. En la página cualquier persona puede conocer el lugar y reservar su mesa, y el administrador
                 gestiona las mesas, las reservas y los usuarios.
               </motion.p>
@@ -83,21 +83,28 @@ const QuienesSomos = () => {
               </motion.ul>
             </motion.div>
 
-            <div ref={refFoto} className="relative">
+            {/* El que "mira" si entró en pantalla es el contenedor: la foto recortada no se detecta sola */}
+            <motion.div
+              ref={refFoto}
+              initial="oculto"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              className="relative"
+            >
               {/* Marco dorado corrido que aparece detrás de la foto */}
               <motion.span
                 aria-hidden="true"
-                initial={{ opacity: 0, x: 0, y: 0 }}
-                whileInView={{ opacity: 1, x: 18, y: 18 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 1.1, delay: 0.5, ease: SUAVE }}
+                variants={{
+                  oculto: { opacity: 0, x: 0, y: 0 },
+                  visible: { opacity: 1, x: 18, y: 18, transition: { duration: 1.1, delay: 0.5, ease: SUAVE } },
+                }}
                 className="absolute inset-0 border-2 border-oro"
               />
               <motion.figure
-                initial={{ clipPath: "inset(0 100% 0 0)" }}
-                whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 1.3, ease: SUAVE }}
+                variants={{
+                  oculto: { clipPath: "inset(0 100% 0 0)" },
+                  visible: { clipPath: "inset(0 0% 0 0)", transition: { duration: 1.3, ease: SUAVE } },
+                }}
                 className="relative overflow-hidden border border-oro/30 bg-onix"
               >
                 <motion.img
@@ -113,7 +120,7 @@ const QuienesSomos = () => {
                   className="aspect-4/3 h-auto w-full object-cover"
                 />
               </motion.figure>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
