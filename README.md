@@ -47,3 +47,11 @@ Crear un archivo .env tomando como referencia .env.example y configurar las vari
 Backend
 
 El frontend se comunica con el backend de TableUp para gestionar usuarios, mesas y reservas.
+
+Formulario de contacto
+
+Decisión del equipo: los mensajes del formulario de la página Contacto se guardan en el backend.
+
+El front los envía con POST /api/contacto (servicio src/assets/service/contactoService.js) y el back los guarda en la colección "mensajes" de MongoDB. El administrador puede verlos con GET /api/contacto.
+
+El formulario valida lo mismo en el front y en el back: nombre de 2 a 50 caracteres, correo con formato válido y mensaje de 10 a 500 caracteres.

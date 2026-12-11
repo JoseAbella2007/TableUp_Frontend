@@ -38,6 +38,7 @@ const Ubicacion = () => {
                 <br />
                 {RESTAURANTE.ciudad}
               </p>
+              <p className="mt-1 text-sm text-suave italic">{RESTAURANTE.referencia}</p>
               <a
                 href={MAPA_LINK}
                 target="_blank"
