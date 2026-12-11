@@ -53,7 +53,7 @@ const ModalGaleria = ({ fotos, indice, onCambiar, onCerrar }) => {
   }, []);
 
   const botonNavegar =
-    "grid size-12 shrink-0 place-items-center border border-oro/40 bg-onix/70 text-oro-claro transition-colors hover:bg-oro hover:text-onix focus-visible:outline-2 focus-visible:outline-oro-claro";
+    "grid shrink-0 place-items-center border border-oro/40 bg-onix/70 text-oro-claro transition-colors hover:bg-oro hover:text-onix focus-visible:outline-2 focus-visible:outline-oro-claro";
 
   return (
     <div
@@ -72,35 +72,35 @@ const ModalGaleria = ({ fotos, indice, onCambiar, onCerrar }) => {
           <span className="text-xs tracking-[0.3em] text-niebla" aria-live="polite">
             {indice + 1} / {total}
           </span>
-          <button ref={botonCerrar} type="button" onClick={onCerrar} aria-label="Cerrar" className={botonNavegar}>
+          <button ref={botonCerrar} type="button" onClick={onCerrar} aria-label="Cerrar" className={`${botonNavegar} size-12`}>
             <i className="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
           </button>
         </div>
 
         <figure className="flex w-full min-h-0 flex-col items-center">
-          {/* Las flechas van sobre los costados de la foto para no tapar el texto de abajo */}
-          <div className="relative">
+          {/* Las flechas van afuera de la foto, a los costados, para no taparla ni tapar el texto */}
+          <div className="flex w-full items-center justify-center gap-2 sm:gap-4">
+            <button
+              type="button"
+              onClick={anterior}
+              aria-label="Foto anterior"
+              className={`${botonNavegar} size-10 sm:size-12`}
+            >
+              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
             <img
               key={foto.id}
               src={urlImagen(foto.id, 1400)}
               srcSet={srcSetImagen(foto.id, [640, 1024, 1400])}
               sizes="(min-width: 1024px) 1024px, 100vw"
               alt={foto.alt}
-              className="block max-h-[calc(100dvh-17rem)] w-auto max-w-full border border-oro/30 object-contain sm:max-h-[calc(100dvh-15rem)]"
+              className="block max-h-[calc(100dvh-17rem)] w-auto min-w-0 max-w-[calc(100%-6rem)] border border-oro/30 object-contain sm:max-h-[calc(100dvh-15rem)] sm:max-w-[calc(100%-8rem)]"
             />
-            <button
-              type="button"
-              onClick={anterior}
-              aria-label="Foto anterior"
-              className={`${botonNavegar} absolute top-1/2 left-2 -translate-y-1/2 sm:left-3`}
-            >
-              <i className="fa-solid fa-arrow-left" aria-hidden="true"></i>
-            </button>
             <button
               type="button"
               onClick={siguiente}
               aria-label="Foto siguiente"
-              className={`${botonNavegar} absolute top-1/2 right-2 -translate-y-1/2 sm:right-3`}
+              className={`${botonNavegar} size-10 sm:size-12`}
             >
               <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
