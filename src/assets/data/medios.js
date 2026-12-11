@@ -24,6 +24,10 @@ export const urlFotoDeVideo = (id, segundo = 2, ancho = 1600) =>
 export const srcSetFotoDeVideo = (id, segundo = 2, anchos = [640, 1024, 1600, 2400]) =>
   anchos.map((ancho) => `${urlFotoDeVideo(id, segundo, ancho)} ${ancho}w`).join(", ");
 
+// Retrato cuadrado (ar_1:1). g_face centra el recorte en la cara de la persona.
+export const urlRetrato = (id, ancho = 400) =>
+  `${BASE}/image/upload/f_auto,q_auto,c_fill,ar_1:1,g_face,w_${ancho}/${id}`;
+
 // Public IDs de cada archivo en Cloudinary (el nombre que muestra la Media Library).
 export const MEDIOS = {
   hero: {

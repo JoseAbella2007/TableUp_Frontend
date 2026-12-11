@@ -5,6 +5,9 @@ import RutaPrivada from "./assets/components/rutas/ruta-privada";
 import RutaAdmin from "./assets/components/rutas/ruta-admin";
 import Home from "./assets/pages/home";
 import Proximamente from "./assets/pages/proximamente";
+import QuienesSomos from "./assets/pages/quienes-somos";
+import Contacto from "./assets/pages/contacto";
+import MisReservas from "./pages/MisReservas";
 import MisReservas from "./assets/pages/MisReservas";
 import AdminInicio from "./assets/pages/admin-inicio";
 import AdminMesas from "./assets/pages/admin-mesas";
@@ -19,8 +22,8 @@ function App() {
         {/* Públicas */}
         <Route path={RUTAS.INICIO} element={<Home />} />
         <Route path={RUTAS.GALERIA} element={<Proximamente titulo="Galería" />} />
-        <Route path={RUTAS.NOSOTROS} element={<Proximamente titulo="Quiénes somos" />} />
-        <Route path={RUTAS.CONTACTO} element={<Proximamente titulo="Contacto" />} />
+        <Route path={RUTAS.NOSOTROS} element={<QuienesSomos />} />
+        <Route path={RUTAS.CONTACTO} element={<Contacto />} />
         {/* Provisorias hasta que estén el login y el registro (#5) */}
         <Route path={RUTAS.LOGIN} element={<Login />} />
         <Route path={RUTAS.REGISTRO} element={<Registro />} />
