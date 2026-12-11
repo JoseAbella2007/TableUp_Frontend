@@ -40,4 +40,4 @@ const Encabezado = ({ etiqueta, titulo, destacado, bajada, principal = false }) 
   );
 };
 
-export default Encabezado;
+export default Encabezado;
