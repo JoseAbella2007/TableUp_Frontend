@@ -5,6 +5,10 @@ export const MENSAJES_409 = {
   eliminar: "No se puede eliminar: tiene reservas futuras. Podés desactivarla en su lugar.",
 };
 
+// El back puede mandar los errores como textos o como objetos { campo, mensaje }:
+// los pasamos siempre a texto para poder mostrarlos.
+const aTexto = (detalle) => (typeof detalle === "string" ? detalle : detalle?.mensaje ?? "");
+
 export const analizarError = (error, accion = "guardar") => {
   const estado = error.response?.status;
   const datos = error.response?.data;
@@ -15,7 +19,7 @@ export const analizarError = (error, accion = "guardar") => {
         estado,
         titulo: "Revisá los datos",
         mensaje: datos?.mensaje ?? "Hay datos para corregir.",
-        detalles: Array.isArray(datos?.errores) ? datos.errores : [],
+        detalles: Array.isArray(datos?.errores) ? datos.errores.map(aTexto).filter(Boolean) : [],
       };
     case 401:
       return { estado, titulo: "Sesión vencida", mensaje: "Tu sesión venció. Volvé a iniciar sesión." };
