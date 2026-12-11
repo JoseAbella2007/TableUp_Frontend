@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Swal from "sweetalert2";
 
-import { useAuth } from "../assets/context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import {
   obtenerMisReservas,
   cancelarReserva,
-} from "../services/reservasService";
+} from "../service/reservasService";
 
 function MisReservas() {
   const [reservas, setReservas] = useState([]);
