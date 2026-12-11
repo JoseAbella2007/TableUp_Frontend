@@ -8,6 +8,7 @@ import Proximamente from "./assets/pages/proximamente";
 import MisReservas from "./pages/MisReservas";
 import AdminInicio from "./assets/pages/admin-inicio";
 import AdminMesas from "./assets/pages/admin-mesas";
+import NoEncontrada from "./assets/pages/no-encontrada";
 
 function App() {
   return (
@@ -35,6 +36,9 @@ function App() {
           <Route path={RUTAS.ADMIN_RESERVAS} element={<Proximamente titulo="Gestión de reservas" />} />
           <Route path={RUTAS.ADMIN_MESAS} element={<AdminMesas />} />
         </Route>
+
+        {/* Cualquier otra dirección: página 404 (con navbar y footer) */}
+        <Route path="*" element={<NoEncontrada />} />
       </Route>
     </Routes>
   );
