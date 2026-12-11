@@ -8,6 +8,8 @@ import Proximamente from "./assets/pages/proximamente";
 import MisReservas from "./assets/pages/MisReservas";
 import AdminInicio from "./assets/pages/admin-inicio";
 import AdminMesas from "./assets/pages/admin-mesas";
+import Login from "./assets/pages/Login";
+import Registro from "./assets/pages/Registro";
 
 function App() {
   return (
@@ -19,8 +21,8 @@ function App() {
         <Route path={RUTAS.NOSOTROS} element={<Proximamente titulo="Quiénes somos" />} />
         <Route path={RUTAS.CONTACTO} element={<Proximamente titulo="Contacto" />} />
         {/* Provisorias hasta que estén el login y el registro (#5) */}
-        <Route path={RUTAS.LOGIN} element={<Proximamente titulo="Iniciar sesión" />} />
-        <Route path={RUTAS.REGISTRO} element={<Proximamente titulo="Registrarse" />} />
+        <Route path={RUTAS.LOGIN} element={<Login />} />
+        <Route path={RUTAS.REGISTRO} element={<Registro />} />
 
         {/* Solo con sesión iniciada */}
         <Route element={<RutaPrivada />}>
