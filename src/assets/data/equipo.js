@@ -13,7 +13,7 @@ export const EQUIPO = [
     nombre: "Nicolás Brizuela",
     rol: "Desarrollador",
     descripcion: "Construyó el flujo de reservas: el formulario, la disponibilidad y la sección Mis reservas.",
-    foto: null, // falta que Nicolás pase su foto
+    foto: "Retrato_selfie_sobre_fondo_blanco",
     github: null, // falta que Nicolás pase su GitHub
   },
   {
