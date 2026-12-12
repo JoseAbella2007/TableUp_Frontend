@@ -7,11 +7,13 @@ import { useAuth } from "../../context/AuthContext";
 // - con sesión pero sin rol administrador → al inicio con el aviso "No tenés permisos para acceder"
 //   (aunque escriba la URL a mano, el contenido no se dibuja)
 const RutaAdmin = () => {
-  const { estaLogueado, esAdmin } = useAuth();
+  const { estaLogueado, esAdmin, sesionVencida } = useAuth();
   const ubicacion = useLocation();
 
   if (!estaLogueado) {
-    return <Navigate to={RUTAS.LOGIN} replace state={{ desde: ubicacion.pathname }} />;
+    // Si la sesión venció, se agrega ?sesion=expirada para que el login muestre el aviso.
+    const destino = sesionVencida ? `${RUTAS.LOGIN}?sesion=expirada` : RUTAS.LOGIN;
+    return <Navigate to={destino} replace state={{ desde: ubicacion.pathname }} />;
   }
 
   if (!esAdmin) {
