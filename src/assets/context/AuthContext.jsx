@@ -21,6 +21,9 @@ const sesionInicial = () => {
 // Estado global de la sesión: quién está logueado, con qué rol y su token.
 export const AuthProvider = ({ children }) => {
   const [sesion, setSesion] = useState(sesionInicial);
+  // true cuando la sesión se cerró porque venció el token (no porque la persona salió).
+  // RutaPrivada y RutaAdmin lo usan para mandar al login con el aviso de sesión vencida.
+  const [sesionVencida, setSesionVencida] = useState(false);
   const navigate = useNavigate();
   const ubicacion = useLocation();
 
@@ -31,6 +34,7 @@ export const AuthProvider = ({ children }) => {
   const iniciarSesion = (token, usuario) => {
     guardarSesion(token, usuario);
     setSesion({ token, usuario });
+    setSesionVencida(false);
     navigate(ubicacion.state?.desde ?? RUTAS.INICIO, { replace: true });
   };
 
@@ -46,6 +50,7 @@ export const AuthProvider = ({ children }) => {
     if (restante === Infinity) return;
     const temporizador = setTimeout(() => {
       borrarSesion();
+      setSesionVencida(true);
       setSesion({ token: null, usuario: null });
       navigate(`${RUTAS.LOGIN}?sesion=expirada`, { replace: true });
     }, Math.min(restante, 2 ** 31 - 1));
@@ -56,6 +61,7 @@ export const AuthProvider = ({ children }) => {
     token: sesion.token,
     usuario: sesion.usuario,
     estaLogueado: Boolean(sesion.token),
+    sesionVencida,
     esAdmin: sesion.usuario?.rol === ROLES.ADMIN,
     iniciarSesion,
     cerrarSesion,
