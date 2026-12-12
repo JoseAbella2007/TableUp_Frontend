@@ -7,7 +7,6 @@ import Home from "./assets/pages/home";
 import Proximamente from "./assets/pages/proximamente";
 import QuienesSomos from "./assets/pages/quienes-somos";
 import Contacto from "./assets/pages/contacto";
-import MisReservas from "./pages/MisReservas";
 import MisReservas from "./assets/pages/MisReservas";
 import AdminInicio from "./assets/pages/admin-inicio";
 import AdminMesas from "./assets/pages/admin-mesas";
