@@ -12,4 +12,5 @@ export const RUTAS = {
   ADMIN_USUARIOS: "/admin/usuarios",
   ADMIN_RESERVAS: "/admin/reservas",
   ADMIN_MESAS: "/admin/mesas",
-};
+  ADMIN_RESENAS: "/admin/resenas",
+};

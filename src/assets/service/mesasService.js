@@ -24,3 +24,10 @@ export const cambiarEstadoMesa = async (id, activa) => {
 export const eliminarMesa = async (id) => {
   await api.delete(`/mesas/${id}`);
 };
+
+// Plano público del salón: mesas activas con su estado para un turno
+// ("disponible", "ocupada" o "chica"). No necesita sesión.
+export const obtenerPlanoMesas = async ({ fecha, horario, comensales }) => {
+  const { data } = await api.get("/mesas/plano", { params: { fecha, horario, comensales } });
+  return data.mesas;
+};

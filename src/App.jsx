@@ -14,6 +14,7 @@ import MisReservas from "./assets/pages/MisReservas";
 import Reservas from "./assets/pages/Reservas";
 import AdminInicio from "./assets/pages/admin-inicio";
 import AdminMesas from "./assets/pages/admin-mesas";
+import AdminResenas from "./assets/pages/admin-resenas";
 import Galeria from "./assets/pages/galeria";
 import NoEncontrada from "./assets/pages/no-encontrada";
 import Login from "./assets/pages/Login";
@@ -47,29 +48,11 @@ function App() {
 
         {/* Rutas para administradores */}
         <Route element={<RutaAdmin />}>
-          <Route
-            path={RUTAS.ADMIN}
-            element={<AdminInicio />}
-          />
-
-          <Route
-            path={RUTAS.ADMIN_USUARIOS}
-            element={
-              <Proximamente titulo="Gestión de usuarios" />
-            }
-          />
-
-          <Route
-            path={RUTAS.ADMIN_RESERVAS}
-            element={
-              <Proximamente titulo="Gestión de reservas" />
-            }
-          />
-
-          <Route
-            path={RUTAS.ADMIN_MESAS}
-            element={<AdminMesas />}
-          />
+          <Route path={RUTAS.ADMIN} element={<AdminInicio />} />
+          <Route path={RUTAS.ADMIN_USUARIOS} element={<Proximamente titulo="Gestión de usuarios" />} />
+          <Route path={RUTAS.ADMIN_RESERVAS} element={<Proximamente titulo="Gestión de reservas" />} />
+          <Route path={RUTAS.ADMIN_MESAS} element={<AdminMesas />} />
+          <Route path={RUTAS.ADMIN_RESENAS} element={<AdminResenas />} />
         </Route>
 
         {/* Página no encontrada */}

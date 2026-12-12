@@ -7,12 +7,21 @@ import {
   obtenerMisReservas,
   cancelarReserva,
 } from "../service/reservasService";
+import ModalResena from "../components/resenas/modal-resena";
+import { obtenerMisResenas } from "../service/resenasService";
+import { avisoExito } from "../utils/alertas";
+
+// Una reserva está cumplida cuando su fecha y horario (hora de Argentina) ya pasaron.
+const estaCumplida = (reserva) =>
+  new Date(`${reserva.fecha}T${reserva.horario}:00-03:00`).getTime() <= Date.now();
 
 function MisReservas() {
   const [reservas, setReservas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [cancelandoId, setCancelandoId] = useState(null);
+  const [resenadas, setResenadas] = useState([]); // ids de reservas que ya tienen reseña
+  const [reservaAResenar, setReservaAResenar] = useState(null);
 
   // El token sale del contexto de sesión (la ruta ya está protegida con RutaPrivada).
   const { token } = useAuth();
@@ -49,6 +58,13 @@ function MisReservas() {
     };
 
     cargarReservas();
+
+    // Qué reservas ya tienen reseña (si falla, simplemente no se muestran como reseñadas).
+    if (token) {
+      obtenerMisResenas()
+        .then((ids) => activo && setResenadas(ids))
+        .catch(() => {});
+    }
 
     return () => {
       activo = false;
@@ -101,6 +117,13 @@ function MisReservas() {
     } finally {
       setCancelandoId(null);
     }
+  };
+
+  const alEnviarResena = (idReserva, resultado) => {
+    setResenadas((ids) => [...ids, idReserva]);
+    setReservaAResenar(null);
+    if (resultado === "creada") avisoExito("¡Gracias por tu reseña!", "Ya aparece en la página principal.");
+    else avisoExito("Esta reserva ya tenía una reseña", "Solo se puede dejar una por reserva.");
   };
 
   return (
@@ -191,6 +214,22 @@ function MisReservas() {
                       : "Cancelar reserva"}
                   </button>
                 )}
+
+                {reserva.estado === "confirmada" && estaCumplida(reserva) && (
+                  resenadas.includes(reserva._id) ? (
+                    <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-sm text-amber-800">
+                      <i className="fa-solid fa-star" aria-hidden="true"></i> Reseña enviada
+                    </p>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setReservaAResenar(reserva)}
+                      className="mt-5 ml-0 inline-flex items-center gap-2 rounded-lg border border-[#a8843a] px-4 py-2 text-[#7a5d22] transition hover:bg-[#a8843a] hover:text-white sm:ml-3"
+                    >
+                      <i className="fa-regular fa-star" aria-hidden="true"></i> Dejar reseña
+                    </button>
+                  )
+                )}
               </article>
             ))}
           </div>
@@ -205,6 +244,14 @@ function MisReservas() {
           </Link>
         </div>
       </section>
+
+      {reservaAResenar && (
+        <ModalResena
+          reserva={reservaAResenar}
+          onCerrar={() => setReservaAResenar(null)}
+          onEnviada={alEnviarResena}
+        />
+      )}
     </main>
   );
 }
