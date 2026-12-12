@@ -1,0 +1,272 @@
+.reservas-pagina {
+  min-height: 85vh;
+  background: #f1eadf;
+  padding: 75px 20px;
+  color: #242622;
+}
+
+.reservas-contenedor {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.reservas-encabezado {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.reservas-etiqueta {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #a58544;
+  font-weight: 600;
+}
+
+.reservas-encabezado h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 64px);
+  margin: 20px 0;
+}
+
+.reservas-encabezado p {
+  color: #777;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.reservas-tarjeta {
+  background: #fffdf9;
+  border-radius: 14px;
+  padding: 45px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.07);
+}
+
+.reservas-tarjeta-titulo {
+  border-bottom: 1px solid #e8dfd2;
+  padding-bottom: 25px;
+  margin-bottom: 35px;
+}
+
+.reservas-tarjeta-titulo span {
+  color: #a58544;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.reservas-tarjeta-titulo h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin-top: 12px;
+}
+
+.reservas-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.reservas-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reservas-campo label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.reservas-campo input {
+  width: 100%;
+  border: 1px solid #ded5c9;
+  border-radius: 7px;
+  padding: 15px;
+  font-size: 15px;
+  background: #fff;
+  color: #242622;
+}
+
+.reservas-campo input:focus {
+  outline: none;
+  border-color: #c5a65b;
+  box-shadow: 0 0 0 3px rgba(197, 166, 91, 0.15);
+}
+
+.reservas-error-campo {
+  color: #9c3043;
+  font-size: 12px;
+}
+
+.reservas-horarios {
+  margin-top: 38px;
+}
+
+.reservas-horarios h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.reservas-ayuda {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.reservas-grilla-horarios {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.reservas-horario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 10px;
+  border: 1px solid #d5c8b3;
+  border-radius: 8px;
+  background: #fff;
+  color: #242622;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.reservas-horario strong {
+  font-size: 18px;
+}
+
+.reservas-horario small {
+  font-size: 11px;
+}
+
+.reservas-horario:hover:not(:disabled) {
+  border-color: #c5a65b;
+  background: #f8f2e5;
+}
+
+.reservas-horario.seleccionado {
+  background: #242622;
+  border-color: #242622;
+  color: #e0c483;
+}
+
+.reservas-horario:disabled {
+  cursor: not-allowed;
+  background: #f3f3f3;
+  color: #aaa;
+  border-color: #e5e5e5;
+}
+
+.reservas-boton-confirmar {
+  margin-top: 35px;
+  width: 100%;
+  padding: 19px;
+  background: #c7a862;
+  color: #171a16;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.reservas-boton-confirmar:hover:not(:disabled) {
+  background: #b5944f;
+}
+
+.reservas-boton-confirmar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.reservas-mensaje-error {
+  margin-top: 25px;
+  padding: 18px;
+  border-radius: 8px;
+  background: #fbe9ed;
+  color: #8c2941;
+  font-size: 14px;
+}
+
+.reservas-mensaje-exito {
+  margin-top: 28px;
+  padding: 25px;
+  border-radius: 8px;
+  background: #e9f7ee;
+  color: #24633b;
+  text-align: center;
+}
+
+.reservas-mensaje-exito h3 {
+  margin-bottom: 12px;
+}
+
+.reservas-mensaje-exito p {
+  margin: 7px 0;
+}
+
+.reservas-mensaje-exito a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #24633b;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.reservas-pie {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.reservas-pie p {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  color: #a58544;
+}
+
+.reservas-pie a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #722e45;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .reservas-pagina {
+    padding: 45px 15px;
+  }
+
+  .reservas-tarjeta {
+    padding: 25px;
+  }
+
+  .reservas-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .reservas-grilla-horarios {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .reservas-tarjeta {
+    padding: 20px;
+  }
+
+  .reservas-grilla-horarios {
+    gap: 10px;
+  }
+
+  .reservas-horario {
+    padding: 15px 8px;
+  }
+}
