@@ -7,6 +7,7 @@ const SECCIONES = [
   { to: RUTAS.ADMIN_USUARIOS, icono: "fa-users", titulo: "Usuarios", texto: "Ver, editar y suspender cuentas." },
   { to: RUTAS.ADMIN_RESERVAS, icono: "fa-calendar-check", titulo: "Reservas", texto: "Ver, editar y cancelar reservas." },
   { to: RUTAS.ADMIN_MESAS, icono: "fa-chair", titulo: "Mesas", texto: "Definir las mesas y su capacidad." },
+  { to: RUTAS.ADMIN_RESENAS, icono: "fa-star", titulo: "Reseñas", texto: "Ocultar o eliminar opiniones." },
 ];
 
 // Página de entrada del panel de administración, con acceso a cada gestión.
@@ -22,7 +23,7 @@ const AdminInicio = () => {
           destacado="¿Qué querés gestionar?"
         />
 
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SECCIONES.map((s) => (
             <li key={s.to}>
               <Link
