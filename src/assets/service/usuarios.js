@@ -17,3 +17,8 @@ const respuesta = await api.patch(`/admin/usuarios/${id}/estado`, {
 
 return respuesta.data;
 };
+
+export const eliminarUsuario = async (id) => {
+const respuesta = await api.delete(`/admin/usuarios/${id}`);
+return respuesta.data;
+};
