@@ -1,0 +1,11 @@
+import api from "./api";
+
+export const obtenerUsuarios = async (pagina = 1) => {
+const respuesta = await api.get(`/admin/usuarios?pagina=${pagina}`);
+return respuesta.data;
+};
+
+export const actualizarUsuario = async (id, datos) => {
+const respuesta = await api.put(`/admin/usuarios/${id}`, datos);
+return respuesta.data;
+};
