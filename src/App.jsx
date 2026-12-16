@@ -20,6 +20,7 @@ import NoEncontrada from "./assets/pages/no-encontrada";
 import Login from "./assets/pages/Login";
 import Registro from "./assets/pages/Registro";
 import AdminUsuarios from "./assets/pages/AdminUsuario";
+import AdminReservas from "./assets/pages/admin-reservas";
 
 function App() {
   return (
@@ -52,6 +53,8 @@ function App() {
           <Route path={RUTAS.ADMIN} element={<AdminInicio />} />
           <Route path={RUTAS.ADMIN_USUARIOS} element={<AdminUsuarios />} />
           <Route path={RUTAS.ADMIN_RESERVAS} element={<Proximamente titulo="Gestión de reservas" />} />
+          <Route path={RUTAS.ADMIN_USUARIOS} element={<Proximamente titulo="Gestión de usuarios" />} />
+          <Route path={RUTAS.ADMIN_RESERVAS} element={<AdminReservas />} />
           <Route path={RUTAS.ADMIN_MESAS} element={<AdminMesas />} />
           <Route path={RUTAS.ADMIN_RESENAS} element={<AdminResenas />} />
         </Route>
