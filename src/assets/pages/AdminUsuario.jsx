@@ -1,639 +1,665 @@
-
 import { useEffect, useState } from "react";
 import {
-  obtenerUsuarios,
-  actualizarUsuario,
-  cambiarEstadoUsuario,
-  eliminarUsuario,
+obtenerUsuarios,
+actualizarUsuario,
+cambiarEstadoUsuario,
+eliminarUsuario,
 } from "../service/usuarios";
 import { useAuth } from "../context/AuthContext";
 
 const AdminUsuarios = () => {
-  const { usuario: usuarioLogueado } = useAuth();
+const { usuario: usuarioLogueado } = useAuth();
 
   // Usuarios y paginación
-  const [usuarios, setUsuarios] = useState([]);
-  const [paginacion, setPaginacion] = useState(null);
-  const [pagina, setPagina] = useState(1);
+const [usuarios, setUsuarios] = useState([]);
+const [paginacion, setPaginacion] = useState(null);
+const [pagina, setPagina] = useState(1);
 
-  // Carga, errores y mensajes
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState("");
-  const [mensajeExito, setMensajeExito] = useState("");
+  // Estados generales
+const [cargando, setCargando] = useState(true);
+const [error, setError] = useState("");
+const [mensajeExito, setMensajeExito] = useState("");
 
   // Edición
-  const [usuarioSeleccionado, setUsuarioSeleccionado] = useState(null);
-  const [datosEdicion, setDatosEdicion] = useState({
+const [usuarioSeleccionado, setUsuarioSeleccionado] = useState(null);
+const [datosEdicion, setDatosEdicion] = useState({
     nombre: "",
     correo: "",
     rol: "usuario",
-  });
-  const [errores, setErrores] = useState({});
-  const [guardando, setGuardando] = useState(false);
+});
+const [errores, setErrores] = useState({});
+const [guardando, setGuardando] = useState(false);
 
-  // Acciones sobre usuarios
-  const [usuarioProcesando, setUsuarioProcesando] = useState(null);
-  const [usuarioAEliminar, setUsuarioAEliminar] = useState(null);
-  const [eliminando, setEliminando] = useState(false);
+  // Suspender / reactivar
+const [usuarioProcesando, setUsuarioProcesando] = useState(null);
 
-  // Comprobar si el usuario de la tabla es el administrador logueado
-  const esMiCuenta = (usuario) => {
+  // Eliminar
+const [usuarioAEliminar, setUsuarioAEliminar] = useState(null);
+const [eliminando, setEliminando] = useState(false);
+
+  // Comprobar si es la cuenta del administrador logueado
+const esMiCuenta = (usuario) => {
     const idLogueado = usuarioLogueado?.id ?? usuarioLogueado?._id;
 
     return (
-      idLogueado &&
-      String(idLogueado) === String(usuario._id)
+    idLogueado &&
+    String(idLogueado) === String(usuario._id)
     );
-  };
+};
 
-  // Obtener usuarios del backend
-  useEffect(() => {
-    const cargarUsuarios = async () => {
-      try {
-        setCargando(true);
-        setError("");
+  // Mensajes legibles para errores del backend
+const obtenerMensajeError = (error, accion = "realizar esta acción") => {
+    const estado = error.response?.status;
+    const mensajeBackend = error.response?.data?.mensaje;
 
-        const respuesta = await obtenerUsuarios(pagina);
+    switch (estado) {
+    case 400:
+        return mensajeBackend || "Los datos enviados no son válidos.";
 
-        setUsuarios(respuesta.usuarios || []);
-        setPaginacion(respuesta.paginacion);
-      } catch (error) {
-        setError(
-          error.response?.data?.mensaje ||
-            "No se pudieron cargar los usuarios."
-        );
-      } finally {
-        setCargando(false);
-      }
-    };
+    case 401:
+        return "Tu sesión expiró. Iniciá sesión nuevamente.";
 
-    cargarUsuarios();
-  }, [pagina]);
+    case 403:
+        return mensajeBackend || "No tenés permisos para realizar esta acción.";
 
-  // Volver a consultar la página actual
-  const actualizarListado = async () => {
-    const respuesta = await obtenerUsuarios(pagina);
+    case 404:
+        return mensajeBackend || "El usuario solicitado no existe.";
 
-    // Si eliminamos al último usuario de una página,
-    // volvemos a la página anterior.
-    if (
-      respuesta.usuarios?.length === 0 &&
-      pagina > 1
-    ) {
-      setPagina((actual) => actual - 1);
-      return;
+    case 409:
+        return mensajeBackend || "Ya existe otro usuario registrado con ese correo.";
+
+    case 500:
+        return "Ocurrió un error en el servidor. Intentá nuevamente más tarde.";
+
+    default:
+        return mensajeBackend ||
+        `No se pudo ${accion}. Verificá tu conexión e intentá nuevamente.`;
     }
+};
+
+  // Cargar usuarios
+const cargarUsuarios = async () => {
+    try {
+    setCargando(true);
+    setError("");
+
+    const respuesta = await obtenerUsuarios(pagina);
 
     setUsuarios(respuesta.usuarios || []);
     setPaginacion(respuesta.paginacion);
-  };
+    } catch (error) {
+    setError(obtenerMensajeError(error, "cargar los usuarios"));
+    } finally {
+    setCargando(false);
+    }
+};
+
+useEffect(() => {
+    cargarUsuarios();
+}, [pagina]);
+
+  // Actualizar listado después de una operación
+const actualizarListado = async () => {
+    const respuesta = await obtenerUsuarios(pagina);
+    const lista = respuesta.usuarios || [];
+
+    // Si se elimina el último usuario de una página,
+    // volver a la página anterior.
+    if (lista.length === 0 && pagina > 1) {
+    setPagina((actual) => actual - 1);
+    return;
+    }
+
+    setUsuarios(lista);
+    setPaginacion(respuesta.paginacion);
+};
 
   // Abrir modal de edición
-  const abrirModal = (usuario) => {
+const abrirModal = (usuario) => {
     setUsuarioSeleccionado(usuario);
 
     setDatosEdicion({
-      nombre: usuario.nombre,
-      correo: usuario.correo,
-      rol: usuario.rol,
+    nombre: usuario.nombre,
+    correo: usuario.correo,
+    rol: usuario.rol,
     });
 
     setErrores({});
     setMensajeExito("");
-    setError("");
-  };
+};
 
   // Cerrar modal
-  const cerrarModal = () => {
+const cerrarModal = () => {
     if (guardando) return;
 
     setUsuarioSeleccionado(null);
     setErrores({});
-  };
+};
 
-  // Actualizar campos
-  const manejarCambio = (e) => {
+  // Manejar cambios de inputs
+const manejarCambio = (e) => {
     const { name, value } = e.target;
 
-    setDatosEdicion((datosAnteriores) => ({
-      ...datosAnteriores,
-      [name]: value,
+    setDatosEdicion((datos) => ({
+    ...datos,
+    [name]: value,
     }));
 
-    setErrores((erroresAnteriores) => ({
-      ...erroresAnteriores,
-      [name]: "",
-      general: "",
+    setErrores((anteriores) => ({
+    ...anteriores,
+    [name]: "",
+    general: "",
     }));
-  };
+};
 
   // Validar formulario
-  const validarFormulario = () => {
+const validarFormulario = () => {
     const nuevosErrores = {};
 
     const nombre = datosEdicion.nombre.trim();
     const correo = datosEdicion.correo.trim();
 
     if (!nombre) {
-      nuevosErrores.nombre = "El nombre es obligatorio.";
+    nuevosErrores.nombre = "El nombre es obligatorio.";
     } else if (nombre.length < 3 || nombre.length > 100) {
-      nuevosErrores.nombre =
+    nuevosErrores.nombre =
         "El nombre debe tener entre 3 y 100 caracteres.";
     }
 
     if (!correo) {
-      nuevosErrores.correo = "El correo es obligatorio.";
+    nuevosErrores.correo = "El correo es obligatorio.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
-      nuevosErrores.correo = "Ingresá un correo válido.";
+    nuevosErrores.correo = "Ingresá un correo válido.";
     }
 
     if (!["usuario", "administrador"].includes(datosEdicion.rol)) {
-      nuevosErrores.rol = "Seleccioná un rol válido.";
+    nuevosErrores.rol = "Seleccioná un rol válido.";
     }
 
     setErrores(nuevosErrores);
 
     return Object.keys(nuevosErrores).length === 0;
-  };
+};
 
   // Guardar edición
-  const guardarCambios = async (e) => {
+const guardarCambios = async (e) => {
     e.preventDefault();
 
     if (!validarFormulario()) return;
 
     try {
-      setGuardando(true);
-      setErrores({});
-      setMensajeExito("");
-      setError("");
+    setGuardando(true);
+    setErrores({});
+    setMensajeExito("");
 
-      const respuesta = await actualizarUsuario(
+    const respuesta = await actualizarUsuario(
         usuarioSeleccionado._id,
         {
-          nombre: datosEdicion.nombre.trim(),
-          correo: datosEdicion.correo.trim(),
-          rol: datosEdicion.rol,
+        nombre: datosEdicion.nombre.trim(),
+        correo: datosEdicion.correo.trim(),
+        rol: datosEdicion.rol,
         }
-      );
+    );
 
-      await actualizarListado();
+    await actualizarListado();
 
-      setUsuarioSeleccionado(null);
-      setMensajeExito(
+    setUsuarioSeleccionado(null);
+    setMensajeExito(
         respuesta?.mensaje || "¡Usuario actualizado correctamente!"
-      );
+    );
     } catch (error) {
-      const erroresBackend = error.response?.data?.errores;
+    const erroresBackend = error.response?.data?.errores;
 
-      if (erroresBackend?.length) {
+    if (erroresBackend?.length) {
         const nuevosErrores = {};
 
-        erroresBackend.forEach((errorBackend) => {
-          if (errorBackend.campo) {
-            nuevosErrores[errorBackend.campo] =
-              errorBackend.mensaje;
-          }
+        erroresBackend.forEach((item) => {
+        if (item.campo) {
+            nuevosErrores[item.campo] = item.mensaje;
+        }
         });
 
         setErrores({
-          ...nuevosErrores,
-          general:
-            Object.keys(nuevosErrores).length === 0
-              ? "No se pudieron guardar los cambios."
-              : "",
+        ...nuevosErrores,
+        general: Object.keys(nuevosErrores).length
+            ? ""
+            : obtenerMensajeError(error, "guardar los cambios"),
         });
-      } else {
+    } else {
         setErrores({
-          general:
-            error.response?.data?.mensaje ||
-            "No se pudieron guardar los cambios.",
+        general: obtenerMensajeError(error, "guardar los cambios"),
         });
-      }
-    } finally {
-      setGuardando(false);
     }
-  };
+    } finally {
+    setGuardando(false);
+    }
+};
 
   // Suspender o reactivar usuario
-  const manejarCambioEstado = async (usuario) => {
-    // Protección adicional en el frontend
+const manejarCambioEstado = async (usuario) => {
     if (esMiCuenta(usuario)) return;
 
     const nuevoEstado =
-      usuario.estado === "activo" ? "suspendido" : "activo";
+    usuario.estado === "activo" ? "suspendido" : "activo";
 
     const accion =
-      nuevoEstado === "suspendido" ? "suspender" : "reactivar";
+    nuevoEstado === "suspendido" ? "suspender" : "reactivar";
 
     const confirmado = window.confirm(
-      `¿Seguro que querés ${accion} la cuenta de ${usuario.nombre}?`
+    `¿Estás seguro de que querés ${accion} a ${usuario.nombre}?`
     );
 
     if (!confirmado) return;
 
     try {
-      setUsuarioProcesando(usuario._id);
-      setError("");
-      setMensajeExito("");
+    setUsuarioProcesando(usuario._id);
+    setError("");
+    setMensajeExito("");
 
-      const respuesta = await cambiarEstadoUsuario(
-        usuario._id,
-        nuevoEstado
-      );
+    await cambiarEstadoUsuario(usuario._id, nuevoEstado);
 
-      await actualizarListado();
+    await actualizarListado();
 
-      setMensajeExito(
-        respuesta?.mensaje ||
-          `Usuario ${nuevoEstado === "activo" ? "reactivado" : "suspendido"} correctamente.`
-      );
+    setMensajeExito(
+        nuevoEstado === "suspendido"
+        ? "Usuario suspendido correctamente."
+        : "Usuario reactivado correctamente."
+    );
     } catch (error) {
-      setError(
-        error.response?.data?.mensaje ||
-          "No se pudo modificar el estado del usuario."
-      );
+    setError(obtenerMensajeError(error, "cambiar el estado del usuario"));
     } finally {
-      setUsuarioProcesando(null);
+    setUsuarioProcesando(null);
     }
-  };
+};
 
-  // Abrir confirmación de eliminación
-  const abrirConfirmacionEliminacion = (usuario) => {
+  // Abrir confirmación para eliminar
+const abrirConfirmacionEliminacion = (usuario) => {
     if (esMiCuenta(usuario)) return;
 
     setUsuarioAEliminar(usuario);
-    setError("");
-    setMensajeExito("");
-  };
-
-  // Cancelar eliminación
-  const cancelarEliminacion = () => {
-    if (eliminando) return;
-
-    setUsuarioAEliminar(null);
-  };
+};
 
   // Eliminar usuario
-  const confirmarEliminacion = async () => {
+const confirmarEliminacion = async () => {
     if (!usuarioAEliminar || esMiCuenta(usuarioAEliminar)) return;
 
     try {
-      setEliminando(true);
-      setError("");
-      setMensajeExito("");
+    setEliminando(true);
+    setError("");
+    setMensajeExito("");
 
-      const respuesta = await eliminarUsuario(
-        usuarioAEliminar._id
-      );
+    await eliminarUsuario(usuarioAEliminar._id);
 
-      await actualizarListado();
+    setUsuarioAEliminar(null);
 
-      setUsuarioAEliminar(null);
-      setMensajeExito(
-        respuesta?.mensaje || "Usuario eliminado correctamente."
-      );
+    await actualizarListado();
+
+    setMensajeExito("Usuario eliminado correctamente.");
     } catch (error) {
-      setError(
-        error.response?.data?.mensaje ||
-          "No se pudo eliminar el usuario."
-      );
+    setError(obtenerMensajeError(error, "eliminar el usuario"));
     } finally {
-      setEliminando(false);
+    setEliminando(false);
     }
-  };
+};
 
-  return (
-    <main className="p-6">
-      <h1 className="text-2xl font-bold mb-6">
+  // Piezas compartidas entre la tabla y las tarjetas
+const renderEstado = (usuario) => (
+    <span
+    className={`shrink-0 rounded-full px-3 py-1 text-sm inline-block px-4 text-base font-semibold capitalize ${
+        usuario.estado === "activo"
+        ? "bg-green-100 text-green-700"
+        : "bg-red-100 text-red-700"
+    }`}
+    >
+    {usuario.estado}
+    </span>
+);
+
+const renderAcciones = (usuario, contenedor) => {
+    const esUsuarioLogueado = esMiCuenta(usuario);
+    const procesando = usuarioProcesando === usuario._id;
+
+    return (
+    <div className={contenedor}>
+        <button
+        type="button"
+        onClick={() => abrirModal(usuario)}
+        className="min-h-11 px-2 sm:px-3 py-2 rounded-lg text-sm lg:text-base bg-vino text-white hover:opacity-80"
+        >
+        Editar
+        </button>
+
+        <button
+        type="button"
+        onClick={() => manejarCambioEstado(usuario)}
+        disabled={esUsuarioLogueado || procesando}
+        className="min-h-11 px-2 sm:px-3 py-2 rounded-lg text-sm lg:text-base border border-oro bg-oro text-sobre-oro hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+        {procesando
+            ? "Procesando..."
+            : usuario.estado === "activo"
+            ? "Suspender"
+            : "Reactivar"}
+        </button>
+
+        <button
+        type="button"
+        onClick={() => abrirConfirmacionEliminacion(usuario)}
+        disabled={esUsuarioLogueado || procesando || eliminando}
+        className="min-h-11 px-2 sm:px-3 py-2 rounded-lg text-sm lg:text-base bg-marfil text-vino hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+        Eliminar
+        </button>
+    </div>
+    );
+};
+
+return (
+    <main className="w-full min-w-0 max-w-full p-4 sm:p-6 min-h-screen bg-[#0F1402] text-marfil">
+    <h1 className="text-2xl font-bold mb-6">
         Gestión de usuarios
-      </h1>
+    </h1>
 
       {/* Mensaje de éxito */}
-      {mensajeExito && (
+    {mensajeExito && (
         <p className="mb-4 rounded-lg bg-green-100 p-3 text-green-800">
-          {mensajeExito}
+        {mensajeExito}
         </p>
-      )}
+    )}
 
       {/* Error general */}
-      {error && (
+    {error && (
         <p className="mb-4 rounded-lg bg-red-100 p-3 text-red-700">
-          {error}
+        {error}
         </p>
-      )}
+    )}
 
       {/* Tabla */}
-      {cargando ? (
+    {cargando ? (
         <p className="text-center p-6">
-          Cargando usuarios...
+        Cargando usuarios...
         </p>
-      ) : (
+    ) : (
         <>
-          <div className="overflow-x-auto rounded-xl">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b">
-                  <th className="p-3">Nombre</th>
-                  <th className="p-3">Correo</th>
-                  <th className="p-3">Rol</th>
-                  <th className="p-3">Estado</th>
-                  <th className="p-3">Acciones</th>
-                </tr>
-              </thead>
+          {/* Tarjetas: celular y tablet */}
+        {usuarios.length === 0 ? (
+            <p className="lg:hidden rounded-xl border border-oro-claro p-6 text-center">
+            No hay usuarios registrados.
+            </p>
+        ) : (
+            <ul className="lg:hidden grid gap-3 md:grid-cols-2">
+            {usuarios.map((usuario) => (
+                <li
+                key={usuario._id}
+                className="min-w-0 rounded-xl border-b-2 border-oro-claro p-4 flex flex-col gap-3"
+                >
+                <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                    <p className="font-medium break-words">
+                        {usuario.nombre}
+                        {esMiCuenta(usuario) && (
+                        <span className="ml-2 text-xs text-gray-400">
+                            (Tu cuenta)
+                        </span>
+                        )}
+                    </p>
+                    <p className="text-sm break-all">{usuario.correo}</p>
+                    <p className="text-base font-semibold capitalize text-oro-claro">
+                        {usuario.rol}
+                    </p>
+                    </div>
+                    {renderEstado(usuario)}
+                </div>
 
-              <tbody>
+                {renderAcciones(usuario, "mt-auto grid grid-cols-3 gap-2")}
+                </li>
+            ))}
+            </ul>
+        )}
+
+          {/* Tabla: escritorio */}
+        <div className="hidden lg:block w-full max-w-full overflow-hidden rounded-xl border border-white/10">
+            <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-[850px] text-left border-collapse">
+                <thead className="bg-black/20 [&_th]:border-b [&_th]:border-oro-claro">
+                <tr className="border-b border-oro-claro">
+                    <th className="p-3 whitespace-nowrap">Nombre</th>
+                    <th className="p-3 whitespace-nowrap">Correo</th>
+                    <th className="p-3 whitespace-nowrap">Rol</th>
+                    <th className="p-3 whitespace-nowrap">Estado</th>
+                    <th className="p-3 whitespace-nowrap text-center">Acciones</th>
+                </tr>
+                </thead>
+
+                <tbody>
                 {usuarios.length === 0 ? (
-                  <tr>
+                    <tr>
                     <td colSpan="5" className="p-6 text-center">
-                      No hay usuarios registrados.
+                        No hay usuarios registrados.
                     </td>
-                  </tr>
+                    </tr>
                 ) : (
-                  usuarios.map((usuario) => {
+                    usuarios.map((usuario) => {
                     const esUsuarioLogueado = esMiCuenta(usuario);
-                    const procesando =
-                      usuarioProcesando === usuario._id;
 
                     return (
-                      <tr key={usuario._id} className="border-b">
-                        <td className="p-3">
-                          {usuario.nombre}
-                          {esUsuarioLogueado && (
-                            <span className="ml-2 text-xs text-gray-500">
-                              (Tu cuenta)
+                        <tr
+                        key={usuario._id}
+                        className="hover:bg-white/5 [&>td]:border-b [&>td]:border-oro-claro"
+                        >
+                        <td className="p-3 whitespace-nowrap">
+                            {usuario.nombre}
+
+                            {esUsuarioLogueado && (
+                            <span className="ml-2 text-xs text-gray-400">
+                                (Tu cuenta)
                             </span>
-                          )}
+                            )}
                         </td>
 
-                        <td className="p-3">{usuario.correo}</td>
-
-                        <td className="p-3">
-                          {usuario.rol}
+                        <td className="p-3 whitespace-nowrap">
+                            {usuario.correo}
                         </td>
 
-                        <td className="p-3">
-                          <span
-                            className={`rounded-full px-3 py-1 text-sm ${
-                              usuario.estado === "activo"
-                                ? "bg-green-100 text-green-700"
-                                : "bg-red-100 text-red-700"
-                            }`}
-                          >
-                            {usuario.estado}
-                          </span>
+                        <td className="p-3 whitespace-nowrap capitalize text-base font-semibold text-oro-claro">
+                            {usuario.rol}
+                        </td>
+
+                        <td className="p-3 whitespace-nowrap">
+                            {renderEstado(usuario)}
                         </td>
 
                         <td className="p-3">
-                          <div className="flex flex-wrap gap-2">
-                            <button
-                              type="button"
-                              onClick={() => abrirModal(usuario)}
-                              className="px-3 py-2 rounded-lg bg-vino text-white hover:opacity-80"
-                            >
-                              Editar
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() =>
-                                manejarCambioEstado(usuario)
-                              }
-                              disabled={
-                                esUsuarioLogueado || procesando
-                              }
-                              title={
-                                esUsuarioLogueado
-                                  ? "No podés modificar el estado de tu propia cuenta"
-                                  : ""
-                              }
-                              className="px-3 py-2 rounded-lg border border-gray-400 disabled:opacity-40 disabled:cursor-not-allowed"
-                            >
-                              {procesando
-                                ? "Procesando..."
-                                : usuario.estado === "activo"
-                                  ? "Suspender"
-                                  : "Reactivar"}
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() =>
-                                abrirConfirmacionEliminacion(usuario)
-                              }
-                              disabled={
-                                esUsuarioLogueado ||
-                                procesando ||
-                                eliminando
-                              }
-                              title={
-                                esUsuarioLogueado
-                                  ? "No podés eliminar tu propia cuenta"
-                                  : ""
-                              }
-                              className="px-3 py-2 rounded-lg bg-red-700 text-white hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
-                            >
-                              Eliminar
-                            </button>
-                          </div>
+                            {renderAcciones(usuario, "flex min-w-max justify-center gap-2")}
                         </td>
-                      </tr>
+                        </tr>
                     );
-                  })
+                    })
                 )}
-              </tbody>
+                </tbody>
             </table>
-          </div>
+            </div>
+        </div>
 
           {/* Paginación */}
-          {paginacion && paginacion.totalPaginas > 1 && (
+        {paginacion && paginacion.totalPaginas > 1 && (
             <div className="flex flex-wrap items-center justify-between gap-4 mt-6">
-              <p>
-                Página {paginacion.pagina} de{" "}
-                {paginacion.totalPaginas}
+            <p>
+                Página {paginacion.pagina} de {paginacion.totalPaginas}
                 {" · "}
                 {paginacion.total} usuarios
-              </p>
+            </p>
 
-              <div className="flex gap-2">
+            <div className="flex gap-2">
                 <button
-                  type="button"
-                  onClick={() =>
-                    setPagina((actual) => actual - 1)
-                  }
-                  disabled={pagina <= 1}
-                  className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-40"
+                type="button"
+                onClick={() => setPagina((actual) => actual - 1)}
+                disabled={pagina <= 1}
+                className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-40"
                 >
-                  Anterior
+                Anterior
                 </button>
 
                 <button
-                  type="button"
-                  onClick={() =>
-                    setPagina((actual) => actual + 1)
-                  }
-                  disabled={pagina >= paginacion.totalPaginas}
-                  className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-40"
+                type="button"
+                onClick={() => setPagina((actual) => actual + 1)}
+                disabled={pagina >= paginacion.totalPaginas}
+                className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-40"
                 >
-                  Siguiente
+                Siguiente
                 </button>
-              </div>
             </div>
-          )}
+            </div>
+        )}
         </>
-      )}
+    )}
 
       {/* Modal de edición */}
-      {usuarioSeleccionado && (
+    {usuarioSeleccionado && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <form
+        <form
             onSubmit={guardarCambios}
             noValidate
-            className="w-full max-w-lg rounded-xl bg-card p-6 shadow-xl"
-          >
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl bg-card text-tinta p-6 shadow-xl"
+        >
             <h2 className="text-xl font-bold mb-6">
-              Editar usuario
+            Editar usuario
             </h2>
 
             <div className="flex flex-col gap-4">
-              <div>
+            <div>
                 <label htmlFor="nombre" className="block mb-1">
-                  Nombre
+                Nombre
                 </label>
 
                 <input
-                  id="nombre"
-                  name="nombre"
-                  type="text"
-                  value={datosEdicion.nombre}
-                  onChange={manejarCambio}
-                  maxLength={100}
-                  className="w-full rounded-lg border border-gray-400 p-2"
+                id="nombre"
+                name="nombre"
+                type="text"
+                value={datosEdicion.nombre}
+                onChange={manejarCambio}
+                maxLength={100}
+                className="w-full rounded-lg border border-gray-400 p-2"
                 />
 
                 {errores.nombre && (
-                  <p className="text-red-500 text-sm mt-1">
+                <p className="text-red-500 text-sm mt-1">
                     {errores.nombre}
-                  </p>
+                </p>
                 )}
-              </div>
+            </div>
 
-              <div>
+            <div>
                 <label htmlFor="correo" className="block mb-1">
-                  Correo
+                Correo
                 </label>
 
                 <input
-                  id="correo"
-                  name="correo"
-                  type="email"
-                  value={datosEdicion.correo}
-                  onChange={manejarCambio}
-                  className="w-full rounded-lg border border-gray-400 p-2"
+                id="correo"
+                name="correo"
+                type="email"
+                value={datosEdicion.correo}
+                onChange={manejarCambio}
+                className="w-full rounded-lg border border-gray-400 p-2"
                 />
 
                 {errores.correo && (
-                  <p className="text-red-500 text-sm mt-1">
+                <p className="text-red-500 text-sm mt-1">
                     {errores.correo}
-                  </p>
+                </p>
                 )}
-              </div>
+            </div>
 
-              <div>
+            <div>
                 <label htmlFor="rol" className="block mb-1">
-                  Rol
+                Rol
                 </label>
 
                 <select
-                  id="rol"
-                  name="rol"
-                  value={datosEdicion.rol}
-                  onChange={manejarCambio}
-                  className="w-full rounded-lg border border-gray-400 p-2"
+                id="rol"
+                name="rol"
+                value={datosEdicion.rol}
+                onChange={manejarCambio}
+                className="w-full rounded-lg border border-gray-400 p-2"
                 >
-                  <option value="usuario">Usuario</option>
-                  <option value="administrador">
-                    Administrador
-                  </option>
+                <option value="usuario">Usuario</option>
+                <option value="administrador">Administrador</option>
                 </select>
 
                 {errores.rol && (
-                  <p className="text-red-500 text-sm mt-1">
+                <p className="text-red-500 text-sm mt-1">
                     {errores.rol}
-                  </p>
-                )}
-              </div>
-
-              {errores.general && (
-                <p className="text-red-500 text-sm">
-                  {errores.general}
                 </p>
-              )}
+                )}
+            </div>
+
+            {errores.general && (
+                <p className="rounded-lg bg-red-100 p-3 text-red-700 text-sm">
+                {errores.general}
+                </p>
+            )}
             </div>
 
             <div className="flex justify-end gap-3 mt-6">
-              <button
+            <button
                 type="button"
                 onClick={cerrarModal}
                 disabled={guardando}
                 className="px-4 py-2 rounded-lg border disabled:opacity-50"
-              >
+            >
                 Cancelar
-              </button>
+            </button>
 
-              <button
+            <button
                 type="submit"
                 disabled={guardando}
                 className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-50"
-              >
+            >
                 {guardando ? "Guardando..." : "Guardar cambios"}
-              </button>
+            </button>
             </div>
-          </form>
+        </form>
         </div>
-      )}
+    )}
 
       {/* Modal de confirmación de eliminación */}
-      {usuarioAEliminar && (
+    {usuarioAEliminar && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-xl bg-card p-6 shadow-xl">
+        <div className="w-full max-w-md rounded-xl bg-card text-tinta p-6 shadow-xl">
             <h2 className="text-xl font-bold mb-3">
-              Eliminar usuario
+            Eliminar usuario
             </h2>
 
             <p className="mb-6">
-              ¿Estás seguro de que querés eliminar a{" "}
-              <strong>{usuarioAEliminar.nombre}</strong>?
-              Esta acción no se puede deshacer.
+            ¿Estás seguro de que querés eliminar a{" "}
+            <strong>{usuarioAEliminar.nombre}</strong>?
+            Esta acción no se puede deshacer.
             </p>
 
             <div className="flex justify-end gap-3">
-              <button
+            <button
                 type="button"
-                onClick={cancelarEliminacion}
+                onClick={() => setUsuarioAEliminar(null)}
                 disabled={eliminando}
                 className="px-4 py-2 rounded-lg border disabled:opacity-50"
-              >
+            >
                 Cancelar
-              </button>
+            </button>
 
-              <button
+            <button
                 type="button"
                 onClick={confirmarEliminacion}
                 disabled={eliminando}
                 className="px-4 py-2 rounded-lg bg-red-700 text-white disabled:opacity-50"
-              >
-                {eliminando ? "Eliminando..." : "Confirmar eliminación"}
-              </button>
+            >
+                {eliminando ? "Eliminando..." : "Sí, eliminar"}
+            </button>
             </div>
-          </div>
         </div>
-      )}
+        </div>
+    )}
     </main>
-  );
+);
 };
 
 export default AdminUsuarios;
-
-
-
