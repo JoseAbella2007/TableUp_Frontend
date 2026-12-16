@@ -1,413 +1,479 @@
 import { useEffect, useState } from "react";
 import {
-obtenerUsuarios,
-actualizarUsuario,
+  obtenerUsuarios,
+  actualizarUsuario,
+  cambiarEstadoUsuario,
 } from "../service/usuarios";
 
 const AdminUsuarios = () => {
   // Usuarios y paginación
-const [usuarios, setUsuarios] = useState([]);
-const [paginacion, setPaginacion] = useState(null);
-const [pagina, setPagina] = useState(1);
+  const [usuarios, setUsuarios] = useState([]);
+  const [paginacion, setPaginacion] = useState(null);
+  const [pagina, setPagina] = useState(1);
 
-  // Estados de carga y errores
-const [cargando, setCargando] = useState(true);
-const [error, setError] = useState("");
+  // Carga y mensajes
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
+  const [mensajeExito, setMensajeExito] = useState("");
 
-  // Estados del modal de edición
-const [usuarioSeleccionado, setUsuarioSeleccionado] = useState(null);
+  // Modal de edición
+  const [usuarioSeleccionado, setUsuarioSeleccionado] = useState(null);
 
-const [datosEdicion, setDatosEdicion] = useState({
+  const [datosEdicion, setDatosEdicion] = useState({
     nombre: "",
     correo: "",
     rol: "usuario",
-});
+  });
 
-const [errores, setErrores] = useState({});
-const [guardando, setGuardando] = useState(false);
+  const [errores, setErrores] = useState({});
+  const [guardando, setGuardando] = useState(false);
 
-  // Obtener usuarios del backend
-useEffect(() => {
+  // Evita repetir cambios de estado
+  const [usuarioProcesando, setUsuarioProcesando] = useState(null);
+
+  // Obtener usuarios
+  useEffect(() => {
     const cargarUsuarios = async () => {
-    try {
+      try {
         setCargando(true);
         setError("");
 
-    const respuesta = await obtenerUsuarios(pagina);
+        const respuesta = await obtenerUsuarios(pagina);
 
         setUsuarios(respuesta.usuarios || []);
         setPaginacion(respuesta.paginacion);
-    } catch (error) {
+      } catch (error) {
         setError(
-        error.response?.data?.mensaje ||
+          error.response?.data?.mensaje ||
             "No se pudieron cargar los usuarios."
         );
-    } finally {
+      } finally {
         setCargando(false);
-    }
+      }
     };
 
     cargarUsuarios();
-}, [pagina]);
+  }, [pagina]);
 
-  // Abrir modal con los datos del usuario seleccionado
-    const abrirModal = (usuario) => {
+  // Abrir modal
+  const abrirModal = (usuario) => {
     setUsuarioSeleccionado(usuario);
 
     setDatosEdicion({
-    nombre: usuario.nombre,
-    correo: usuario.correo,
-    rol: usuario.rol,
+      nombre: usuario.nombre,
+      correo: usuario.correo,
+      rol: usuario.rol,
     });
 
     setErrores({});
-};
+    setMensajeExito("");
+    setError("");
+  };
 
   // Cerrar modal
-const cerrarModal = () => {
+  const cerrarModal = () => {
     if (guardando) return;
 
     setUsuarioSeleccionado(null);
     setErrores({});
-};
+  };
 
-  // Actualizar campos del formulario
-const manejarCambio = (e) => {
+  // Cambiar campos
+  const manejarCambio = (e) => {
     const { name, value } = e.target;
 
     setDatosEdicion((datosAnteriores) => ({
-    ...datosAnteriores,
-    [name]: value,
+      ...datosAnteriores,
+      [name]: value,
     }));
 
     setErrores((erroresAnteriores) => ({
-    ...erroresAnteriores,
-    [name]: "",
-    general: "",
+      ...erroresAnteriores,
+      [name]: "",
+      general: "",
     }));
-};
+  };
 
   // Validar formulario
-const validarFormulario = () => {
+  const validarFormulario = () => {
     const nuevosErrores = {};
 
     const nombre = datosEdicion.nombre.trim();
     const correo = datosEdicion.correo.trim();
 
     if (!nombre) {
-    nuevosErrores.nombre = "El nombre es obligatorio.";
+      nuevosErrores.nombre = "El nombre es obligatorio.";
     } else if (nombre.length < 3 || nombre.length > 100) {
-    nuevosErrores.nombre =
+      nuevosErrores.nombre =
         "El nombre debe tener entre 3 y 100 caracteres.";
     }
 
     if (!correo) {
-    nuevosErrores.correo = "El correo es obligatorio.";
+      nuevosErrores.correo = "El correo es obligatorio.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
-    nuevosErrores.correo = "Ingresá un correo válido.";
+      nuevosErrores.correo = "Ingresá un correo válido.";
     }
 
     if (!["usuario", "administrador"].includes(datosEdicion.rol)) {
-    nuevosErrores.rol = "Seleccioná un rol válido.";
+      nuevosErrores.rol = "Seleccioná un rol válido.";
     }
 
     setErrores(nuevosErrores);
 
     return Object.keys(nuevosErrores).length === 0;
-};
+  };
 
-  // Guardar cambios del usuario
-const guardarCambios = async (e) => {
+  // Guardar edición
+  const guardarCambios = async (e) => {
     e.preventDefault();
 
     if (!validarFormulario()) return;
 
     try {
-    setGuardando(true);
-    setErrores({});
+      setGuardando(true);
+      setErrores({});
+      setMensajeExito("");
 
-    await actualizarUsuario(usuarioSeleccionado._id, {
+      await actualizarUsuario(usuarioSeleccionado._id, {
         nombre: datosEdicion.nombre.trim(),
         correo: datosEdicion.correo.trim(),
         rol: datosEdicion.rol,
-    });
+      });
 
-      // Actualizar la tabla consultando nuevamente al backend
-    const respuesta = await obtenerUsuarios(pagina);
+      // Actualizar la tabla sin recargar la página
+      const respuestaUsuarios = await obtenerUsuarios(pagina);
 
-    setUsuarios(respuesta.usuarios || []);
-    setPaginacion(respuesta.paginacion);
+      setUsuarios(respuestaUsuarios.usuarios || []);
+      setPaginacion(respuestaUsuarios.paginacion);
 
-    setUsuarioSeleccionado(null);
-    setErrores({});
+      setUsuarioSeleccionado(null);
+      setMensajeExito("¡Usuario actualizado correctamente!");
     } catch (error) {
-    const erroresBackend = error.response?.data?.errores;
+      const erroresBackend = error.response?.data?.errores;
 
-    if (erroresBackend?.length) {
+      if (erroresBackend?.length) {
         const nuevosErrores = {};
 
         erroresBackend.forEach((error) => {
-        if (error.campo) {
+          if (error.campo) {
             nuevosErrores[error.campo] = error.mensaje;
-        }
+          }
         });
 
         setErrores({
-        ...nuevosErrores,
-        general: Object.keys(nuevosErrores).length
+          ...nuevosErrores,
+          general: Object.keys(nuevosErrores).length
             ? ""
             : "No se pudieron guardar los cambios.",
         });
-    } else {
+      } else {
         setErrores({
-        general:
+          general:
             error.response?.data?.mensaje ||
             "No se pudieron guardar los cambios.",
         });
-    }
+      }
     } finally {
-    setGuardando(false);
+      setGuardando(false);
     }
-};
+  };
 
-return (
+  // Suspender o reactivar usuario
+  const manejarCambioEstado = async (usuario) => {
+    const nuevoEstado =
+      usuario.estado === "activo" ? "suspendido" : "activo";
+
+    const accion =
+      nuevoEstado === "suspendido" ? "suspender" : "reactivar";
+
+    const confirmado = window.confirm(
+      `¿Estás seguro de que querés ${accion} a ${usuario.nombre}?`
+    );
+
+    if (!confirmado) return;
+
+    try {
+      setUsuarioProcesando(usuario._id);
+      setError("");
+      setMensajeExito("");
+
+      await cambiarEstadoUsuario(usuario._id, nuevoEstado);
+
+      // Actualizar el estado visible sin recargar la página
+      setUsuarios((usuariosAnteriores) =>
+        usuariosAnteriores.map((u) =>
+          u._id === usuario._id
+            ? { ...u, estado: nuevoEstado }
+            : u
+        )
+      );
+
+      setMensajeExito(
+        nuevoEstado === "suspendido"
+          ? "Usuario suspendido correctamente."
+          : "Usuario reactivado correctamente."
+      );
+    } catch (error) {
+      setError(
+        error.response?.data?.mensaje ||
+          "No se pudo cambiar el estado del usuario."
+      );
+    } finally {
+      setUsuarioProcesando(null);
+    }
+  };
+
+  return (
     <main className="p-6">
-    <h1 className="text-2xl font-bold mb-6">
+      <h1 className="text-2xl font-bold mb-6">
         Gestión de usuarios
-    </h1>
+      </h1>
 
-      {/* Tabla de usuarios */}
-    {cargando ? (
+      {/* Mensaje de éxito */}
+      {mensajeExito && (
+        <p className="mb-4 rounded-lg bg-green-100 p-3 text-green-800">
+          {mensajeExito}
+        </p>
+      )}
+
+      {/* Mensaje de error */}
+      {error && (
+        <p className="mb-4 rounded-lg bg-red-100 p-3 text-red-800">
+          {error}
+        </p>
+      )}
+
+      {/* Tabla */}
+      {cargando ? (
         <p className="text-center p-6">
-        Cargando usuarios...
+          Cargando usuarios...
         </p>
-    ) : error ? (
-        <p className="text-red-500 text-center p-6">
-        {error}
-        </p>
-    ) : (
+      ) : (
         <>
-        <div className="overflow-x-auto rounded-xl">
+          <div className="overflow-x-auto rounded-xl">
             <table className="w-full text-left border-collapse">
-            <thead>
+              <thead>
                 <tr className="border-b">
-                <th className="p-3">Nombre</th>
-                <th className="p-3">Correo</th>
-                <th className="p-3">Rol</th>
-                <th className="p-3">Estado</th>
-                <th className="p-3">Acciones</th>
+                  <th className="p-3">Nombre</th>
+                  <th className="p-3">Correo</th>
+                  <th className="p-3">Rol</th>
+                  <th className="p-3">Estado</th>
+                  <th className="p-3">Acciones</th>
                 </tr>
-            </thead>
+              </thead>
 
-            <tbody>
+              <tbody>
                 {usuarios.length === 0 ? (
-                <tr>
-                    <td
-                    colSpan="5"
-                    className="p-6 text-center"
-                    >
-                    No hay usuarios registrados.
+                  <tr>
+                    <td colSpan="5" className="p-6 text-center">
+                      No hay usuarios registrados.
                     </td>
-                </tr>
+                  </tr>
                 ) : (
-                usuarios.map((usuario) => (
-                    <tr
-                    key={usuario._id}
-                    className="border-b"
-                    >
-                    <td className="p-3">
-                        {usuario.nombre}
-                    </td>
+                  usuarios.map((usuario) => (
+                    <tr key={usuario._id} className="border-b">
+                      <td className="p-3">{usuario.nombre}</td>
+                      <td className="p-3">{usuario.correo}</td>
+                      <td className="p-3">{usuario.rol}</td>
 
-                    <td className="p-3">
-                        {usuario.correo}
-                    </td>
-
-                    <td className="p-3">
-                        {usuario.rol}
-                    </td>
-
-                    <td className="p-3">
-                        {usuario.estado}
-                    </td>
-
-                    <td className="p-3">
-                        <button
-                        type="button"
-                        onClick={() => abrirModal(usuario)}
-                        className="px-3 py-2 rounded-lg bg-vino text-white hover:opacity-80"
+                      <td className="p-3">
+                        <span
+                          className={`rounded-full px-3 py-1 text-sm ${
+                            usuario.estado === "activo"
+                              ? "bg-green-100 text-green-800"
+                              : "bg-red-100 text-red-800"
+                          }`}
                         >
-                        Editar
-                        </button>
-                    </td>
+                          {usuario.estado}
+                        </span>
+                      </td>
+
+                      <td className="p-3">
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => abrirModal(usuario)}
+                            className="px-3 py-2 rounded-lg bg-vino text-white hover:opacity-80"
+                          >
+                            Editar
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => manejarCambioEstado(usuario)}
+                            disabled={usuarioProcesando === usuario._id}
+                            className={`px-3 py-2 rounded-lg text-white hover:opacity-80 disabled:opacity-50 ${
+                              usuario.estado === "activo"
+                                ? "bg-red-700"
+                                : "bg-green-700"
+                            }`}
+                          >
+                            {usuarioProcesando === usuario._id
+                              ? "Procesando..."
+                              : usuario.estado === "activo"
+                                ? "Suspender"
+                                : "Reactivar"}
+                          </button>
+                        </div>
+                      </td>
                     </tr>
-                ))
+                  ))
                 )}
-            </tbody>
+              </tbody>
             </table>
-        </div>
+          </div>
 
           {/* Paginación */}
-        {paginacion && paginacion.totalPaginas > 1 && (
+          {paginacion && paginacion.totalPaginas > 1 && (
             <div className="flex flex-wrap items-center justify-between gap-4 mt-6">
-            <p>
+              <p>
                 Página {paginacion.pagina} de{" "}
                 {paginacion.totalPaginas}
                 {" · "}
                 {paginacion.total} usuarios
-            </p>
+              </p>
 
-            <div className="flex gap-2">
+              <div className="flex gap-2">
                 <button
-                type="button"
-                onClick={() => setPagina((actual) => actual - 1)}
-                disabled={pagina <= 1}
-                className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-40"
+                  type="button"
+                  onClick={() => setPagina((actual) => actual - 1)}
+                  disabled={pagina <= 1}
+                  className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-40"
                 >
-                Anterior
+                  Anterior
                 </button>
 
                 <button
-                type="button"
-                onClick={() => setPagina((actual) => actual + 1)}
-                disabled={pagina >= paginacion.totalPaginas}
-                className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-40"
+                  type="button"
+                  onClick={() => setPagina((actual) => actual + 1)}
+                  disabled={pagina >= paginacion.totalPaginas}
+                  className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-40"
                 >
-                Siguiente
+                  Siguiente
                 </button>
+              </div>
             </div>
-            </div>
-        )}
+          )}
         </>
-    )}
+      )}
 
       {/* Modal de edición */}
-    {usuarioSeleccionado && (
+      {usuarioSeleccionado && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-        <form
+          <form
             onSubmit={guardarCambios}
             noValidate
             className="w-full max-w-lg rounded-xl bg-card p-6 shadow-xl"
-        >
+          >
             <h2 className="text-xl font-bold mb-6">
-            Editar usuario
+              Editar usuario
             </h2>
 
             <div className="flex flex-col gap-4">
               {/* Nombre */}
-            <div>
-                <label
-                htmlFor="nombre"
-                className="block mb-1"
-                >
-                Nombre
+              <div>
+                <label htmlFor="nombre" className="block mb-1">
+                  Nombre
                 </label>
 
                 <input
-                id="nombre"
-                name="nombre"
-                type="text"
-                value={datosEdicion.nombre}
-                onChange={manejarCambio}
-                maxLength={100}
-                className="w-full rounded-lg border border-gray-400 p-2"
+                  id="nombre"
+                  name="nombre"
+                  type="text"
+                  value={datosEdicion.nombre}
+                  onChange={manejarCambio}
+                  maxLength={100}
+                  className="w-full rounded-lg border border-gray-400 p-2"
                 />
 
                 {errores.nombre && (
-                <p className="text-red-500 text-sm mt-1">
+                  <p className="text-red-500 text-sm mt-1">
                     {errores.nombre}
-                </p>
+                  </p>
                 )}
-            </div>
+              </div>
 
               {/* Correo */}
-            <div>
-                <label
-                htmlFor="correo"
-                className="block mb-1"
-                >
-                Correo
+              <div>
+                <label htmlFor="correo" className="block mb-1">
+                  Correo
                 </label>
 
                 <input
-                id="correo"
-                name="correo"
-                type="email"
-                value={datosEdicion.correo}
-                onChange={manejarCambio}
-                className="w-full rounded-lg border border-gray-400 p-2"
+                  id="correo"
+                  name="correo"
+                  type="email"
+                  value={datosEdicion.correo}
+                  onChange={manejarCambio}
+                  className="w-full rounded-lg border border-gray-400 p-2"
                 />
 
                 {errores.correo && (
-                <p className="text-red-500 text-sm mt-1">
+                  <p className="text-red-500 text-sm mt-1">
                     {errores.correo}
-                </p>
+                  </p>
                 )}
-            </div>
+              </div>
 
               {/* Rol */}
-            <div>
-                <label
-                htmlFor="rol"
-                className="block mb-1"
-                >
-                Rol
+              <div>
+                <label htmlFor="rol" className="block mb-1">
+                  Rol
                 </label>
 
                 <select
-                id="rol"
-                name="rol"
-                value={datosEdicion.rol}
-                onChange={manejarCambio}
-                className="w-full rounded-lg border border-gray-400 p-2"
+                  id="rol"
+                  name="rol"
+                  value={datosEdicion.rol}
+                  onChange={manejarCambio}
+                  className="w-full rounded-lg border border-gray-400 p-2"
                 >
-                <option value="usuario">Usuario</option>
-                <option value="administrador">
+                  <option value="usuario">Usuario</option>
+                  <option value="administrador">
                     Administrador
-                </option>
+                  </option>
                 </select>
 
                 {errores.rol && (
-                <p className="text-red-500 text-sm mt-1">
+                  <p className="text-red-500 text-sm mt-1">
                     {errores.rol}
-                </p>
+                  </p>
                 )}
-            </div>
+              </div>
 
-              {/* Error general */}
-            {errores.general && (
+              {/* Error del formulario */}
+              {errores.general && (
                 <p className="text-red-500 text-sm">
-                {errores.general}
+                  {errores.general}
                 </p>
-            )}
+              )}
             </div>
 
             {/* Botones */}
             <div className="flex justify-end gap-3 mt-6">
-            <button
+              <button
                 type="button"
                 onClick={cerrarModal}
                 disabled={guardando}
                 className="px-4 py-2 rounded-lg border disabled:opacity-50"
-            >
+              >
                 Cancelar
-            </button>
+              </button>
 
-            <button
+              <button
                 type="submit"
                 disabled={guardando}
                 className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-50"
-            >
-                {guardando
-                ? "Guardando..."
-                : "Guardar cambios"}
-            </button>
+              >
+                {guardando ? "Guardando..." : "Guardar cambios"}
+              </button>
             </div>
-        </form>
+          </form>
         </div>
-    )}
+      )}
     </main>
-);
+  );
 };
 
 export default AdminUsuarios;
+

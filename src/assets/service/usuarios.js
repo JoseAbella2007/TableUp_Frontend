@@ -9,3 +9,11 @@ export const actualizarUsuario = async (id, datos) => {
 const respuesta = await api.put(`/admin/usuarios/${id}`, datos);
 return respuesta.data;
 };
+
+export const cambiarEstadoUsuario = async (id, estado) => {
+const respuesta = await api.patch(`/admin/usuarios/${id}/estado`, {
+    estado,
+});
+
+return respuesta.data;
+};
