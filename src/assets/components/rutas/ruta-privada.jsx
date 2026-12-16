@@ -6,11 +6,13 @@ import { useAuth } from "../../context/AuthContext";
 // Sin sesión → al login, guardando en "desde" la página que quería abrir
 // para que el login la devuelva ahí después de ingresar.
 const RutaPrivada = () => {
-  const { estaLogueado } = useAuth();
+  const { estaLogueado, sesionVencida } = useAuth();
   const ubicacion = useLocation();
 
   if (!estaLogueado) {
-    return <Navigate to={RUTAS.LOGIN} replace state={{ desde: ubicacion.pathname }} />;
+    // Si la sesión venció, se agrega ?sesion=expirada para que el login muestre el aviso.
+    const destino = sesionVencida ? `${RUTAS.LOGIN}?sesion=expirada` : RUTAS.LOGIN;
+    return <Navigate to={destino} replace state={{ desde: ubicacion.pathname }} />;
   }
 
   return <Outlet />;
