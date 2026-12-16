@@ -52,8 +52,6 @@ function App() {
         <Route element={<RutaAdmin />}>
           <Route path={RUTAS.ADMIN} element={<AdminInicio />} />
           <Route path={RUTAS.ADMIN_USUARIOS} element={<AdminUsuarios />} />
-          <Route path={RUTAS.ADMIN_RESERVAS} element={<Proximamente titulo="Gestión de reservas" />} />
-          <Route path={RUTAS.ADMIN_USUARIOS} element={<Proximamente titulo="Gestión de usuarios" />} />
           <Route path={RUTAS.ADMIN_RESERVAS} element={<AdminReservas />} />
           <Route path={RUTAS.ADMIN_MESAS} element={<AdminMesas />} />
           <Route path={RUTAS.ADMIN_RESENAS} element={<AdminResenas />} />
