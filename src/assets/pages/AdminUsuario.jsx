@@ -32,6 +32,7 @@ const [guardando, setGuardando] = useState(false);
 
   // Suspender / reactivar
 const [usuarioProcesando, setUsuarioProcesando] = useState(null);
+const [usuarioACambiar, setUsuarioACambiar] = useState(null);
 
   // Eliminar
 const [usuarioAEliminar, setUsuarioAEliminar] = useState(null);
@@ -236,22 +237,21 @@ const guardarCambios = async (e) => {
 };
 
   // Suspender o reactivar usuario
-const manejarCambioEstado = async (usuario) => {
-    if (esMiCuenta(usuario)) return;
+const manejarCambioEstado = (usuario) => {
+if (esMiCuenta(usuario)) return;
 
-    const nuevoEstado =
+setUsuarioACambiar(usuario);
+};
+
+const confirmarCambioEstado = async () => {
+const usuario = usuarioACambiar;
+
+if (!usuario || esMiCuenta(usuario)) return;
+
+const nuevoEstado =
     usuario.estado === "activo" ? "suspendido" : "activo";
 
-    const accion =
-    nuevoEstado === "suspendido" ? "suspender" : "reactivar";
-
-    const confirmado = window.confirm(
-    `¿Estás seguro de que querés ${accion} a ${usuario.nombre}?`
-    );
-
-    if (!confirmado) return;
-
-    try {
+try {
     setUsuarioProcesando(usuario._id);
     setError("");
     setMensajeExito("");
@@ -261,15 +261,16 @@ const manejarCambioEstado = async (usuario) => {
     await actualizarListado();
 
     setMensajeExito(
-        nuevoEstado === "suspendido"
+    nuevoEstado === "suspendido"
         ? "Usuario suspendido correctamente."
         : "Usuario reactivado correctamente."
     );
-    } catch (error) {
+} catch (error) {
     setError(obtenerMensajeError(error, "cambiar el estado del usuario"));
-    } finally {
+} finally {
+    setUsuarioACambiar(null);
     setUsuarioProcesando(null);
-    }
+}
 };
 
   // Abrir confirmación para eliminar
@@ -621,6 +622,59 @@ return (
         </form>
         </div>
     )}
+    
+{usuarioACambiar && (
+<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-estado"
+    className="w-full max-w-md rounded-xl bg-card text-tinta p-6 shadow-xl"
+    >
+    <h2 id="titulo-estado" className="text-xl font-bold mb-3">
+        {usuarioACambiar.estado === "activo"
+        ? "Suspender usuario"
+        : "Reactivar usuario"}
+    </h2>
+
+    <p className="mb-2">
+        ¿Estás seguro de que querés{" "}
+        {usuarioACambiar.estado === "activo" ? "suspender" : "reactivar"} a{" "}
+        <strong>{usuarioACambiar.nombre}</strong>?
+    </p>
+
+    <p className="mb-6 text-sm text-suave">
+        {usuarioACambiar.estado === "activo"
+        ? "No va a poder iniciar sesión hasta que lo reactives."
+        : "Va a poder iniciar sesión nuevamente."}
+    </p>
+
+    <div className="flex justify-end gap-3">
+        <button
+        type="button"
+        onClick={() => setUsuarioACambiar(null)}
+        disabled={usuarioProcesando !== null}
+        className="min-h-11 px-4 py-2 rounded-lg border disabled:opacity-50"
+        >
+        Cancelar
+        </button>
+
+        <button
+        type="button"
+        onClick={confirmarCambioEstado}
+        disabled={usuarioProcesando !== null}
+        className="min-h-11 px-4 py-2 rounded-lg bg-vino text-white hover:opacity-80 disabled:opacity-50"
+        >
+        {usuarioProcesando !== null
+            ? "Procesando..."
+            : usuarioACambiar.estado === "activo"
+            ? "Sí, suspender"
+            : "Sí, reactivar"}
+        </button>
+    </div>
+    </div>
+</div>
+)}
 
       {/* Modal de confirmación de eliminación */}
     {usuarioAEliminar && (
