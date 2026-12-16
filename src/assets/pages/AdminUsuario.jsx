@@ -622,7 +622,7 @@ return (
                 onChange={manejarCambio}
                 className="w-full rounded-lg border border-gray-400 p-2"
                 >
-                <option value="usuario">Usuario</option>
+                <option value="usuario" disabled={esMiCuenta(usuarioSeleccionado)}>Usuario</option>
                 <option value="administrador">Administrador</option>
                 </select>
 
