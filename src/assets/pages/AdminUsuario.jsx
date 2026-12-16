@@ -14,6 +14,7 @@ const { usuario: usuarioLogueado } = useAuth();
 const [usuarios, setUsuarios] = useState([]);
 const [paginacion, setPaginacion] = useState(null);
 const [pagina, setPagina] = useState(1);
+const [busqueda, setBusqueda] = useState("");
 
   // Estados generales
 const [cargando, setCargando] = useState(true);
@@ -114,6 +115,14 @@ const actualizarListado = async () => {
     setUsuarios(lista);
     setPaginacion(respuesta.paginacion);
 };
+const usuariosFiltrados = usuarios.filter((usuario) => {
+    const termino = busqueda.trim().toLowerCase();
+
+    return (
+        usuario.nombre.toLowerCase().includes(termino) ||
+        usuario.correo.toLowerCase().includes(termino)
+    );
+});
 
   // Abrir modal de edición
 const abrirModal = (usuario) => {
@@ -374,6 +383,36 @@ return (
         {error}
         </p>
     )}
+    {/* Buscador de usuarios */}
+<div className="mb-6">
+    <label
+        htmlFor="buscarUsuario"
+        className="block mb-2 font-medium"
+    >
+        Buscar usuarios
+    </label>
+
+    <div className="flex flex-col sm:flex-row gap-3">
+        <input
+            id="buscarUsuario"
+            type="text"
+            placeholder="Buscar por nombre o correo..."
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value.toLowerCase())}
+            maxLength={50}
+            className="w-full max-w-md border border-[#7a5c22] bg-[#161d1a] text-[#FFFFFF] p-3 outline-none focus:ring-2 focus:ring-[#7a5c22] placeholder:text-[#FFFFFF] rounded-none"
+        />
+
+        <button
+            type="button"
+            onClick={() => setBusqueda("")}
+            disabled={!busqueda}
+            className="rounded-none border border-[#7a5c22] bg-[#161d1a] px-5 py-3 text-[#FFFFFF] hover:bg-[#7a5c22] hover:text-[#161d1a] disabled:opacity-40"
+        >
+            Limpiar
+        </button>
+    </div>
+</div>
 
       {/* Tabla */}
     {cargando ? (
@@ -383,13 +422,13 @@ return (
     ) : (
         <>
           {/* Tarjetas: celular y tablet */}
-        {usuarios.length === 0 ? (
+        {usuariosFiltrados.length === 0 ? (
             <p className="lg:hidden rounded-xl border border-oro-claro p-6 text-center">
             No hay usuarios registrados.
             </p>
         ) : (
             <ul className="lg:hidden grid gap-3 md:grid-cols-2">
-            {usuarios.map((usuario) => (
+            {usuariosFiltrados.map((usuario) => (
                 <li
                 key={usuario._id}
                 className="min-w-0 rounded-xl border-b-2 border-oro-claro p-4 flex flex-col gap-3"
@@ -433,14 +472,14 @@ return (
                 </thead>
 
                 <tbody>
-                {usuarios.length === 0 ? (
+                {usuariosFiltrados.length === 0 ? (
                     <tr>
                     <td colSpan="5" className="p-6 text-center">
                         No hay usuarios registrados.
                     </td>
                     </tr>
                 ) : (
-                    usuarios.map((usuario) => {
+                    usuariosFiltrados.map((usuario) => {
                     const esUsuarioLogueado = esMiCuenta(usuario);
 
                     return (
