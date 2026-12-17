@@ -8,6 +8,7 @@ import {
 
 import { obtenerToken } from "../service/sesion";
 import CalendarioReserva from "../components/calendario/CalendarioReserva";
+import PlanoMesas from "../components/reservas/plano-mesas";
 
 import "./Reservas.css";
 
@@ -21,6 +22,15 @@ const fechaLocal = () => {
   return `${anio}-${mes}-${dia}`;
 };
 
+// "2026-12-18" → "viernes 18 de diciembre"
+const mostrarFechaLarga = (fecha) => {
+  const [anio, mes, dia] = fecha.split("-").map(Number);
+  const fechaReserva = new Date(anio, mes - 1, dia);
+  const diaSemana = fechaReserva.toLocaleDateString("es-AR", { weekday: "long" });
+  const nombreMes = fechaReserva.toLocaleDateString("es-AR", { month: "long" });
+  return `${diaSemana} ${dia} de ${nombreMes}`;
+};
+
 function Reservas() {
   const navigate = useNavigate();
 
@@ -28,8 +38,10 @@ function Reservas() {
   const [comensales, setComensales] = useState(2);
   const [horario, setHorario] = useState("");
 
-  const [horarios, setHorarios] = useState([]);
-  const [consultando, setConsultando] = useState(false);
+  // Mesa elegida en el plano (opcional): id y datos para mostrar en la confirmación.
+  const [mesa, setMesa] = useState(null);
+  const [mesaElegida, setMesaElegida] = useState(null);
+
   const [reservando, setReservando] = useState(false);
 
   const [error, setError] = useState("");
@@ -49,65 +61,94 @@ function Reservas() {
   // CONSULTAR DISPONIBILIDAD
   // ====================================================
 
+  // Cada consulta tiene una "clave" (fecha, comensales y un contador para volver a pedir).
+  // Mientras la respuesta guardada no corresponda a la clave actual, se está consultando.
+  // Así no hace falta cambiar estados de forma sincrónica dentro del efecto.
+  const [recarga, setRecarga] = useState(0);
+  const claveConsulta =
+    fechaValida && cantidadValida
+      ? `${fecha}|${Number(comensales)}|${recarga}`
+      : null;
+
+  const [disponibilidad, setDisponibilidad] = useState({
+    clave: null,
+    horarios: [],
+    error: "",
+  });
+
   useEffect(() => {
+    if (!claveConsulta) return;
+
     let activo = true;
 
-    setHorarios([]);
-    setHorario("");
-    setError("");
-    setConfirmacion(null);
-
-    if (!fechaValida || !cantidadValida) {
-      setConsultando(false);
-
-      return () => {
-        activo = false;
-      };
-    }
-
-    const consultar = async () => {
-      setConsultando(true);
-
-      try {
-        const respuesta = await obtenerDisponibilidad(
-          fecha,
-          Number(comensales)
-        );
-
+    obtenerDisponibilidad(fecha, Number(comensales))
+      .then((respuesta) => {
         if (!activo) return;
 
-        setHorarios(
-          Array.isArray(respuesta.horarios)
+        setDisponibilidad({
+          clave: claveConsulta,
+          horarios: Array.isArray(respuesta.horarios)
             ? respuesta.horarios
-            : []
-        );
-      } catch (errorConsulta) {
+            : [],
+          error: "",
+        });
+      })
+      .catch((errorConsulta) => {
         if (!activo) return;
 
-        const estado = errorConsulta.response?.status;
-
-        if (estado === 401) {
+        if (errorConsulta.response?.status === 401) {
           navigate("/login");
           return;
         }
 
-        setError(
-          errorConsulta.response?.data?.mensaje ||
-            "No pudimos consultar los horarios disponibles."
-        );
-      } finally {
-        if (activo) {
-          setConsultando(false);
-        }
-      }
-    };
-
-    consultar();
+        setDisponibilidad({
+          clave: claveConsulta,
+          horarios: [],
+          error:
+            errorConsulta.response?.data?.mensaje ||
+            "No pudimos consultar los horarios disponibles.",
+        });
+      });
 
     return () => {
       activo = false;
     };
-  }, [fecha, comensales, fechaValida, cantidadValida, navigate]);
+  }, [claveConsulta]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const consultando =
+    claveConsulta !== null && disponibilidad.clave !== claveConsulta;
+  const horarios =
+    claveConsulta !== null && !consultando ? disponibilidad.horarios : [];
+
+  // Al cambiar fecha o comensales se limpia lo elegido antes.
+  const limpiarEleccion = () => {
+    setHorario("");
+    setMesa(null);
+    setMesaElegida(null);
+    setError("");
+    setConfirmacion(null);
+  };
+
+  const cambiarFecha = (nuevaFecha) => {
+    setFecha(nuevaFecha);
+    limpiarEleccion();
+  };
+
+  const cambiarComensales = (valor) => {
+    setComensales(valor);
+    limpiarEleccion();
+  };
+
+  const elegirHorario = (nuevoHorario) => {
+    setHorario(nuevoHorario);
+    setError("");
+    setConfirmacion(null);
+  };
+
+  const elegirMesa = (id, datosMesa = null) => {
+    setMesa(id);
+    setMesaElegida(id ? datosMesa : null);
+  };
 
   // ====================================================
   // VALIDAR HORARIO SELECCIONADO
@@ -148,45 +189,27 @@ function Reservas() {
     setError("");
     setConfirmacion(null);
 
-    let reservaCreada = false;
-
     try {
       await crearReserva(
         {
           fecha,
           horario,
           comensales: Number(comensales),
+          mesa,
         },
         token
       );
-
-      reservaCreada = true;
 
       setConfirmacion({
         fecha,
         horario,
         comensales: Number(comensales),
+        mesa: mesaElegida,
       });
 
       setHorario("");
-
-      // Actualizamos los horarios después de reservar.
-      try {
-        const disponibilidad = await obtenerDisponibilidad(
-          fecha,
-          Number(comensales)
-        );
-
-        setHorarios(
-          Array.isArray(disponibilidad.horarios)
-            ? disponibilidad.horarios
-            : []
-        );
-      } catch {
-        // La reserva ya fue creada.
-        // No mostramos un error que pueda confundir al usuario.
-        setHorarios([]);
-      }
+      setMesa(null);
+      setMesaElegida(null);
     } catch (errorReserva) {
       const estado = errorReserva.response?.status;
 
@@ -200,28 +223,10 @@ function Reservas() {
           errorReserva.response?.data?.mensaje ||
             "Ese horario ya no tiene mesas disponibles."
         );
-
         setHorario("");
-
-        try {
-          const disponibilidad = await obtenerDisponibilidad(
-            fecha,
-            Number(comensales)
-          );
-
-          setHorarios(
-            Array.isArray(disponibilidad.horarios)
-              ? disponibilidad.horarios
-              : []
-          );
-        } catch {
-          setHorarios([]);
-        }
-
-        return;
-      }
-
-      if (!reservaCreada) {
+        setMesa(null);
+        setMesaElegida(null);
+      } else {
         setError(
           errorReserva.response?.data?.mensaje ||
             "Ocurrió un problema al crear la reserva. Intentá nuevamente."
@@ -230,6 +235,8 @@ function Reservas() {
     } finally {
       envioEnCurso.current = false;
       setReservando(false);
+      // Se vuelven a pedir los horarios para que se vean actualizados.
+      setRecarga((n) => n + 1);
     }
   };
 
@@ -269,7 +276,7 @@ function Reservas() {
 
               <CalendarioReserva
                 fecha={fecha}
-                onChange={setFecha}
+                onChange={cambiarFecha}
               />
 
               {/* CANTIDAD DE COMENSALES */}
@@ -287,7 +294,7 @@ function Reservas() {
                   step="1"
                   value={comensales}
                   onChange={(evento) =>
-                    setComensales(evento.target.value)
+                    cambiarComensales(evento.target.value)
                   }
                   required
                 />
@@ -316,10 +323,15 @@ function Reservas() {
                 <p className="reservas-ayuda">
                   Consultando disponibilidad...
                 </p>
+              ) : disponibilidad.error ? (
+                <p className="reservas-ayuda">
+                  {disponibilidad.error}
+                </p>
               ) : horarios.length === 0 ? (
                 <p className="reservas-ayuda">
-                  No encontramos turnos disponibles para
-                  esta fecha.
+                  Ese día el restaurante está cerrado.
+                  Abrimos de martes a sábado a la noche
+                  y los domingos al mediodía.
                 </p>
               ) : (
                 <div className="reservas-grilla-horarios">
@@ -338,7 +350,7 @@ function Reservas() {
                           : "reservas-horario"
                       }
                       onClick={() =>
-                        setHorario(turno.horario)
+                        elegirHorario(turno.horario)
                       }
                     >
                       <strong>{turno.horario}</strong>
@@ -355,6 +367,20 @@ function Reservas() {
               )}
 
             </section>
+
+            {/* PLANO DE MESAS (opcional): aparece al elegir un horario */}
+
+            {horarioDisponible && (
+              <section className="reservas-plano mt-8 mb-6">
+                <PlanoMesas
+                  fecha={fecha}
+                  horario={horario}
+                  comensales={Number(comensales)}
+                  valor={mesa}
+                  onCambiar={elegirMesa}
+                />
+              </section>
+            )}
 
             {/* MENSAJES DE ERROR */}
 
@@ -378,7 +404,7 @@ function Reservas() {
 
                 <p>
                   Te esperamos el{" "}
-                  <strong>{confirmacion.fecha}</strong>{" "}
+                  <strong>{mostrarFechaLarga(confirmacion.fecha)}</strong>{" "}
                   a las{" "}
                   <strong>{confirmacion.horario}</strong>.
                 </p>
@@ -386,8 +412,16 @@ function Reservas() {
                 <p>
                   Mesa para{" "}
                   <strong>
-                    {confirmacion.comensales} personas
-                  </strong>.
+                    {confirmacion.comensales}{" "}
+                    {confirmacion.comensales === 1 ? "persona" : "personas"}
+                  </strong>
+                  {confirmacion.mesa ? (
+                    <>
+                      {" "}· Mesa{" "}
+                      <strong>{confirmacion.mesa.nombre}</strong>
+                    </>
+                  ) : null}
+                  .
                 </p>
 
                 <Link to="/mis-reservas">
