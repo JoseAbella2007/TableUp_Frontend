@@ -56,8 +56,10 @@ export const obtenerDisponibilidad = async (fecha, comensales) => {
 };
 
 // Crear una reserva para el usuario autenticado.
+// "mesa" es opcional: el _id de la mesa elegida en el plano.
+// Si no se manda, el back asigna una mesa disponible.
 export const crearReserva = async (
-  { fecha, horario, comensales },
+  { fecha, horario, comensales, mesa = null },
   token
 ) => {
   const respuesta = await axios.post(
@@ -66,6 +68,7 @@ export const crearReserva = async (
       fecha,
       horario,
       comensales,
+      ...(mesa && { mesa }),
     },
     {
       headers: {

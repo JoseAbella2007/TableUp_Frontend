@@ -77,7 +77,8 @@ function CalendarioReserva({ fecha, onChange }) {
             weekStartsOn={1}
             selected={convertirFecha(fecha)}
             onSelect={seleccionarFecha}
-            disabled={{ before: hoy }}
+            // Días pasados y lunes (el restaurante está cerrado).
+            disabled={[{ before: hoy }, { dayOfWeek: [1] }]}
             startMonth={new Date(hoy.getFullYear(), hoy.getMonth())}
             defaultMonth={convertirFecha(fecha) || hoy}
             showOutsideDays
