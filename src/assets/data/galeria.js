@@ -9,10 +9,10 @@ export const FOTOS_GALERIA = [
     alt: "Mesa larga a la luz de las velas, con vajilla oscura y ramas secas, frente a una pared verde oscura",
   },
   {
-    id: "pexels-egorkomarov-9130342",
-    titulo: "La barra",
-    etiqueta: "Barra",
-    alt: "Barra de madera iluminada desde abajo, con estantes de botellas y copas colgadas sobre una pared oscura",
+    id: "pexels-photo-32560944",
+    titulo: "El ventanal",
+    etiqueta: "Ventanal",
+    alt: "Ventanales altos entre paredes oscuras con apliques de luz cálida, que dan al verde del cerro",
   },
   {
     id: "pexels-roman-odintsov-11025241",
