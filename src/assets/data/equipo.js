@@ -31,8 +31,8 @@ export const FOTO_PROYECTO = {
   alt: "Mesa larga puesta bajo un árbol en el patio de Ónix, de noche, iluminada por faroles",
 };
 
-// Foto de fondo de la frase (la barra, ya está en Cloudinary).
-export const FOTO_FRASE = "pexels-egorkomarov-9130342";
+// Foto de fondo de la frase (el ventanal que da al cerro, en Cloudinary).
+export const FOTO_FRASE = "pexels-photo-32560944";
 
 // Tecnologías del proyecto. "color" son las clases de borde, fondo y texto de cada chip.
 export const TECNOLOGIAS = [
