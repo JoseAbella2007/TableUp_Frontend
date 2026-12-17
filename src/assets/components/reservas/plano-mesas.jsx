@@ -180,9 +180,10 @@ const PlanoMesas = ({ fecha, horario, comensales, valor = null, onCambiar }) => 
   const elegida = mesas.find((m) => m._id === valor);
   const libres = mesas.filter((m) => m.estado === "disponible").length;
 
+  // Avisa el _id elegido (o null) y, como segundo dato, la mesa completa (nombre, zona, capacidad).
   const elegir = (id) => {
     setAviso("");
-    onCambiar(id);
+    onCambiar(id, mesas.find((m) => m._id === id) ?? null);
   };
 
   return (
