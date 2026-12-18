@@ -42,17 +42,22 @@ const validarFormulario = () => {
 
     if (!datos.nombre.trim()) {
         nuevosErrores.nombre = "El nombre es obligatorio";
-    } else if (datos.nombre.trim().length < 3 || datos.nombre.trim().length > 50) {
-        nuevosErrores.nombre = "El nombre debe tener entre 3 y 50 caracteres";
+    } else if (datos.nombre.trim().length < 3 || datos.nombre.trim().length > 100) {
+        nuevosErrores.nombre = "El nombre debe tener entre 3 y 100 caracteres";
     }
 
     if (!datos.correo.trim()) {
         nuevosErrores.correo = "El correo es obligatorio";
-    } else if (datos.correo.trim().length < 5 || datos.correo.trim().length > 50) {
-        nuevosErrores.correo = "El correo debe tener entre 5 y 50 caracteres";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) {
+    } else if (
+        datos.correo.trim().length < 10 ||
+        datos.correo.trim().length > 50
+) {
+        nuevosErrores.correo = "El correo debe tener entre 10 y 50 caracteres";
+    } else if (
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo.trim())
+) {
         nuevosErrores.correo = "El correo electrónico no tiene un formato válido";
-    }
+}
 
     const regexContraseña =
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,18}$/;
@@ -91,17 +96,36 @@ const manejarEnvio = async (e) => {
     try {
 const { confirmarContraseña, ...datosRegistro } = datos;
 
+datosRegistro.correo = datosRegistro.correo.trim().toLowerCase();
+
 const respuesta = await registrarUsuario(datosRegistro);
 
 setMensaje(respuesta.mensaje || "Usuario registrado correctamente.");
-    } catch (error) {
-        setMensaje(
-            error.response?.data?.mensaje ||
-            "No se pudo registrar el usuario."
-        );
-    } finally {
-        setCargando(false);
+} catch (error) {
+    console.error("Error al registrar:", error);
+    console.error("Respuesta del backend:", error.response?.data);
+
+    const respuesta = error.response?.data;
+
+    setMensaje(
+        respuesta?.mensaje || "No se pudo registrar el usuario."
+    );
+
+    if (respuesta?.errores) {
+        const erroresBackend = {};
+
+        respuesta.errores.forEach((error) => {
+            erroresBackend[error.campo] = error.mensaje;
+        });
+
+        setErrores((prev) => ({
+            ...prev,
+            ...erroresBackend,
+        }));
     }
+} finally {
+    setCargando(false);
+}
 };
 const campos = [
     {
@@ -111,7 +135,7 @@ const campos = [
         type: "text",
         autocomplete: "name",
         minLength: 3,
-        maxLength: 50,
+        maxLength: 100,
     },
     {
         name: "correo",
@@ -119,7 +143,7 @@ const campos = [
         placeholder: "ejemplo@correo.com",
         type: "email",
         autocomplete: "email",
-        minLength: 5,
+        minLength: 10,
         maxLength: 50,
     },
     {

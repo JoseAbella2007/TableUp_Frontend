@@ -9,9 +9,13 @@ export const RUTAS = {
   PAGO_RESULTADO: "/pago/resultado",
   LOGIN: "/login",
   REGISTRO: "/registro",
+  LOGIN: "/login",
+  REGISTRO: "/registro",
+  RESTABLECER_CONTRASENA: "/restablecer-contrasena/:token",
+  RECUPERAR_CONTRASENA: "/recuperar-contrasena",
   ADMIN: "/admin",
   ADMIN_USUARIOS: "/admin/usuarios",
   ADMIN_RESERVAS: "/admin/reservas",
   ADMIN_MESAS: "/admin/mesas",
   ADMIN_RESENAS: "/admin/resenas",
-};
+};
