@@ -157,7 +157,7 @@ function MisReservas() {
             </p>
 
             <Link
-              to="/"
+              to="/reservas"
               className="mt-4 inline-block font-medium text-[#742b40] underline"
             >
               Ir a Reservas

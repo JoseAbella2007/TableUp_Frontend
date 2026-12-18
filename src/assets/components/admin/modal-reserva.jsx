@@ -57,6 +57,13 @@ const ModalReserva = ({ reserva, onGuardar, onCerrar }) => {
 
   const horarios = obtenerHorarios(formulario.fecha);
 
+  const capacidadMesa = Number(reserva.mesa?.capacidad);
+
+  const requiereReasignacion =
+    Number.isFinite(capacidadMesa) &&
+    capacidadMesa > 0 &&
+    Number(formulario.comensales) > capacidadMesa;
+
   useEffect(() => {
     const manejarEscape = (evento) => {
       if (evento.key === "Escape" && !guardando) {
@@ -131,6 +138,7 @@ const ModalReserva = ({ reserva, onGuardar, onCerrar }) => {
         fecha: formulario.fecha,
         horario: formulario.horario,
         comensales,
+        ...(requiereReasignacion ? { mesa: null } : {}),
       });
     } catch (errorSolicitud) {
       setError(
@@ -268,6 +276,13 @@ const ModalReserva = ({ reserva, onGuardar, onCerrar }) => {
               className="w-full border border-oro/30 bg-onix px-4 py-3 text-white outline-none focus:border-oro"
             />
           </div>
+
+          {requiereReasignacion && (
+            <p className="text-sm text-amber-400">
+              La mesa actual no tiene capacidad suficiente.
+              Se buscará otra mesa disponible al guardar los cambios.
+            </p>
+          )}
 
           {error && (
             <div
