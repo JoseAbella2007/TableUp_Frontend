@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Swal from "sweetalert2";
+import {
+  obtenerEstadoReserva,
+  obtenerEstadoSena,
+} from "../utils/estadoReserva";
 
 import { useAuth } from "../context/AuthContext";
 import {
@@ -179,12 +183,14 @@ function MisReservas() {
 
                   <span
                     className={`rounded-full px-3 py-1 text-sm font-medium ${
-                      reserva.estado === "confirmada"
+                      obtenerEstadoReserva(reserva).tipo === "exito"
                         ? "bg-green-100 text-green-800"
+                        : obtenerEstadoReserva(reserva).tipo === "pendiente"
+                        ? "bg-amber-100 text-amber-800"
                         : "bg-gray-200 text-gray-700"
                     }`}
                   >
-                    {reserva.estado}
+                    {obtenerEstadoReserva(reserva).texto}
                   </span>
                 </div>
 
@@ -202,6 +208,22 @@ function MisReservas() {
                   </p>
                 </div>
 
+                {reserva.sena?.estado && (
+                  <p className="mt-3 text-sm font-medium text-gray-600">
+                    {obtenerEstadoSena(reserva)}
+                  </p>
+                )}
+
+                {reserva.sena?.estado === "pendiente" &&
+                  reserva.estado !== "cancelada" && (
+                    <Link
+                      to={`/pago/resultado?reserva=${reserva._id}`}
+                      className="mt-5 mr-3 inline-block rounded-lg bg-amber-100 px-4 py-2 font-medium text-amber-900 hover:bg-amber-200"
+                    >
+                      Consultar o pagar seña
+                    </Link>
+                  )}
+
                 {reserva.estado === "confirmada" && (
                   <button
                     type="button"
@@ -215,7 +237,9 @@ function MisReservas() {
                   </button>
                 )}
 
-                {reserva.estado === "confirmada" && estaCumplida(reserva) && (
+                {reserva.estado === "confirmada" &&
+                  (!reserva.sena?.estado || reserva.sena.estado === "pagada") &&
+                  estaCumplida(reserva) && (
                   resenadas.includes(reserva._id) ? (
                     <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-sm text-amber-800">
                       <i className="fa-solid fa-star" aria-hidden="true"></i> Reseña enviada
