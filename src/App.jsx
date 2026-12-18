@@ -12,6 +12,7 @@ import QuienesSomos from "./assets/pages/quienes-somos";
 import Contacto from "./assets/pages/contacto";
 import MisReservas from "./assets/pages/MisReservas";
 import Reservas from "./assets/pages/Reservas";
+import ResultadoPago from "./assets/pages/ResultadoPago";
 import AdminInicio from "./assets/pages/admin-inicio";
 import AdminMesas from "./assets/pages/admin-mesas";
 import AdminResenas from "./assets/pages/admin-resenas";
@@ -40,6 +41,7 @@ function App() {
         <Route path={RUTAS.RECUPERAR_CONTRASENA} element={<RecuperarContrasena />}/>
         {/* Rutas para usuarios autenticados */}
         <Route element={<RutaPrivada />}>
+          <Route path={RUTAS.PAGO_RESULTADO} element={<ResultadoPago />} />
           <Route
             path={RUTAS.RESERVAS}
             element={<Reservas />}

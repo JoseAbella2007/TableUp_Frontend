@@ -5,6 +5,11 @@ import EstadoError from "../components/common/estado-error";
 import ModalReserva from "../components/admin/modal-reserva";
 
 import {
+  obtenerEstadoReserva,
+  obtenerEstadoSena,
+} from "../utils/estadoReserva";
+
+import {
   listarReservasAdmin,
   editarReservaAdmin,
   eliminarReservaAdmin,
@@ -356,6 +361,10 @@ function AdminReservas() {
                       Estado
                     </th>
 
+                    <th scope="col" className="px-4 py-4">
+                      Pago de seña
+                    </th>
+
                     <th
                       scope="col"
                       className="px-4 py-4 text-center"
@@ -367,8 +376,7 @@ function AdminReservas() {
 
                 <tbody>
                   {reservasOrdenadas.map((reserva) => {
-                    const cancelada =
-                      reserva.estado === "cancelada";
+                    const estado = obtenerEstadoReserva(reserva);
 
                     return (
                       <tr
@@ -405,14 +413,33 @@ function AdminReservas() {
                         <td className="px-4 py-4">
                           <span
                             className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
-                              cancelada
+                              estado.tipo === "error"
                                 ? "bg-red-500/15 text-red-400"
-                                : "bg-green-500/15 text-green-400"
+                                : estado.tipo === "pendiente"
+                                ? "bg-amber-500/15 text-amber-400"
+                                : estado.tipo === "exito"
+                                ? "bg-green-500/15 text-green-400"
+                                : "bg-gray-500/15 text-gray-400"
                             }`}
                           >
-                            {cancelada
-                              ? "Cancelada"
-                              : "Confirmada"}
+                            {estado.texto}
+                          </span>
+                        </td>
+
+                        {/* ESTADO DEL PAGO */}
+                        <td className="px-4 py-4">
+                          <span
+                            className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
+                              reserva.sena?.estado === "pagada"
+                                ? "bg-green-500/15 text-green-400"
+                                : reserva.sena?.estado === "pendiente"
+                                ? "bg-amber-500/15 text-amber-400"
+                                : reserva.sena?.estado === "vencida"
+                                ? "bg-red-500/15 text-red-400"
+                                : "bg-gray-500/15 text-gray-400"
+                            }`}
+                          >
+                            {obtenerEstadoSena(reserva)}
                           </span>
                         </td>
 

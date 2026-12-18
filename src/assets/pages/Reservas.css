@@ -270,3 +270,83 @@
     padding: 15px 8px;
   }
 }
+
+/* Integración visual de Mercado Pago */
+
+.reservas-pago-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.reservas-pago-logo {
+  width: 110px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.reservas-pago-tarjeta {
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.reservas-pago-seguro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: #706b61;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: center;
+}
+
+@media (max-width: 576px) {
+  .reservas-pago-contenido {
+    gap: 10px;
+  }
+
+  .reservas-pago-contenido > span {
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .reservas-pago-logo {
+    width: 78px;
+  }
+
+  .reservas-pago-tarjeta {
+    font-size: 18px;
+  }
+
+  .reservas-pago-seguro {
+    font-size: 11px;
+  }
+}
+
+
+/* Ajuste de proporciones del botón de pago */
+
+.reservas-boton-confirmar {
+  min-height: 60px;
+  padding-block: 8px;
+}
+
+.reservas-pago-logo {
+  width: 140px;
+}
+
+@media (max-width: 576px) {
+  .reservas-pago-logo {
+    width: 95px;
+  }
+
+  .reservas-pago-contenido {
+    gap: 8px;
+  }
+}
