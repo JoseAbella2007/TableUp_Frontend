@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { iniciarSesion } from "../../service/autenticacion";
 import { Eye, EyeOff } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const FormularioLogin = () => {
 const { iniciarSesion: guardarAutenticacion } = useAuth();
@@ -197,6 +198,14 @@ return (
                 </p>
             )}
             </div>
+            <div className="flex justify-start">
+        <Link
+        to="/recuperar-contrasena"
+        className="text-sm text-oro-oscuro font-medium hover:underline"
+        >
+        ¿Olvidaste tu contraseña?
+        </Link>
+</div>
 
             {mensaje && (
             <p className="text-sm text-suave">

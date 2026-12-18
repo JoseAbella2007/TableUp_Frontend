@@ -9,6 +9,7 @@ export const RUTAS = {
   LOGIN: "/login",
   REGISTRO: "/registro",
   RESTABLECER_CONTRASENA: "/restablecer-contrasena/:token",
+  RECUPERAR_CONTRASENA: "/recuperar-contrasena",
   ADMIN: "/admin",
   ADMIN_USUARIOS: "/admin/usuarios",
   ADMIN_RESERVAS: "/admin/reservas",

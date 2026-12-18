@@ -18,3 +18,11 @@ export const restablecerContrasena = async (token, contraseña) => {
 
     return respuesta.data;
 };
+export const solicitarRecuperacion = async (correo) => {
+    const respuesta = await api.post(
+        "/autenticacion/recuperar-contrasena",
+        { correo }
+    );
+
+    return respuesta.data;
+};
