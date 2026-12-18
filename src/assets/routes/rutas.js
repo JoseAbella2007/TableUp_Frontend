@@ -9,8 +9,6 @@ export const RUTAS = {
   PAGO_RESULTADO: "/pago/resultado",
   LOGIN: "/login",
   REGISTRO: "/registro",
-  LOGIN: "/login",
-  REGISTRO: "/registro",
   RESTABLECER_CONTRASENA: "/restablecer-contrasena/:token",
   RECUPERAR_CONTRASENA: "/recuperar-contrasena",
   ADMIN: "/admin",
