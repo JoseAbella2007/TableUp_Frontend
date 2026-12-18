@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 const FRASES = [
-  "Menú de nueve tiempos",
+  "Menús por pasos",
   "Producto de la quebrada",
   "Fuego lento",
   "Vinos de altura",
