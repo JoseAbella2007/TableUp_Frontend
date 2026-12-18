@@ -11,6 +11,8 @@ import { crearPreferenciaPago } from "../service/pagosService";
 import CalendarioReserva from "../components/calendario/CalendarioReserva";
 import PlanoMesas from "../components/reservas/plano-mesas";
 
+import logoMercadoPago from "../logos/mercado-pago.svg";
+
 import "./Reservas.css";
 
 const SENA_POR_COMENSAL = 20000;
@@ -502,12 +504,32 @@ function Reservas() {
                   : !formularioValido)
               }
             >
-              {reservando
-                ? "PROCESANDO..."
-                : confirmacion
-                ? "REINTENTAR PAGO"
-                : "PAGAR SEÑA CON MERCADO PAGO"}
+              <span className="reservas-pago-contenido">
+                <img
+                  src={logoMercadoPago}
+                  alt=""
+                  className="reservas-pago-logo"
+                />
+
+                <span>
+                  {reservando
+                    ? "PROCESANDO..."
+                    : confirmacion
+                    ? "REINTENTAR PAGO"
+                    : "PAGAR SEÑA CON MERCADO PAGO"}
+                </span>
+
+                <i
+                  className="fa-solid fa-credit-card reservas-pago-tarjeta"
+                  aria-hidden="true"
+                />
+              </span>
             </button>
+
+            <p className="reservas-pago-seguro">
+              <i className="fa-solid fa-lock" aria-hidden="true" />
+              Pago seguro a través de Mercado Pago
+            </p>
 
           </form>
         </div>
