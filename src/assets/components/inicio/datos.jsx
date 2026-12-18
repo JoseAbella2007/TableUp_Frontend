@@ -2,7 +2,7 @@ import Contador from "./contador";
 
 const DATOS = [
   { valor: 2, texto: "Estrellas" },
-  { valor: 9, texto: "Tiempos" },
+  { valor: 9, texto: "Pasos en la degustación" },
   { valor: 32, texto: "Cubiertos por noche" },
   { valor: 3, texto: "Ambientes a elegir" },
 ];
