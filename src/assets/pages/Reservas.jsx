@@ -7,10 +7,20 @@ import {
 } from "../service/reservasService";
 
 import { obtenerToken } from "../service/sesion";
+import { crearPreferenciaPago } from "../service/pagosService";
 import CalendarioReserva from "../components/calendario/CalendarioReserva";
 import PlanoMesas from "../components/reservas/plano-mesas";
 
 import "./Reservas.css";
+
+const SENA_POR_COMENSAL = 20000;
+
+const formatearMonto = (monto) =>
+  new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 0,
+  }).format(monto);
 
 const fechaLocal = () => {
   const hoy = new Date();
@@ -174,7 +184,8 @@ function Reservas() {
   const manejarReserva = async (evento) => {
     evento.preventDefault();
 
-    if (!formularioValido || envioEnCurso.current) return;
+    if (envioEnCurso.current || reservando) return;
+    if (!confirmacion && !formularioValido) return;
 
     const token = obtenerToken();
 
@@ -184,32 +195,54 @@ function Reservas() {
     }
 
     envioEnCurso.current = true;
-
     setReservando(true);
     setError("");
-    setConfirmacion(null);
+
+    let reserva = confirmacion;
 
     try {
-      await crearReserva(
-        {
-          fecha,
-          horario,
-          comensales: Number(comensales),
-          mesa,
-        },
-        token
-      );
+      // Solo se crea la reserva una vez.
+      // Si falla la preferencia, se reintenta con la misma reserva.
+      if (!reserva) {
+        const respuesta = await crearReserva(
+          {
+            fecha,
+            horario,
+            comensales: Number(comensales),
+            mesa,
+          },
+          token
+        );
 
-      setConfirmacion({
-        fecha,
-        horario,
-        comensales: Number(comensales),
-        mesa: mesaElegida,
-      });
+        reserva = respuesta.reserva;
 
-      setHorario("");
-      setMesa(null);
-      setMesaElegida(null);
+        if (!reserva?._id) {
+          throw new Error(
+            "No pudimos identificar la reserva. Revisá Mis reservas antes de volver a intentarlo."
+          );
+        }
+
+        setConfirmacion(reserva);
+      }
+
+      if (reserva.sena?.estado !== "pendiente") {
+        throw new Error(
+          "La reserva no tiene una seña pendiente. Consultá Mis reservas."
+        );
+      }
+
+      const preferencia = await crearPreferenciaPago(reserva._id);
+
+      if (!preferencia.link) {
+        throw new Error("Mercado Pago no devolvió un enlace de pago.");
+      }
+
+      setConfirmacion((actual) => ({
+        ...actual,
+        sena: preferencia.sena || actual.sena,
+      }));
+
+      window.location.href = preferencia.link;
     } catch (errorReserva) {
       const estado = errorReserva.response?.status;
 
@@ -218,24 +251,35 @@ function Reservas() {
         return;
       }
 
-      if (estado === 409) {
-        setError(
-          errorReserva.response?.data?.mensaje ||
-            "Ese horario ya no tiene mesas disponibles."
-        );
+      if (estado === 410 && reserva) {
+        setConfirmacion({
+          ...reserva,
+          estado: "cancelada",
+          sena: { ...reserva.sena, estado: "vencida" },
+        });
+      }
+
+      if (estado === 409 && !reserva) {
         setHorario("");
         setMesa(null);
         setMesaElegida(null);
-      } else {
-        setError(
-          errorReserva.response?.data?.mensaje ||
-            "Ocurrió un problema al crear la reserva. Intentá nuevamente."
-        );
       }
+
+      if (estado === 409 && errorReserva.response?.data?.sena) {
+        setConfirmacion({
+          ...reserva,
+          sena: errorReserva.response.data.sena,
+        });
+      }
+
+      setError(
+        errorReserva.response?.data?.mensaje ||
+          errorReserva.message ||
+          "No se pudo iniciar el pago. Intentá nuevamente."
+      );
     } finally {
       envioEnCurso.current = false;
       setReservando(false);
-      // Se vuelven a pedir los horarios para que se vean actualizados.
       setRecarga((n) => n + 1);
     }
   };
@@ -270,6 +314,10 @@ function Reservas() {
 
           <form onSubmit={manejarReserva}>
 
+            <fieldset
+              disabled={reservando || Boolean(confirmacion)}
+              className="contents"
+            >
             <div className="reservas-campos">
 
               {/* CALENDARIO PERSONALIZADO */}
@@ -382,6 +430,28 @@ function Reservas() {
               </section>
             )}
 
+            </fieldset>
+
+            {cantidadValida && (
+              <section className="reservas-horarios">
+                <h3>Seña de la reserva</h3>
+
+                <p>
+                  <strong className="text-2xl">
+                    {formatearMonto(
+                      confirmacion?.sena?.monto ??
+                      Number(comensales) * SENA_POR_COMENSAL
+                    )}
+                  </strong>
+                </p>
+
+                <p className="reservas-ayuda">
+                  {comensales} comensales × {formatearMonto(SENA_POR_COMENSAL)}.
+                  Una vez creada la reserva, tenés 15 minutos para pagar la seña.
+                </p>
+              </section>
+            )}
+
             {/* MENSAJES DE ERROR */}
 
             {error && (
@@ -393,41 +463,31 @@ function Reservas() {
               </div>
             )}
 
-            {/* CONFIRMACIÓN */}
-
             {confirmacion && (
-              <div
-                className="reservas-mensaje-exito"
-                role="status"
-              >
-                <h3>¡Tu reserva fue confirmada!</h3>
+              <section className="reservas-horarios" role="status">
+                <h3>
+                  {confirmacion.sena?.estado === "vencida"
+                    ? "El plazo de pago venció"
+                    : confirmacion.sena?.estado === "pagada"
+                    ? "Seña pagada"
+                    : "Reserva registrada"}
+                </h3>
 
                 <p>
-                  Te esperamos el{" "}
-                  <strong>{mostrarFechaLarga(confirmacion.fecha)}</strong>{" "}
-                  a las{" "}
-                  <strong>{confirmacion.horario}</strong>.
+                  {confirmacion.sena?.estado === "pendiente"
+                    ? "Tu mesa queda reservada temporalmente. Completá el pago de la seña."
+                    : "Consultá el estado de tu reserva."}
                 </p>
 
                 <p>
-                  Mesa para{" "}
-                  <strong>
-                    {confirmacion.comensales}{" "}
-                    {confirmacion.comensales === 1 ? "persona" : "personas"}
-                  </strong>
-                  {confirmacion.mesa ? (
-                    <>
-                      {" "}· Mesa{" "}
-                      <strong>{confirmacion.mesa.nombre}</strong>
-                    </>
-                  ) : null}
-                  .
+                  {mostrarFechaLarga(confirmacion.fecha)} a las{" "}
+                  {confirmacion.horario}.
                 </p>
 
                 <Link to="/mis-reservas">
                   Ver mis reservas
                 </Link>
-              </div>
+              </section>
             )}
 
             {/* BOTÓN DE CONFIRMACIÓN */}
@@ -435,11 +495,18 @@ function Reservas() {
             <button
               type="submit"
               className="reservas-boton-confirmar"
-              disabled={!formularioValido}
+              disabled={
+                reservando ||
+                (confirmacion
+                  ? confirmacion.sena?.estado !== "pendiente"
+                  : !formularioValido)
+              }
             >
               {reservando
-                ? "CONFIRMANDO RESERVA..."
-                : "CONFIRMAR RESERVA"}
+                ? "PROCESANDO..."
+                : confirmacion
+                ? "REINTENTAR PAGO"
+                : "PAGAR SEÑA CON MERCADO PAGO"}
             </button>
 
           </form>
