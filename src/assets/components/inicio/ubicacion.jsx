@@ -9,7 +9,7 @@ const Ubicacion = () => {
   return (
     <section id="ubicacion" className="tema-oscuro scroll-mt-19 px-4 py-19 lg:py-26">
       <div className="mx-auto max-w-6xl">
-        <Encabezado etiqueta="Visitanos" titulo="Te esperamos," destacado="sin apuro." />
+        <Encabezado etiqueta="Reservá tu mesa" titulo="Tu mesa" destacado="te espera." />
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <motion.div
