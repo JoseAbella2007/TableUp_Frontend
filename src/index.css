@@ -63,7 +63,7 @@
 }
 
 /* Botones del sitio. .btn = borde dorado que se rellena al pasar el mouse.
-   .btn-solido = relleno dorado con brillo. Se usan junto con clases de Tailwind. */
+   .btn-solido = relleno dorado fijo. Se usan junto con clases de Tailwind. */
 @layer components {
   .btn {
     position: relative;
@@ -103,9 +103,7 @@
 
   .btn-solido {
     color: var(--color-sobre-oro);
-    background: linear-gradient(90deg, var(--color-oro-claro), var(--color-oro-brillo), var(--color-oro-claro));
-    background-size: 200% 100%;
-    animation: brillo 4s linear infinite;
+    background: linear-gradient(90deg, var(--color-oro-claro), var(--color-oro-brillo));
   }
 
   .btn-solido::before {
@@ -125,17 +123,5 @@
   }
   to {
     transform: scaleX(0);
-  }
-}
-
-@keyframes brillo {
-  to {
-    background-position: 200% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn-solido {
-    animation: none;
   }
 }

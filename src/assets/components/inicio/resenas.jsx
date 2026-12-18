@@ -148,20 +148,9 @@ const Barra = ({ estrellas, cantidad, total, indice }) => {
   );
 };
 
-const TarjetaResena = ({ resena, indice }) => (
-  <motion.li
-    layout
-    initial={{ opacity: 0, y: 40, rotate: indice % 2 ? 1.5 : -1.5, filter: "blur(6px)" }}
-    whileInView={{ opacity: 1, y: 0, rotate: 0, filter: "blur(0px)" }}
-    viewport={{ once: true, amount: 0.2 }}
-    transition={{ duration: 0.8, delay: (indice % POR_PAGINA) * 0.1, ease: SUAVE }}
-    className="group relative flex flex-col overflow-hidden border border-oro/30 bg-card p-6 shadow-[0_14px_34px_-26px_rgba(15,20,18,0.6)] transition-[translate,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-oro/70 hover:shadow-[0_26px_50px_-28px_rgba(15,20,18,0.75)]"
-  >
-    {/* Línea dorada que crece al pasar el mouse */}
-    <span
-      aria-hidden="true"
-      className="absolute bottom-0 left-0 h-0.5 w-0 bg-linear-to-r from-oro to-oro-claro transition-[width] duration-500 group-hover:w-full"
-    />
+// Tarjeta de reseña: quieta, sin animaciones; al pasar el mouse solo se marca el borde.
+const TarjetaResena = ({ resena }) => (
+  <li className="relative flex flex-col border border-oro/30 bg-card p-6 transition-colors duration-500 hover:border-oro/70">
     <div className="flex items-start justify-between gap-3">
       <div>
         <p className="font-display text-2xl leading-tight">{resena.nombre}</p>
@@ -171,12 +160,9 @@ const TarjetaResena = ({ resena, indice }) => (
       </div>
       <Estrellas valor={resena.estrellas} tamano="text-sm" className="mt-1.5 shrink-0" />
     </div>
-    <i
-      className="fa-solid fa-quote-left mt-4 origin-bottom-left text-xl text-oro/40 transition duration-500 group-hover:-rotate-12 group-hover:scale-125 group-hover:text-oro"
-      aria-hidden="true"
-    ></i>
+    <i className="fa-solid fa-quote-left mt-4 text-xl text-oro/40" aria-hidden="true"></i>
     <p className="mt-1 text-suave">{resena.comentario}</p>
-  </motion.li>
+  </li>
 );
 
 // Sección "Lo que dicen nuestros comensales" de la página principal.
@@ -319,8 +305,8 @@ const Resenas = () => {
               {resenas.length >= 3 && <Cinta resenas={resenas.slice(0, POR_PAGINA)} />}
 
               <ul aria-label="Opiniones de los comensales" className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {resenas.map((resena, i) => (
-                  <TarjetaResena key={resena._id} resena={resena} indice={i} />
+                {resenas.map((resena) => (
+                  <TarjetaResena key={resena._id} resena={resena} />
                 ))}
               </ul>
 
