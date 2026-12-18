@@ -48,11 +48,16 @@ const validarFormulario = () => {
 
     if (!datos.correo.trim()) {
         nuevosErrores.correo = "El correo es obligatorio";
-    } else if (datos.correo.trim().length < 10 || datos.correo.trim().length > 50) {
+    } else if (
+        datos.correo.trim().length < 10 ||
+        datos.correo.trim().length > 50
+) {
         nuevosErrores.correo = "El correo debe tener entre 10 y 50 caracteres";
-    } else if (/^(?!.*\.\.)[^.\s@](?:[^@\s]*[^.\s@])?@[^.\s@]+(?:\.[^.\s@]+)+$/.test(datos.correo.trim())) {
+    } else if (
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo.trim())
+) {
         nuevosErrores.correo = "El correo electrónico no tiene un formato válido";
-    }
+}
 
     const regexContraseña =
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,18}$/;
@@ -96,7 +101,10 @@ datosRegistro.correo = datosRegistro.correo.trim().toLowerCase();
 const respuesta = await registrarUsuario(datosRegistro);
 
 setMensaje(respuesta.mensaje || "Usuario registrado correctamente.");
-    } catch (error) {
+} catch (error) {
+    console.error("Error al registrar:", error);
+    console.error("Respuesta del backend:", error.response?.data);
+
     const respuesta = error.response?.data;
 
     setMensaje(
@@ -115,6 +123,8 @@ setMensaje(respuesta.mensaje || "Usuario registrado correctamente.");
             ...erroresBackend,
         }));
     }
+} finally {
+    setCargando(false);
 }
 };
 const campos = [
