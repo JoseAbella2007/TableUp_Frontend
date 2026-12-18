@@ -6,6 +6,7 @@ export const RUTAS = {
   NOSOTROS: "/quienes-somos",
   CONTACTO: "/contacto",
   MIS_RESERVAS: "/mis-reservas",
+  PAGO_RESULTADO: "/pago/resultado",
   LOGIN: "/login",
   REGISTRO: "/registro",
   ADMIN: "/admin",
