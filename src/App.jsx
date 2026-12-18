@@ -21,6 +21,8 @@ import Login from "./assets/pages/Login";
 import Registro from "./assets/pages/Registro";
 import AdminUsuarios from "./assets/pages/AdminUsuario";
 import AdminReservas from "./assets/pages/admin-reservas";
+import RestablecerContrasena from "./assets/pages/restablecerContrasena";
+import RecuperarContrasena from "./assets/pages/recuperarContrasena";
 
 function App() {
   return (
@@ -34,7 +36,8 @@ function App() {
         <Route path={RUTAS.CONTACTO} element={<Contacto />} />
         <Route path={RUTAS.LOGIN} element={<Login />} />
         <Route path={RUTAS.REGISTRO} element={<Registro />} />
-
+        <Route path={RUTAS.RESTABLECER_CONTRASENA} element={<RestablecerContrasena />}/>
+        <Route path={RUTAS.RECUPERAR_CONTRASENA} element={<RecuperarContrasena />}/>
         {/* Rutas para usuarios autenticados */}
         <Route element={<RutaPrivada />}>
           <Route
