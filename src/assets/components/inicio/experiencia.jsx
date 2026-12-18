@@ -3,21 +3,21 @@ import Encabezado from "../common/encabezado";
 
 const MENUS = [
   {
-    tipo: "Clásico · 7 tiempos",
+    tipo: "Clásico · 7 pasos",
     nombre: "Raíz",
     descripcion: "La despensa del norte en su versión más pura.",
     pasos: ["Humita, queso de cabra, ají", "Trucha de arroyo, flor de zapallo", "Cordero de la quebrada", "Limón de Tucumán, albahaca"],
     precio: "$ 98.000",
   },
   {
-    tipo: "Degustación · 9 tiempos",
+    tipo: "Degustación · 9 pasos",
     nombre: "Ónix",
     descripcion: "El menú que firma la casa, con cambios cada estación.",
     pasos: ["Ostra, cítricos del NOA", "Quinoa negra, hongos de pino", "Cabrito, maíz morado, ahumado", "Cacao tucumano, sal de Maras"],
     precio: "$ 142.000",
   },
   {
-    tipo: "Vegetal · 7 tiempos",
+    tipo: "Vegetal · 7 pasos",
     nombre: "Huerta",
     descripcion: "Verduras de productores locales, sin carne ni pescado.",
     pasos: ["Remolacha, miel de caña", "Zapallo asado, nuez pecán", "Berenjena, tahini de sésamo negro", "Higo, queso fresco, tomillo"],
@@ -29,13 +29,13 @@ const MENUS = [
 // Al pasar el mouse por una tarjeta, sube y se iluminan los pasos del menú.
 const Experiencia = () => {
   return (
-    <section id="experiencia" className="scroll-mt-19 px-4 py-19 lg:py-26">
+    <section id="menu" className="scroll-mt-19 px-4 py-19 lg:py-26">
       <div className="mx-auto max-w-6xl">
         <Encabezado
-          etiqueta="La experiencia"
-          titulo="Tres noches distintas,"
+          etiqueta="Nuestros menús"
+          titulo="Tres menús,"
           destacado="una misma cocina."
-          bajada="Pasá el cursor por cada propuesta para ver los tiempos. Todos los menús incluyen maridaje opcional con vinos de altura de los Valles Calchaquíes."
+          bajada="Pasá el cursor por cada propuesta para ver los pasos. Todos los menús incluyen maridaje opcional con vinos de altura de los Valles Calchaquíes."
         />
 
         <div className="mt-14 grid gap-5.5 lg:grid-cols-3">
