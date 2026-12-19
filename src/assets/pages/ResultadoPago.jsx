@@ -23,6 +23,13 @@ function ResultadoPago() {
       ? paymentId
       : undefined;
 
+  // Orden de compra: sirve para encontrar los pagos pendientes al instante.
+  const ordenParam = parametros.get("merchant_order_id");
+  const ordenId =
+    ordenParam && /^\d+$/.test(ordenParam)
+      ? ordenParam
+      : undefined;
+
   const [resultado, setResultado] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -38,7 +45,7 @@ function ResultadoPago() {
       return;
     }
 
-    verificarPago(reservaId, pagoId)
+    verificarPago(reservaId, pagoId, ordenId)
       .then((datos) => {
         if (!activo) return;
         setResultado(datos);
@@ -59,7 +66,7 @@ function ResultadoPago() {
     return () => {
       activo = false;
     };
-  }, [reservaId, pagoId, recarga]);
+  }, [reservaId, pagoId, ordenId, recarga]);
 
   const actualizarEstado = () => {
     setCargando(true);
@@ -151,6 +158,11 @@ function ResultadoPago() {
     mensaje = "No se pudo completar el pago. Podés intentarlo nuevamente.";
     icono = "fa-circle-xmark";
     color = "text-red-400";
+  }
+
+  // Si el back explica el motivo (por ejemplo, fondos insuficientes), se muestra ese mensaje.
+  if (!vencida && !pagada && resultado?.mensajePago) {
+    mensaje = resultado.mensajePago;
   }
 
   return (

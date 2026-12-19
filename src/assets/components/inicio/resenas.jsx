@@ -182,7 +182,7 @@ const Resenas = () => {
         setResumen(datosResumen);
         setResenas(datosLista.resenas);
         setPagina(1);
-        setTotalPaginas(datosLista.totalPaginas);
+        setTotalPaginas(Number(datosLista.totalPaginas) || 1);
       })
       .catch((e) => setError(analizarError(e)))
       .finally(() => setCargando(false));
@@ -202,8 +202,8 @@ const Resenas = () => {
     try {
       const datos = await obtenerResenas({ pagina: pagina + 1, limite: POR_PAGINA });
       setResenas((actuales) => [...actuales, ...datos.resenas]);
-      setPagina(datos.pagina);
-      setTotalPaginas(datos.totalPaginas);
+      setPagina(Number(datos.pagina) || 1);
+      setTotalPaginas(Number(datos.totalPaginas) || 1);
     } catch (e) {
       setError(analizarError(e));
     } finally {

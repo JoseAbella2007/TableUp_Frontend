@@ -126,7 +126,7 @@ function MisReservas() {
   const alEnviarResena = (idReserva, resultado) => {
     setResenadas((ids) => [...ids, idReserva]);
     setReservaAResenar(null);
-    if (resultado === "creada") avisoExito("¡Gracias por tu reseña!", "Ya aparece en la página principal.");
+    if (resultado === "creada") avisoExito("¡Gracias por tu opinión!", "Ya aparece en la página principal.");
     else avisoExito("Esta reserva ya tenía una reseña", "Solo se puede dejar una por reserva.");
   };
 
