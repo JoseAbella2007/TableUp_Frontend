@@ -77,6 +77,7 @@ const mostrarFecha = (fecha) => {
 function AdminReservas() {
   const [reservas, setReservas] = useState([]);
   const [fecha, setFecha] = useState("");
+  const [filtroEstado, setFiltroEstado] = useState("");
   const [cargando, setCargando] = useState(true);
   const [errorCarga, setErrorCarga] = useState(null);
 
@@ -92,8 +93,23 @@ function AdminReservas() {
     setErrorCarga(null);
 
     try {
-      const respuesta = await listarReservasAdmin(fecha);
-      setReservas(obtenerLista(respuesta));
+      const estadoApi =
+        filtroEstado === "pendiente" ? "confirmada" : filtroEstado;
+
+      const respuesta = await listarReservasAdmin(fecha, estadoApi);
+      let lista = obtenerLista(respuesta);
+
+      if (filtroEstado === "pendiente") {
+        lista = lista.filter(
+          (reserva) => obtenerEstadoReserva(reserva).tipo === "pendiente"
+        );
+      } else if (filtroEstado === "confirmada") {
+        lista = lista.filter(
+          (reserva) => obtenerEstadoReserva(reserva).tipo === "exito"
+        );
+      }
+
+      setReservas(lista);
     } catch (error) {
       setErrorCarga(analizarError(error));
     } finally {
@@ -105,7 +121,7 @@ function AdminReservas() {
     // La carga pone "cargando" en true antes de pedir los datos: es intencional.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     cargarReservas();
-  }, [fecha]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fecha, filtroEstado]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ==========================================
   // FILTROS
@@ -113,6 +129,7 @@ function AdminReservas() {
 
   const limpiarFiltro = () => {
     setFecha("");
+    setFiltroEstado("");
   };
 
   // ==========================================
@@ -238,14 +255,37 @@ function AdminReservas() {
               type="date"
               value={fecha}
               onChange={(e) => setFecha(e.target.value)}
+              disabled={cargando}
               className="rounded border border-oro/30 bg-onix-claro px-4 py-2.5 text-white outline-none focus:border-oro"
             />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="filtro-estado"
+              className="text-sm text-suave"
+            >
+              Filtrar por estado
+            </label>
+
+            <select
+              id="filtro-estado"
+              value={filtroEstado}
+              onChange={(e) => setFiltroEstado(e.target.value)}
+              disabled={cargando}
+              className="rounded border border-oro/30 bg-onix-claro px-4 py-2.5 text-white outline-none focus:border-oro"
+            >
+              <option value="">Todas las reservas</option>
+              <option value="confirmada">Confirmadas</option>
+              <option value="pendiente">Pendientes de pago</option>
+              <option value="cancelada">Canceladas</option>
+            </select>
           </div>
 
           <button
             type="button"
             onClick={limpiarFiltro}
-            disabled={!fecha || cargando}
+            disabled={(!fecha && !filtroEstado) || cargando}
             className="btn btn-solido disabled:cursor-not-allowed disabled:opacity-40"
           >
             Limpiar filtro
@@ -309,8 +349,8 @@ function AdminReservas() {
             </h2>
 
             <p className="mt-3 text-suave">
-              {fecha
-                ? "No encontramos reservas para la fecha seleccionada."
+              {fecha || filtroEstado
+                ? "No encontramos reservas para los filtros seleccionados."
                 : "Todavía no hay reservas registradas."}
             </p>
 
