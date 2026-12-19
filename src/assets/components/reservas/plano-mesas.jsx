@@ -145,7 +145,14 @@ const Leyenda = () => (
 // Uso: <PlanoMesas fecha="2026-12-20" horario="21:30" comensales={4} valor={mesa} onCambiar={setMesa} />
 // "valor" es el _id de la mesa elegida o null (sin preferencia: el restaurante asigna una).
 // Ese valor se manda como "mesa" en el POST /api/reservas (es opcional).
-const PlanoMesas = ({ fecha, horario, comensales, valor = null, onCambiar }) => {
+const PlanoMesas = ({
+  fecha,
+  horario,
+  comensales,
+  valor = null,
+  onCambiar,
+  bloqueado = false,
+}) => {
   const listo = Boolean(fecha && horario && comensales);
   const [intento, setIntento] = useState(0);
   const consulta = listo ? `${fecha}|${horario}|${comensales}|${intento}` : null;
@@ -160,12 +167,12 @@ const PlanoMesas = ({ fecha, horario, comensales, valor = null, onCambiar }) => 
         if (!vigente) return;
         setResultado({ consulta, mesas, error: null });
         // Si la mesa elegida ya no se puede usar en este turno, se quita la elección.
-        if (valor && !mesas.some((m) => m._id === valor && m.estado === "disponible")) {
-          onCambiar(null);
-          setAviso("La mesa que habías elegido no está disponible para este turno. Elegí otra.");
+        if (!bloqueado && valor && !mesas.some((m) => m._id === valor && m.estado === "disponible")) {
+        onCambiar(null);
+        setAviso("La mesa que habías elegido no está disponible para este turno. Elegí otra.");
         } else {
-          setAviso("");
-        }
+        setAviso("");
+  }
       })
       .catch((e) => {
         if (vigente) setResultado({ consulta, mesas: [], error: e.info ?? analizarError(e) });

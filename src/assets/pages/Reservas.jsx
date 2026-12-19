@@ -18,6 +18,7 @@ import logoMercadoPago from "../logos/mercado-pago.svg";
 import "./Reservas.css";
 
 const SENA_POR_COMENSAL_POR_DEFECTO = 20000;
+const MAX_COMENSALES = 8;
 
 const formatearMonto = (monto) =>
   new Intl.NumberFormat("es-AR", {
@@ -134,7 +135,7 @@ function Reservas() {
   const cantidadValida =
     Number.isInteger(Number(comensales)) &&
     Number(comensales) >= 1 &&
-    Number(comensales) <= 12;
+    Number(comensales) <= MAX_COMENSALES;
 
   const fechaValida = fecha !== "" && fecha >= fechaLocal();
 
@@ -448,7 +449,7 @@ function Reservas() {
                   id="comensales-reserva"
                   type="number"
                   min="1"
-                  max="12"
+                  max={MAX_COMENSALES}
                   step="1"
                   value={comensales}
                   onChange={(evento) =>
@@ -459,7 +460,7 @@ function Reservas() {
 
                 {!cantidadValida && (
                   <small className="reservas-error-campo">
-                    Ingresá un número entero entre 1 y 12.
+                    Ingresá un número entero entre 1 y {MAX_COMENSALES}.
                   </small>
                 )}
               </div>
@@ -536,6 +537,7 @@ function Reservas() {
                   comensales={Number(comensales)}
                   valor={mesa}
                   onCambiar={elegirMesa}
+                  bloqueado={Boolean(confirmacion)}
                 />
               </section>
             )}
