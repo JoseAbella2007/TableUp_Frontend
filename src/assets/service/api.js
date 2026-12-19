@@ -50,6 +50,5 @@ export const registrarUsuario = async (datos) => {
 
     return respuesta.data;
 };
-console.log("URL del backend:", import.meta.env.VITE_API_URL);
 
 export default api;
