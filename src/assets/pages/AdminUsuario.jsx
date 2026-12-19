@@ -334,16 +334,16 @@ const renderAcciones = (usuario, contenedor) => {
         <button
         type="button"
         onClick={() => abrirModal(usuario)}
-        className="min-h-11 px-2 sm:px-3 py-2 rounded-lg text-sm lg:text-base bg-vino text-white hover:opacity-80"
+        className="btn btn-solido min-h-11 justify-center gap-2 px-2 sm:px-3 text-sm"
         >
-        Editar
+        <i className="fa-solid fa-pen" aria-hidden="true"></i> Editar
         </button>
 
         <button
         type="button"
         onClick={() => manejarCambioEstado(usuario)}
         disabled={esUsuarioLogueado || procesando}
-        className="min-h-11 px-2 sm:px-3 py-2 rounded-lg text-sm lg:text-base border border-oro bg-oro text-sobre-oro hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="btn min-h-11 justify-center gap-2 px-2 sm:px-3 text-sm border border-oro/40 text-oro-claro hover:bg-oro hover:text-black disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-oro-claro disabled:cursor-not-allowed"
         >
         {procesando
             ? "Procesando..."
@@ -356,9 +356,9 @@ const renderAcciones = (usuario, contenedor) => {
         type="button"
         onClick={() => abrirConfirmacionEliminacion(usuario)}
         disabled={esUsuarioLogueado || procesando || eliminando}
-        className="min-h-11 px-2 sm:px-3 py-2 rounded-lg text-sm lg:text-base bg-marfil text-vino hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="btn min-h-11 justify-center gap-2 px-2 sm:px-3 text-sm border border-red-400/60 text-red-300 hover:bg-red-600 hover:border-red-600 hover:text-black disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:border-red-400/60 disabled:hover:text-red-300 disabled:cursor-not-allowed"
         >
-        Eliminar
+        <i className="fa-solid fa-trash" aria-hidden="true"></i> Eliminar
         </button>
     </div>
     );
@@ -407,7 +407,7 @@ return (
             type="button"
             onClick={() => setBusqueda("")}
             disabled={!busqueda}
-            className="rounded-none border border-[#7a5c22] bg-[#161d1a] px-5 py-3 text-[#FFFFFF] hover:bg-[#7a5c22] hover:text-[#161d1a] disabled:opacity-40"
+            className="btn border border-oro/40 text-marfil hover:bg-oro/10 disabled:opacity-40 disabled:cursor-not-allowed"
         >
             Limpiar
         </button>
@@ -535,7 +535,7 @@ return (
                 type="button"
                 onClick={() => setPagina((actual) => actual - 1)}
                 disabled={pagina <= 1}
-                className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-40"
+                className="btn btn-solido disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                 Anterior
                 </button>
@@ -544,7 +544,7 @@ return (
                 type="button"
                 onClick={() => setPagina((actual) => actual + 1)}
                 disabled={pagina >= paginacion.totalPaginas}
-                className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-40"
+                className="btn btn-solido disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                 Siguiente
                 </button>
@@ -645,7 +645,7 @@ return (
                 type="button"
                 onClick={cerrarModal}
                 disabled={guardando}
-                className="px-4 py-2 rounded-lg border disabled:opacity-50"
+                className="btn border border-oro/40 text-tinta hover:bg-oro/10 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 Cancelar
             </button>
@@ -653,7 +653,7 @@ return (
             <button
                 type="submit"
                 disabled={guardando}
-                className="px-4 py-2 rounded-lg bg-vino text-white disabled:opacity-50"
+                className="btn btn-solido disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {guardando ? "Guardando..." : "Guardar cambios"}
             </button>
@@ -693,7 +693,7 @@ return (
         type="button"
         onClick={() => setUsuarioACambiar(null)}
         disabled={usuarioProcesando !== null}
-        className="min-h-11 px-4 py-2 rounded-lg border disabled:opacity-50"
+        className="btn min-h-11 border border-oro/40 text-tinta hover:bg-oro/10 disabled:opacity-50 disabled:cursor-not-allowed"
         >
         Cancelar
         </button>
@@ -702,7 +702,7 @@ return (
         type="button"
         onClick={confirmarCambioEstado}
         disabled={usuarioProcesando !== null}
-        className="min-h-11 px-4 py-2 rounded-lg bg-vino text-white hover:opacity-80 disabled:opacity-50"
+        className="btn btn-solido min-h-11 disabled:opacity-50 disabled:cursor-not-allowed"
         >
         {usuarioProcesando !== null
             ? "Procesando..."
@@ -734,7 +734,7 @@ return (
                 type="button"
                 onClick={() => setUsuarioAEliminar(null)}
                 disabled={eliminando}
-                className="px-4 py-2 rounded-lg border disabled:opacity-50"
+                className="btn border border-oro/40 text-tinta hover:bg-oro/10 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 Cancelar
             </button>
@@ -743,7 +743,7 @@ return (
                 type="button"
                 onClick={confirmarEliminacion}
                 disabled={eliminando}
-                className="px-4 py-2 rounded-lg bg-red-700 text-white disabled:opacity-50"
+                className="btn bg-red-700 text-white hover:bg-red-800 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {eliminando ? "Eliminando..." : "Sí, eliminar"}
             </button>
