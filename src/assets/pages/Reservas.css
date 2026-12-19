@@ -232,11 +232,74 @@
   color: #a58544;
 }
 
-.reservas-pie a {
-  display: inline-block;
-  margin-top: 12px;
+/* Volver al inicio: botón fino con borde dorado */
+.reservas-pie a.reservas-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 11px 22px;
+  border: 1px solid #a58544;
   color: #722e45;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.reservas-pie a.reservas-volver:hover,
+.reservas-pie a.reservas-volver:focus-visible {
+  background: #a58544;
+  color: #fff;
+}
+
+.reservas-pie a.reservas-volver i {
+  transition: transform 0.3s;
+}
+
+.reservas-pie a.reservas-volver:hover i {
+  transform: translateX(-4px);
+}
+
+/* Acciones de la confirmación: cambiar la reserva o ir a Mis reservas */
+.reservas-confirmacion-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 16px;
+}
+
+.reservas-boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid #722e45;
+  background: transparent;
+  color: #722e45;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.reservas-boton-secundario:hover:not(:disabled) {
+  background: #722e45;
+  color: #fff;
+}
+
+.reservas-boton-secundario:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.reservas-enlace {
+  color: #722e45;
+  font-weight: 600;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 768px) {
