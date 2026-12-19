@@ -1,6 +1,7 @@
 // Fotos y videos del sitio, alojados en Cloudinary.
-// El "cloud name" se configura en el .env (VITE_CLOUDINARY_CLOUD_NAME). No es secreto.
-const CLOUD = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+// El "cloud name" se puede configurar en el .env (VITE_CLOUDINARY_CLOUD_NAME). No es secreto:
+// si no está, se usa el de la cuenta del proyecto, así las fotos se ven igual en todas las compus.
+const CLOUD = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "lvsfgiej";
 const BASE = `https://res.cloudinary.com/${CLOUD}`;
 
 export const hayCloudinary = Boolean(CLOUD);
