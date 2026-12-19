@@ -7,7 +7,7 @@ import {
 } from "../service/reservasService";
 
 import { obtenerToken } from "../service/sesion";
-import { crearPreferenciaPago } from "../service/pagosService";
+import { crearPreferenciaPago, obtenerConfigSena } from "../service/pagosService";
 import CalendarioReserva from "../components/calendario/CalendarioReserva";
 import PlanoMesas from "../components/reservas/plano-mesas";
 
@@ -15,7 +15,7 @@ import logoMercadoPago from "../logos/mercado-pago.svg";
 
 import "./Reservas.css";
 
-const SENA_POR_COMENSAL = 20000;
+const SENA_POR_COMENSAL_POR_DEFECTO = 20000;
 
 const formatearMonto = (monto) =>
   new Intl.NumberFormat("es-AR", {
@@ -58,6 +58,26 @@ function Reservas() {
 
   const [error, setError] = useState("");
   const [confirmacion, setConfirmacion] = useState(null);
+
+  // Seña: el back informa si está activa y el monto por comensal (GET /api/pagos/config).
+  const [senaActiva, setSenaActiva] = useState(true);
+  const [senaPorComensal, setSenaPorComensal] = useState(SENA_POR_COMENSAL_POR_DEFECTO);
+
+  useEffect(() => {
+    let activo = true;
+    obtenerConfigSena()
+      .then((config) => {
+        if (!activo) return;
+        setSenaActiva(Boolean(config.senaActiva));
+        if (config.senaPorComensal) setSenaPorComensal(config.senaPorComensal);
+      })
+      .catch(() => {
+        // Si no se puede consultar, se mantiene el comportamiento con seña.
+      });
+    return () => {
+      activo = false;
+    };
+  }, []);
 
   // Evita dos solicitudes simultáneas por doble clic.
   const envioEnCurso = useRef(false);
@@ -225,6 +245,11 @@ function Reservas() {
         }
 
         setConfirmacion(reserva);
+      }
+
+      // Sin seña (SENA_ACTIVA=false en el back): la reserva ya quedó confirmada, no hay nada que pagar.
+      if (!reserva.sena?.estado) {
+        return;
       }
 
       if (reserva.sena?.estado !== "pendiente") {
@@ -434,7 +459,7 @@ function Reservas() {
 
             </fieldset>
 
-            {cantidadValida && (
+            {senaActiva && cantidadValida && (
               <section className="reservas-horarios">
                 <h3>Seña de la reserva</h3>
 
@@ -442,13 +467,13 @@ function Reservas() {
                   <strong className="text-2xl">
                     {formatearMonto(
                       confirmacion?.sena?.monto ??
-                      Number(comensales) * SENA_POR_COMENSAL
+                      Number(comensales) * senaPorComensal
                     )}
                   </strong>
                 </p>
 
                 <p className="reservas-ayuda">
-                  {comensales} comensales × {formatearMonto(SENA_POR_COMENSAL)}.
+                  {comensales} comensales × {formatearMonto(senaPorComensal)}.
                   Una vez creada la reserva, tenés 15 minutos para pagar la seña.
                 </p>
               </section>
@@ -468,7 +493,9 @@ function Reservas() {
             {confirmacion && (
               <section className="reservas-horarios" role="status">
                 <h3>
-                  {confirmacion.sena?.estado === "vencida"
+                  {!confirmacion.sena?.estado
+                    ? "¡Reserva confirmada!"
+                    : confirmacion.sena?.estado === "vencida"
                     ? "El plazo de pago venció"
                     : confirmacion.sena?.estado === "pagada"
                     ? "Seña pagada"
@@ -476,7 +503,9 @@ function Reservas() {
                 </h3>
 
                 <p>
-                  {confirmacion.sena?.estado === "pendiente"
+                  {!confirmacion.sena?.estado
+                    ? "Te esperamos en Ónix."
+                    : confirmacion.sena?.estado === "pendiente"
                     ? "Tu mesa queda reservada temporalmente. Completá el pago de la seña."
                     : "Consultá el estado de tu reserva."}
                 </p>
@@ -505,31 +534,39 @@ function Reservas() {
               }
             >
               <span className="reservas-pago-contenido">
-                <img
-                  src={logoMercadoPago}
-                  alt=""
-                  className="reservas-pago-logo"
-                />
+                {senaActiva && (
+                  <img
+                    src={logoMercadoPago}
+                    alt=""
+                    className="reservas-pago-logo"
+                  />
+                )}
 
                 <span>
                   {reservando
                     ? "PROCESANDO..."
+                    : !senaActiva
+                    ? "CONFIRMAR RESERVA"
                     : confirmacion
                     ? "REINTENTAR PAGO"
                     : "PAGAR SEÑA CON MERCADO PAGO"}
                 </span>
 
-                <i
-                  className="fa-solid fa-credit-card reservas-pago-tarjeta"
-                  aria-hidden="true"
-                />
+                {senaActiva && (
+                  <i
+                    className="fa-solid fa-credit-card reservas-pago-tarjeta"
+                    aria-hidden="true"
+                  />
+                )}
               </span>
             </button>
 
-            <p className="reservas-pago-seguro">
-              <i className="fa-solid fa-lock" aria-hidden="true" />
-              Pago seguro a través de Mercado Pago
-            </p>
+            {senaActiva && (
+              <p className="reservas-pago-seguro">
+                <i className="fa-solid fa-lock" aria-hidden="true" />
+                Pago seguro a través de Mercado Pago
+              </p>
+            )}
 
           </form>
         </div>
