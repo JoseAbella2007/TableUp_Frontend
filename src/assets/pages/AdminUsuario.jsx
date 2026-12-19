@@ -97,8 +97,10 @@ const cargarUsuarios = async () => {
 };
 
 useEffect(() => {
+    // La carga pone "cargando" en true antes de pedir los datos: es intencional.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     cargarUsuarios();
-}, [pagina]);
+}, [pagina]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Actualizar listado después de una operación
 const actualizarListado = async () => {

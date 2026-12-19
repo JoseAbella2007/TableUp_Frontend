@@ -4,6 +4,8 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   obtenerDisponibilidad,
   crearReserva,
+  cancelarReserva,
+  obtenerMisReservas,
 } from "../service/reservasService";
 
 import { obtenerToken } from "../service/sesion";
@@ -81,6 +83,53 @@ function Reservas() {
 
   // Evita dos solicitudes simultáneas por doble clic.
   const envioEnCurso = useRef(false);
+
+  // Liberando la reserva pendiente para cambiar día, horario o mesa.
+  const [modificando, setModificando] = useState(false);
+
+  // Si la persona tiene una reserva con la seña sin pagar (por ejemplo, volvió desde
+  // Mercado Pago sin pagar), se la muestra para que pueda pagarla o cambiarla.
+  useEffect(() => {
+    const token = obtenerToken();
+    if (!token) return;
+    let activo = true;
+
+    obtenerMisReservas(token)
+      .then((datos) => {
+        if (!activo) return;
+        const pendiente = (datos.reservas ?? []).find(
+          (reserva) =>
+            reserva.estado === "confirmada" &&
+            reserva.sena?.estado === "pendiente" &&
+            new Date(reserva.sena.venceEn) > new Date()
+        );
+        if (pendiente) {
+          setConfirmacion((actual) => actual ?? pendiente);
+          setFecha((actual) => actual || pendiente.fecha);
+          setComensales(pendiente.comensales);
+        }
+      })
+      .catch(() => {
+        // Si no se puede consultar, la página sigue funcionando igual.
+      });
+
+    return () => {
+      activo = false;
+    };
+  }, []);
+
+  // Si la persona vuelve desde Mercado Pago con el botón "Atrás", el navegador puede
+  // mostrar la página tal como quedó (con "Procesando..."). Se destraba el formulario.
+  useEffect(() => {
+    const alVolver = (evento) => {
+      if (evento.persisted) {
+        envioEnCurso.current = false;
+        setReservando(false);
+      }
+    };
+    window.addEventListener("pageshow", alVolver);
+    return () => window.removeEventListener("pageshow", alVolver);
+  }, []);
 
   const cantidadValida =
     Number.isInteger(Number(comensales)) &&
@@ -175,6 +224,40 @@ function Reservas() {
     setHorario(nuevoHorario);
     setError("");
     setConfirmacion(null);
+  };
+
+  // Cambiar día, horario o mesa de una reserva que todavía no se pagó:
+  // se cancela la reserva pendiente (libera la mesa) y se vuelve a elegir.
+  const modificarReserva = async () => {
+    if (!confirmacion?._id || modificando) return;
+
+    setModificando(true);
+    setError("");
+
+    try {
+      await cancelarReserva(confirmacion._id, obtenerToken());
+    } catch (errorCancelar) {
+      if (errorCancelar.response?.status === 401) {
+        navigate("/login");
+        return;
+      }
+      // Si ya estaba cancelada (por ejemplo, venció), igual se puede elegir de nuevo.
+      if (errorCancelar.response?.status !== 400) {
+        setError(
+          errorCancelar.response?.data?.mensaje ||
+            "No pudimos liberar la reserva. Intentá de nuevo."
+        );
+        setModificando(false);
+        return;
+      }
+    }
+
+    setConfirmacion(null);
+    setHorario("");
+    setMesa(null);
+    setMesaElegida(null);
+    setModificando(false);
+    setRecarga((n) => n + 1);
   };
 
   const elegirMesa = (id, datosMesa = null) => {
@@ -512,12 +595,30 @@ function Reservas() {
 
                 <p>
                   {mostrarFechaLarga(confirmacion.fecha)} a las{" "}
-                  {confirmacion.horario}.
+                  {confirmacion.horario}, para {confirmacion.comensales}{" "}
+                  {Number(confirmacion.comensales) === 1 ? "persona" : "personas"}
+                  {mesaElegida?.nombre ? ` · Mesa ${mesaElegida.nombre}` : ""}.
                 </p>
 
-                <Link to="/mis-reservas">
-                  Ver mis reservas
-                </Link>
+                <div className="reservas-confirmacion-acciones">
+                  {confirmacion.estado !== "cancelada" &&
+                    confirmacion.sena?.estado !== "pagada" &&
+                    confirmacion.sena?.estado !== "vencida" && (
+                      <button
+                        type="button"
+                        onClick={modificarReserva}
+                        disabled={modificando || reservando}
+                        className="reservas-boton-secundario"
+                      >
+                        <i className="fa-solid fa-pen" aria-hidden="true" />{" "}
+                        {modificando ? "Liberando la mesa..." : "Cambiar día, horario o mesa"}
+                      </button>
+                    )}
+
+                  <Link to="/mis-reservas" className="reservas-enlace">
+                    Ver mis reservas
+                  </Link>
+                </div>
               </section>
             )}
 
@@ -576,8 +677,8 @@ function Reservas() {
             Cada encuentro merece una buena mesa.
           </p>
 
-          <Link to="/">
-            Volver al inicio
+          <Link to="/" className="reservas-volver">
+            <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Volver al inicio
           </Link>
         </div>
 

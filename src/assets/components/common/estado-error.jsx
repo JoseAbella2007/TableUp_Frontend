@@ -28,7 +28,7 @@ const EstadoError = ({ info, onReintentar }) => (
           </button>
         )}
         <Link to={RUTAS.INICIO} className="btn">
-          Volver al inicio
+          <i className="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver al inicio
         </Link>
       </div>
     </div>

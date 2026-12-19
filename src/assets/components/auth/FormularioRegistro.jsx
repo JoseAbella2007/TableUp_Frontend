@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { registrarUsuario } from "../../service/autenticacion";
+import { RUTAS } from "../../routes/rutas";
 import { Eye, EyeOff } from "lucide-react";
 
 const FormularioRegistro = () => {
+const navigate = useNavigate();
 const [datos, setDatos] = useState({
     nombre: "",
     correo: "",
@@ -94,13 +97,18 @@ const manejarEnvio = async (e) => {
     setMensaje("");
 
     try {
-const { confirmarContraseña, ...datosRegistro } = datos;
+// confirmarContraseña solo se usa para validar en el front: no se envía al back.
+const datosRegistro = { ...datos };
+delete datosRegistro.confirmarContraseña;
 
 datosRegistro.correo = datosRegistro.correo.trim().toLowerCase();
 
 const respuesta = await registrarUsuario(datosRegistro);
 
 setMensaje(respuesta.mensaje || "Usuario registrado correctamente.");
+
+// Registro exitoso: en un momento lleva al login para iniciar sesión.
+setTimeout(() => navigate(RUTAS.LOGIN, { state: { registrado: true } }), 1500);
 } catch (error) {
     console.error("Error al registrar:", error);
     console.error("Respuesta del backend:", error.response?.data);

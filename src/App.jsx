@@ -7,7 +7,6 @@ import RutaPrivada from "./assets/components/rutas/ruta-privada";
 import RutaAdmin from "./assets/components/rutas/ruta-admin";
 
 import Home from "./assets/pages/home";
-import Proximamente from "./assets/pages/proximamente";
 import QuienesSomos from "./assets/pages/quienes-somos";
 import Contacto from "./assets/pages/contacto";
 import MisReservas from "./assets/pages/MisReservas";
