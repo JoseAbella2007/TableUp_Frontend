@@ -32,7 +32,7 @@ const AdminResenas = () => {
         // Si se borró la última de una página, volvemos a la anterior.
         if (datos.resenas.length === 0 && numero > 1) return pedir(numero - 1);
         setResenas(datos.resenas);
-        setPagina(datos.pagina);
+        setPagina(Number(datos.pagina) || 1);
         setTotalPaginas(Math.max(1, datos.totalPaginas));
         setTotal(datos.total);
       })
