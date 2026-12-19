@@ -262,8 +262,9 @@ function MisReservas() {
         <div className="mt-8">
           <Link
             to="/"
-            className="font-medium text-[#742b40] underline"
+            className="group inline-flex items-center gap-2.5 border border-[#a58544] px-5 py-2.5 text-xs tracking-[0.22em] text-[#742b40] uppercase transition-colors hover:bg-[#a58544] hover:text-white"
           >
+            <i className="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
             Volver al inicio
           </Link>
         </div>

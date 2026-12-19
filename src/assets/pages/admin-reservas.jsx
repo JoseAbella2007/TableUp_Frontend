@@ -102,8 +102,10 @@ function AdminReservas() {
   };
 
   useEffect(() => {
+    // La carga pone "cargando" en true antes de pedir los datos: es intencional.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     cargarReservas();
-  }, [fecha]);
+  }, [fecha]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ==========================================
   // FILTROS
@@ -441,6 +443,12 @@ function AdminReservas() {
                           >
                             {obtenerEstadoSena(reserva)}
                           </span>
+                          {/* Seña pagada tarde, con la mesa ya ocupada: hay que devolverla */}
+                          {reserva.sena?.aDevolver && (
+                            <span className="mt-1 block text-xs font-semibold text-red-400">
+                              Devolver seña
+                            </span>
+                          )}
                         </td>
 
                         {/* ACCIONES */}
