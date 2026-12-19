@@ -14,7 +14,7 @@ export const EQUIPO = [
     rol: "Desarrollador",
     descripcion: "Construyó el flujo de reservas: el formulario, la disponibilidad y la sección Mis reservas.",
     foto: "Retrato_selfie_sobre_fondo_blanco",
-    github: null, // falta que Nicolás pase su GitHub
+    github: "https://github.com/nicoolas-devel",
   },
   {
     nombre: "Pilar Molina",
