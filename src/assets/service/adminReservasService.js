@@ -1,10 +1,13 @@
 import api from "./api";
 
 // Obtener todas las reservas.
-// Permite filtrar por fecha.
-export const listarReservasAdmin = async (fecha = "") => {
+// Permite filtrar por fecha y estado.
+export const listarReservasAdmin = async (fecha = "", estado = "") => {
   const { data } = await api.get("/admin/reservas", {
-    params: fecha ? { fecha } : {},
+    params: {
+      ...(fecha && { fecha }),
+      ...(estado && { estado }),
+    },
   });
 
   return data;
