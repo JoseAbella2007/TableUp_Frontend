@@ -7,7 +7,6 @@ const DATOS = [
   { valor: 3, texto: "Ambientes a elegir" },
 ];
 
-// Fila de datos destacados del restaurante, al pie del hero.
 const Datos = () => {
   return (
     <ul className="mx-auto mt-16 grid max-w-6xl grid-cols-2 gap-x-6 gap-y-2.5 border-t border-oro/30 lg:grid-cols-4">

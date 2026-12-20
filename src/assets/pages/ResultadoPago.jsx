@@ -23,7 +23,6 @@ function ResultadoPago() {
       ? paymentId
       : undefined;
 
-  // Orden de compra: sirve para encontrar los pagos pendientes al instante.
   const ordenParam = parametros.get("merchant_order_id");
   const ordenId =
     ordenParam && /^\d+$/.test(ordenParam)
@@ -160,7 +159,6 @@ function ResultadoPago() {
     color = "text-red-400";
   }
 
-  // Si el back explica el motivo (por ejemplo, fondos insuficientes), se muestra ese mensaje.
   if (!vencida && !pagada && resultado?.mensajePago) {
     mensaje = resultado.mensajePago;
   }

@@ -8,8 +8,6 @@ import { COMENTARIO_MAX, COMENTARIO_MIN, validarResena } from "../../utils/valid
 const fechaLarga = (fecha) =>
   new Date(`${fecha}T12:00:00`).toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
 
-// Modal para dejar una reseña de una reserva cumplida.
-// onEnviada se llama cuando el back la guardó (o cuando ya estaba reseñada: 409).
 const ModalResena = ({ reserva, onCerrar, onEnviada }) => {
   const [estrellas, setEstrellas] = useState(0);
   const [comentario, setComentario] = useState("");
@@ -23,7 +21,6 @@ const ModalResena = ({ reserva, onCerrar, onEnviada }) => {
     cerrarRef.current = onCerrar;
   }, [onCerrar]);
 
-  // Al abrir: foco en el modal, Escape cierra, Tab no se escapa y el fondo no se mueve.
   useEffect(() => {
     dialogo.current?.querySelector("input")?.focus();
     const overflowAnterior = document.body.style.overflow;
@@ -69,13 +66,12 @@ const ModalResena = ({ reserva, onCerrar, onEnviada }) => {
       onEnviada(reserva._id, "creada");
     } catch (error) {
       const info = analizarError(error);
-      if (info.estado === 401) return; // api.js ya cerró la sesión y mandó al login
+      if (info.estado === 401) return; 
       if (info.estado === 409) {
         onEnviada(reserva._id, "ya-existia");
         return;
       }
-      // 400 y 403: además del mensaje general, mostramos lo que explica el back
-      // (por ejemplo "Vas a poder dejar tu reseña después de tu visita").
+
       const delBack = error.response?.data?.mensaje;
       const detalles =
         info.detalles?.length > 0 ? info.detalles : delBack && delBack !== info.mensaje ? [delBack] : [];

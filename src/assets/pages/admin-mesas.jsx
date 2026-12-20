@@ -8,7 +8,6 @@ import { analizarError } from "../utils/errores";
 import { avisoExito, confirmar, mostrarError } from "../utils/alertas";
 import { textoZona } from "../data/mesas";
 
-// Para buscar sin importar mayúsculas ni tildes.
 const normalizar = (texto) =>
   texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
@@ -17,10 +16,9 @@ const AdminMesas = () => {
   const [cargando, setCargando] = useState(true);
   const [errorCarga, setErrorCarga] = useState(null);
   const [busqueda, setBusqueda] = useState("");
-  const [modal, setModal] = useState(null); // null = cerrado · { mesa: null } = nueva · { mesa } = editar
+  const [modal, setModal] = useState(null);
   const [procesandoId, setProcesandoId] = useState(null);
 
-  // Pide las mesas a la API. Se usa al entrar, al reintentar y cuando una mesa ya no existe.
   const traerMesas = () =>
     listarMesas()
       .then((datos) => {
@@ -40,15 +38,13 @@ const AdminMesas = () => {
     traerMesas();
   };
 
-  // Si la mesa ya no existe (404): avisa y actualiza la tabla.
   const manejarError = async (error, accion, reintentar) => {
     const info = analizarError(error, accion);
-    if (info.estado === 401) return; // api.js ya cerró la sesión y mandó al login
+    if (info.estado === 401) return; 
     await mostrarError(info, reintentar);
     if (info.estado === 404) recargar();
   };
 
-  // ----- Crear y editar -----
   const guardarMesa = async (datos) => {
     const editando = Boolean(modal?.mesa);
     try {
@@ -63,14 +59,12 @@ const AdminMesas = () => {
       avisoExito(editando ? "Mesa actualizada correctamente" : "Mesa creada correctamente");
     } catch (error) {
       const info = analizarError(error, "guardar");
-      // 400 y 409 se muestran dentro del formulario
       if (info.estado === 400 || info.estado === 409) throw info;
       if (info.estado === 404) setModal(null);
       await manejarError(error, "guardar", () => guardarMesa(datos));
     }
   };
 
-  // ----- Activar / desactivar -----
   const cambiarEstado = async (mesa) => {
     const accion = mesa.activa ? "Desactivar" : "Activar";
     const ok = await confirmar({
@@ -94,7 +88,6 @@ const AdminMesas = () => {
     }
   };
 
-  // ----- Eliminar -----
   const eliminar = async (mesa) => {
     const ok = await confirmar({
       titulo: `¿Eliminar la ${mesa.nombre}?`,
@@ -115,7 +108,6 @@ const AdminMesas = () => {
     }
   };
 
-  // ----- Buscador -----
   const termino = normalizar(busqueda.trim());
   const mesasFiltradas = termino
     ? mesas.filter((m) => normalizar(`${m.nombre} ${textoZona(m.zona)}`).includes(termino))

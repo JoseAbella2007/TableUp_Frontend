@@ -15,7 +15,6 @@ import ModalResena from "../components/resenas/modal-resena";
 import { obtenerMisResenas } from "../service/resenasService";
 import { avisoExito } from "../utils/alertas";
 
-// Una reserva está cumplida cuando su fecha y horario (hora de Argentina) ya pasaron.
 const estaCumplida = (reserva) =>
   new Date(`${reserva.fecha}T${reserva.horario}:00-03:00`).getTime() <= Date.now();
 
@@ -24,10 +23,9 @@ function MisReservas() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [cancelandoId, setCancelandoId] = useState(null);
-  const [resenadas, setResenadas] = useState([]); // ids de reservas que ya tienen reseña
+  const [resenadas, setResenadas] = useState([]);
   const [reservaAResenar, setReservaAResenar] = useState(null);
 
-  // El token sale del contexto de sesión (la ruta ya está protegida con RutaPrivada).
   const { token } = useAuth();
 
   useEffect(() => {
@@ -63,7 +61,6 @@ function MisReservas() {
 
     cargarReservas();
 
-    // Qué reservas ya tienen reseña (si falla, simplemente no se muestran como reseñadas).
     if (token) {
       obtenerMisResenas()
         .then((ids) => activo && setResenadas(ids))

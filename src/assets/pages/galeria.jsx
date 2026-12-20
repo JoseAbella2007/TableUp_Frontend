@@ -5,10 +5,9 @@ import ModalGaleria from "../components/galeria/modal-galeria";
 import { FOTOS_GALERIA } from "../data/galeria";
 
 const Galeria = () => {
-  const [abierta, setAbierta] = useState(null); // índice de la foto en la vista ampliada, o null
+  const [abierta, setAbierta] = useState(null);
   const botones = useRef([]);
 
-  // Al cerrar, el foco vuelve a la foto que estaba abierta (importante para quien usa teclado).
   const cerrar = () => {
     const indice = abierta;
     setAbierta(null);

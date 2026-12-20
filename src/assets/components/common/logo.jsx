@@ -1,4 +1,3 @@
-// Logo de Ónix: un rombo dentro de otro, con la mesa (línea) y el plato (punto).
 const Logo = ({ className = "h-8 w-8" }) => {
   return (
     <svg viewBox="0 0 64 64" fill="none" strokeWidth="2" className={className} aria-hidden="true">

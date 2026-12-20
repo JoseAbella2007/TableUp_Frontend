@@ -2,7 +2,6 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { urlRetrato } from "../../data/medios";
 
-// Iniciales para cuando todavía no hay foto (o no carga): "José Abella" → "JA".
 const iniciales = (nombre) =>
   nombre
     .split(" ")
@@ -11,7 +10,6 @@ const iniciales = (nombre) =>
     .join("")
     .toUpperCase();
 
-// Color de acento de cada tarjeta (barra de arriba, rol y aro de la foto).
 const ACENTOS = [
   { barra: "from-oro to-oro-claro", rol: "bg-oro/15 text-oro-oscuro" },
   { barra: "from-salvia to-oro-claro", rol: "bg-salvia/15 text-salvia" },
@@ -32,13 +30,11 @@ const TarjetaIntegrante = ({ integrante, indice }) => {
       whileHover={sinMovimiento ? undefined : { y: -10 }}
       className="group relative flex flex-col items-center overflow-hidden border border-oro/30 bg-card px-6 pt-10 pb-7 text-center shadow-[0_10px_30px_-20px_rgba(15,20,18,0.5)] transition-[border-color,box-shadow] duration-500 hover:border-oro hover:shadow-[0_24px_50px_-24px_rgba(168,132,58,0.6)]"
     >
-      {/* Barra de color arriba que se agranda al pasar el mouse */}
       <span
         aria-hidden="true"
         className={`absolute inset-x-0 top-0 h-1.5 bg-linear-to-r ${acento.barra} transition-[height] duration-500 group-hover:h-2.5`}
       />
 
-      {/* Foto con aro dorado que gira despacio */}
       <div className="relative size-40">
         <motion.span
           aria-hidden="true"

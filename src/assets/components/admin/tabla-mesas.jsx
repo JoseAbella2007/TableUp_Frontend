@@ -1,8 +1,6 @@
 import BadgeEstado from "./badge-estado";
 import { textoZona } from "../../data/mesas";
 
-// Botones de acción de una mesa. Tienen texto visible (y aria-label con el nombre
-// de la mesa) para que se entiendan con lector de pantalla y se usen con el teclado.
 const Acciones = ({ mesa, ocupada, onEditar, onCambiarEstado, onEliminar }) => {
   const boton =
     "inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs tracking-[0.12em] uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-40";
@@ -41,7 +39,6 @@ const Acciones = ({ mesa, ocupada, onEditar, onCambiarEstado, onEliminar }) => {
   );
 };
 
-// En compu: tabla. En celular: una tarjeta por mesa.
 const TablaMesas = ({ mesas, procesandoId, ...acciones }) => {
   return (
     <>

@@ -29,7 +29,6 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
 
-        {/* Rutas públicas */}
         <Route path={RUTAS.INICIO} element={<Home />} />
         <Route path={RUTAS.GALERIA} element={<Galeria />} />
         <Route path={RUTAS.NOSOTROS} element={<QuienesSomos />} />
@@ -38,7 +37,6 @@ function App() {
         <Route path={RUTAS.REGISTRO} element={<Registro />} />
         <Route path={RUTAS.RESTABLECER_CONTRASENA} element={<RestablecerContrasena />}/>
         <Route path={RUTAS.RECUPERAR_CONTRASENA} element={<RecuperarContrasena />}/>
-        {/* Rutas para usuarios autenticados */}
         <Route element={<RutaPrivada />}>
           <Route path={RUTAS.PAGO_RESULTADO} element={<ResultadoPago />} />
           <Route
@@ -52,7 +50,6 @@ function App() {
           />
         </Route>
 
-        {/* Rutas para administradores */}
         <Route element={<RutaAdmin />}>
           <Route path={RUTAS.ADMIN} element={<AdminInicio />} />
           <Route path={RUTAS.ADMIN_USUARIOS} element={<AdminUsuarios />} />
@@ -61,7 +58,6 @@ function App() {
           <Route path={RUTAS.ADMIN_RESENAS} element={<AdminResenas />} />
         </Route>
 
-        {/* Página no encontrada */}
         <Route path="*" element={<NoEncontrada />} />
 
       </Route>

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
 
-// Número que cuenta desde 0 hasta "valor" la primera vez que aparece en pantalla.
 const Contador = ({ valor }) => {
   const ref = useRef(null);
   const visible = useInView(ref, { once: true, amount: 0.4 });
@@ -10,7 +9,6 @@ const Contador = ({ valor }) => {
 
   useEffect(() => {
     if (!visible) return;
-    // Si la persona pidió menos movimiento, el número aparece directo (duración 0).
     const animacion = animate(0, valor, {
       duration: sinMovimiento ? 0 : 1.4,
       ease: "easeOut",

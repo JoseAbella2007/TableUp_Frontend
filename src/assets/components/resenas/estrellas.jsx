@@ -2,8 +2,6 @@ import { useState } from "react";
 
 const texto = (n) => `${String(n).replace(".", ",")} de 5 estrellas`;
 
-// Estrellas para mostrar una calificación (acepta medias: 4,5).
-// Para el lector de pantalla se lee como "4,5 de 5 estrellas".
 export const Estrellas = ({ valor = 0, tamano = "text-base", className = "" }) => (
   <span role="img" aria-label={texto(valor)} className={`inline-flex gap-0.5 text-oro ${tamano} ${className}`}>
     {[1, 2, 3, 4, 5].map((n) => {
@@ -14,8 +12,6 @@ export const Estrellas = ({ valor = 0, tamano = "text-base", className = "" }) =
   </span>
 );
 
-// Selector de estrellas para el formulario: es un grupo de radios, así se usa con teclado
-// (Tab para entrar, flechas para elegir) y el lector de pantalla dice "3 estrellas, 3 de 5".
 export const ElegirEstrellas = ({ valor, onCambiar, error, idError, nombre = "estrellas" }) => {
   const [encima, setEncima] = useState(0);
   const mostrar = encima || valor;

@@ -22,7 +22,6 @@ const SUAVE = [0.2, 0.8, 0.2, 1];
 const fechaLarga = (iso) =>
   new Date(iso).toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
 
-// Número del promedio que sube de 0 hasta el valor cuando aparece en pantalla.
 const Contador = ({ valor }) => {
   const ref = useRef(null);
   const visible = useInView(ref, { once: true, amount: 0.6 });
@@ -43,7 +42,6 @@ const Contador = ({ valor }) => {
   );
 };
 
-// Estrellas del promedio que aparecen una por una con un pequeño giro.
 const EstrellasAnimadas = ({ valor }) => (
   <span
     role="img"
@@ -68,8 +66,6 @@ const EstrellasAnimadas = ({ valor }) => (
   </span>
 );
 
-// Cinta que pasa sola con frases de las reseñas. Se frena al pasar el mouse.
-// Es decorativa (las mismas reseñas están en las tarjetas), por eso aria-hidden.
 const Cinta = ({ resenas }) => {
   const x = useMotionValue(0);
   const pista = useRef(null);
@@ -108,7 +104,6 @@ const Cinta = ({ resenas }) => {
   );
 };
 
-// Barra con la cantidad de reseñas de un nivel de estrellas.
 const Barra = ({ estrellas, cantidad, total, indice }) => {
   const porcentaje = total ? Math.round((cantidad / total) * 100) : 0;
   return (
@@ -125,7 +120,6 @@ const Barra = ({ estrellas, cantidad, total, indice }) => {
           viewport={{ once: true }}
           transition={{ duration: 1.1, delay: 0.15 + indice * 0.08, ease: SUAVE }}
         >
-          {/* Brillo que recorre la barra cada tanto */}
           <motion.span
             className="absolute inset-y-0 w-1/3 bg-linear-to-r from-transparent via-white/60 to-transparent"
             initial={{ left: "-40%" }}
@@ -148,7 +142,6 @@ const Barra = ({ estrellas, cantidad, total, indice }) => {
   );
 };
 
-// Tarjeta de reseña: quieta, sin animaciones; al pasar el mouse solo se marca el borde.
 const TarjetaResena = ({ resena }) => (
   <li className="relative flex flex-col border border-oro/30 bg-card p-6 transition-colors duration-500 hover:border-oro/70">
     <div className="flex items-start justify-between gap-3">
@@ -165,7 +158,6 @@ const TarjetaResena = ({ resena }) => (
   </li>
 );
 
-// Sección "Lo que dicen nuestros comensales" de la página principal.
 const Resenas = () => {
   const [resumen, setResumen] = useState(null);
   const [resenas, setResenas] = useState([]);
@@ -175,7 +167,6 @@ const Resenas = () => {
   const [cargandoMas, setCargandoMas] = useState(false);
   const [error, setError] = useState(null);
 
-  // Pide el resumen y la primera página. Se usa al entrar y al reintentar.
   const pedir = () =>
     Promise.all([obtenerResumenResenas(), obtenerResenas({ pagina: 1, limite: POR_PAGINA })])
       .then(([datosResumen, datosLista]) => {

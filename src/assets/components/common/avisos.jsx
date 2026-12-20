@@ -9,7 +9,6 @@ const ESTILOS = {
   info: { icono: "fa-solid fa-circle-info", color: "text-oro-claro", barra: "bg-oro-claro", nombre: "Aviso" },
 };
 
-// Un aviso: se cierra solo al terminar el tiempo (se pausa con el mouse o el foco encima) o con la X.
 const Aviso = ({ aviso, onCerrar }) => {
   const sinMovimiento = useReducedMotion();
   const [pausado, setPausado] = useState(false);
@@ -59,7 +58,6 @@ const Aviso = ({ aviso, onCerrar }) => {
           <i className="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
-      {/* Barra que muestra cuánto falta para que se cierre (se frena con el mouse encima) */}
       {!sinMovimiento && (
         <span
           aria-hidden="true"
@@ -74,16 +72,12 @@ const Aviso = ({ aviso, onCerrar }) => {
   );
 };
 
-// Contenedor de avisos. Va una sola vez en el layout.
-// Arriba a la derecha en la compu; abajo y a todo el ancho en el celular.
-// Los lectores de pantalla anuncian los errores enseguida (assertive) y el resto sin interrumpir (polite).
 const Avisos = () => {
   const [lista, setLista] = useState([]);
 
   useEffect(
     () =>
       suscribirAvisos((aviso) =>
-        // Máximo 4 a la vez: si llega uno más, se va el más viejo.
         setLista((actual) => [...actual, aviso].slice(-4))
       ),
     []

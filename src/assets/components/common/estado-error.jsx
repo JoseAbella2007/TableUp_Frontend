@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import { RUTAS } from "../../routes/rutas";
 
-// Estado de error para cuando una sección no pudo cargar (sin conexión, 404 del back, 500…).
-// Recibe la info de utils/errores.js. Si se pasa "onReintentar", muestra el botón Reintentar.
 const ICONOS = {
   0: "fa-solid fa-wifi",
   404: "fa-regular fa-compass",

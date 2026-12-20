@@ -9,8 +9,6 @@ import Ubicacion from "../components/inicio/ubicacion";
 import BannerRegistro from "../components/inicio/banner-registro";
 import Recorrido from "../components/inicio/recorrido";
 
-// Recorrido del inicio: qué es Ónix → qué se come → cómo es el lugar →
-// cómo se reserva → qué dicen los comensales → dónde y cuándo → crear la cuenta para reservar.
 const Home = () => {
   return (
     <>

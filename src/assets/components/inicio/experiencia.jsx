@@ -32,7 +32,6 @@ const MENUS = [
   },
 ];
 
-// Colores de cada menú, de la paleta del sitio (clases completas para que Tailwind las genere).
 const COLORES = {
   oro: {
     banda: "bg-oro",
@@ -63,8 +62,6 @@ const COLORES = {
   },
 };
 
-// Descripción del restaurante: las tres propuestas de menú.
-// Al pasar el mouse por una tarjeta, sube y se iluminan los pasos del menú.
 const Experiencia = () => {
   return (
     <section id="menu" className="scroll-mt-19 px-4 py-19 lg:py-26">
@@ -90,7 +87,6 @@ const Experiencia = () => {
                   menu.destacado ? "tema-oscuro min-h-105 lg:py-12" : "min-h-90"
                 }`}
               >
-                {/* Línea fina de color arriba */}
                 <span
                   aria-hidden="true"
                   className={`absolute inset-x-0 top-0 h-0.5 ${color.banda}`}

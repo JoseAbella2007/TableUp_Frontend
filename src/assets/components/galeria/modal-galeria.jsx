@@ -1,10 +1,6 @@
 import { useEffect, useRef } from "react";
 import { urlImagen, srcSetImagen } from "../../data/medios";
 
-// Vista ampliada de la galería.
-// - Anterior/siguiente con botones o con las flechas del teclado (de la última vuelve a la primera)
-// - Se cierra con la X, con Esc o tocando afuera de la foto
-// - Mientras está abierto, la página de fondo no se desplaza y el foco queda adentro del modal
 const ModalGaleria = ({ fotos, indice, onCambiar, onCerrar }) => {
   const foto = fotos[indice];
   const total = fotos.length;
@@ -15,7 +11,6 @@ const ModalGaleria = ({ fotos, indice, onCambiar, onCerrar }) => {
   const anterior = () => onCambiar((indice - 1 + total) % total);
   const siguiente = () => onCambiar((indice + 1) % total);
 
-  // Guardamos las funciones actuales para usarlas desde el efecto sin volver a ejecutarlo.
   useEffect(() => {
     acciones.current = { anterior, siguiente, onCerrar };
   });
@@ -23,7 +18,6 @@ const ModalGaleria = ({ fotos, indice, onCambiar, onCerrar }) => {
   useEffect(() => {
     botonCerrar.current?.focus();
 
-    // Bloquea el scroll de la página de fondo
     const overflowAnterior = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -78,7 +72,6 @@ const ModalGaleria = ({ fotos, indice, onCambiar, onCerrar }) => {
         </div>
 
         <figure className="flex w-full min-h-0 flex-col items-center">
-          {/* Las flechas van afuera de la foto, a los costados, para no taparla ni tapar el texto */}
           <div className="flex w-full items-center justify-center gap-2 sm:gap-4">
             <button
               type="button"

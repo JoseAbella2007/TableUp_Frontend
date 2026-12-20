@@ -232,7 +232,6 @@
   color: #a58544;
 }
 
-/* Volver al inicio: botón fino con borde dorado */
 .reservas-pie a.reservas-volver {
   display: inline-flex;
   align-items: center;
@@ -262,7 +261,6 @@
   transform: translateX(-4px);
 }
 
-/* Acciones de la confirmación: cambiar la reserva o ir a Mis reservas */
 .reservas-confirmacion-acciones {
   display: flex;
   flex-wrap: wrap;
@@ -334,7 +332,6 @@
   }
 }
 
-/* Integración visual de Mercado Pago */
 
 .reservas-pago-contenido {
   display: flex;
@@ -393,7 +390,6 @@
 }
 
 
-/* Ajuste de proporciones del botón de pago */
 
 .reservas-boton-confirmar {
   min-height: 60px;

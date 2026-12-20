@@ -104,9 +104,8 @@ function AdminReservas() {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     cargarReservas();
-  }, [fecha, filtroEstado]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fecha, filtroEstado])
 
   const limpiarFiltro = () => {
     setFecha("");

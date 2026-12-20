@@ -6,7 +6,6 @@ import { textoZona } from "../../data/mesas";
 
 const SUAVE = [0.2, 0.8, 0.2, 1];
 
-// Dónde va cada zona en el plano (en celular se apilan una debajo de la otra).
 const ZONAS_PLANO = [
   {
     valor: "ventanal",
@@ -33,7 +32,6 @@ const ZONAS_PLANO = [
 
 const personas = (n) => `${n} ${n === 1 ? "persona" : "personas"}`;
 
-// Forma de la mesa según su capacidad: redonda (hasta 2), cuadrada (hasta 4) o larga.
 const forma = (capacidad) => {
   if (capacidad <= 2) return "size-14 rounded-full";
   if (capacidad <= 4) return "size-16 rounded-lg";
@@ -46,7 +44,6 @@ const textoEstado = (mesa, comensales) => {
   return "disponible";
 };
 
-// Fila de sillas alrededor de la mesa (puntitos).
 const Sillas = ({ cantidad, clase }) => (
   <span aria-hidden="true" className="flex h-2 justify-center gap-1.5">
     {Array.from({ length: cantidad }, (_, i) => (
@@ -141,10 +138,6 @@ const Leyenda = () => (
   </ul>
 );
 
-// Plano del salón para elegir mesa en la página de Reservas.
-// Uso: <PlanoMesas fecha="2026-12-20" horario="21:30" comensales={4} valor={mesa} onCambiar={setMesa} />
-// "valor" es el _id de la mesa elegida o null (sin preferencia: el restaurante asigna una).
-// Ese valor se manda como "mesa" en el POST /api/reservas (es opcional).
 const PlanoMesas = ({
   fecha,
   horario,
@@ -166,7 +159,6 @@ const PlanoMesas = ({
       .then((mesas) => {
         if (!vigente) return;
         setResultado({ consulta, mesas, error: null });
-        // Si la mesa elegida ya no se puede usar en este turno, se quita la elección.
         if (!bloqueado && valor && !mesas.some((m) => m._id === valor && m.estado === "disponible")) {
         onCambiar(null);
         setAviso("La mesa que habías elegido no está disponible para este turno. Elegí otra.");
@@ -180,14 +172,13 @@ const PlanoMesas = ({
     return () => {
       vigente = false;
     };
-  }, [consulta]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [consulta]);
 
   const cargando = listo && resultado.consulta !== consulta;
   const { mesas, error } = resultado;
   const elegida = mesas.find((m) => m._id === valor);
   const libres = mesas.filter((m) => m.estado === "disponible").length;
 
-  // Avisa el _id elegido (o null) y, como segundo dato, la mesa completa (nombre, zona, capacidad).
   const elegir = (id) => {
     setAviso("");
     onCambiar(id, mesas.find((m) => m._id === id) ?? null);

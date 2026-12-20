@@ -4,7 +4,6 @@ import Encabezado from "../common/encabezado";
 import { RUTAS } from "../../routes/rutas";
 import { RESTAURANTE, MAPA_EMBED, MAPA_LINK } from "../../data/restaurante";
 
-// Horarios y ubicación del restaurante, con mapa y llamado a reservar.
 const Ubicacion = () => {
   return (
     <section id="ubicacion" className="tema-oscuro scroll-mt-19 px-4 py-19 lg:py-26">

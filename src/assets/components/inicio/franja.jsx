@@ -9,8 +9,6 @@ const FRASES = [
   "Tres ambientes",
 ];
 
-// Franja con frases que se desliza sin fin. Las frases van dos veces seguidas:
-// al llegar a la mitad (-50%) vuelve al inicio y el salto no se nota.
 const Franja = () => {
   const sinMovimiento = useReducedMotion();
   const repetidas = [...FRASES, ...FRASES];

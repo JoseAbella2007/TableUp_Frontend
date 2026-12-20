@@ -10,7 +10,6 @@ const SECCIONES = [
   { to: RUTAS.ADMIN_RESENAS, icono: "fa-star", titulo: "Reseñas", texto: "Ocultar o eliminar opiniones." },
 ];
 
-// Página de entrada del panel de administración, con acceso a cada gestión.
 const AdminInicio = () => {
   const { usuario } = useAuth();
 

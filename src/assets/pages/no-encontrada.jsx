@@ -4,15 +4,12 @@ import { RUTAS } from "../routes/rutas";
 
 const SUAVE = [0.2, 0.8, 0.2, 1];
 
-// Página 404: se muestra para cualquier dirección que no existe (ruta comodín "*" en App.jsx).
-// Queda dentro del Layout, así que mantiene la navbar y el footer.
 const NoEncontrada = () => {
   const sinMovimiento = useReducedMotion();
   const { pathname } = useLocation();
 
   return (
     <section className="relative isolate flex min-h-[75vh] items-center overflow-hidden px-4 py-20">
-      {/* Brillos suaves de color en el fondo */}
       <motion.span
         aria-hidden="true"
         className="absolute -top-28 -left-24 -z-10 size-[420px] rounded-full bg-vino/10 blur-3xl"
@@ -27,7 +24,6 @@ const NoEncontrada = () => {
       />
 
       <div className="mx-auto grid w-full max-w-5xl items-center gap-14 lg:grid-cols-2 lg:gap-16">
-        {/* Cartel de mesa "MESA 404 · NO ENCONTRADA": cae sobre la mesa y queda flotando apenas */}
         <div aria-hidden="true" className="flex justify-center">
           <motion.div
             initial={sinMovimiento ? { opacity: 0 } : { opacity: 0, y: -80, rotate: 8 }}

@@ -7,15 +7,10 @@ import { useAuth } from "../../context/AuthContext";
 
 const SUAVE = [0.2, 0.8, 0.2, 1];
 
-// Seña por persona. Dejar en null mientras la seña con Mercado Pago no esté activa en el front;
-// cuando esté, poner el monto (por ejemplo 20000) y el paso 3 lo muestra.
 const SENA_POR_PERSONA = null;
 
 const formatoPesos = (monto) => `$${monto.toLocaleString("es-AR")}`;
 
-// ---------- Dibujos del dorso de cada tarjeta ----------
-
-// Paso 1: un calendario chiquito con el día elegido.
 const DibujoCalendario = () => (
   <div className="w-48 border border-oro-claro/50 bg-onix/60 p-3">
     <p className="mb-2 flex justify-between text-[10px] tracking-[0.2em] text-oro-claro uppercase">
@@ -27,7 +22,7 @@ const DibujoCalendario = () => (
         <span key={i}>{d}</span>
       ))}
       {Array.from({ length: 21 }, (_, i) => {
-        const dia = i + 6; // diciembre 2026: el 6 es domingo
+        const dia = i + 6;
         const elegido = dia === 19;
         const lunes = i % 7 === 1;
         return (
@@ -46,7 +41,6 @@ const DibujoCalendario = () => (
   </div>
 );
 
-// Paso 2: el plano de mesas en miniatura, con una mesa elegida.
 const DibujoPlano = () => {
   const mesa = (clase, elegida = false, ocupada = false) => (
     <span
@@ -90,7 +84,6 @@ const DibujoPlano = () => {
   );
 };
 
-// Paso 3: un check grande que se dibuja solo.
 const DibujoCheck = ({ visible }) => (
   <div className="grid place-items-center gap-3">
     <svg viewBox="0 0 100 100" className="size-28" aria-hidden="true">
@@ -144,13 +137,11 @@ const PASOS = [
   },
 ];
 
-// Tarjeta que se da vuelta al pasar el mouse (o al tocarla en el celular) y muestra el dibujo.
 const TarjetaPaso = ({ paso, numero, indice }) => {
   const [girada, setGirada] = useState(false);
   const tipoPuntero = useRef("mouse");
   const { Dibujo } = paso;
 
-  // Con mouse gira al pasar por encima; con el dedo o el teclado gira al tocar / apretar Enter.
   const alEntrar = (e) => {
     tipoPuntero.current = e.pointerType;
     if (e.pointerType === "mouse") setGirada(true);
@@ -187,7 +178,6 @@ const TarjetaPaso = ({ paso, numero, indice }) => {
           transition={{ duration: 0.7, ease: SUAVE }}
           className="relative h-full w-full [transform-style:preserve-3d]"
         >
-          {/* Frente */}
           <div className="absolute inset-0 flex flex-col border border-salvia/50 bg-onix/45 px-6 pt-7 pb-6 backdrop-blur-sm [backface-visibility:hidden]">
             <span aria-hidden="true" className="font-display text-6xl leading-none text-oro-claro/45">
               {numero}
@@ -202,7 +192,6 @@ const TarjetaPaso = ({ paso, numero, indice }) => {
             </p>
           </div>
 
-          {/* Dorso: el dibujo del paso */}
           <div
             aria-hidden="true"
             className="absolute inset-0 grid place-items-center border border-oro/60 bg-linear-to-br from-salvia/70 to-onix [backface-visibility:hidden] [transform:rotateY(180deg)]"
@@ -215,12 +204,10 @@ const TarjetaPaso = ({ paso, numero, indice }) => {
   );
 };
 
-// Cómo reservar en tres pasos, con el recordatorio de que hace falta una cuenta.
 const ComoReservar = () => {
   const { estaLogueado, usuario } = useAuth();
 
   return (
-    // Fondo verde: el salvia de la paleta sobre el ónix.
     <section
       id="como-reservar"
       className="tema-oscuro scroll-mt-19 bg-linear-to-br from-salvia/60 via-salvia/25 to-transparent px-4 py-19 lg:py-26"
@@ -234,7 +221,6 @@ const ComoReservar = () => {
           ))}
         </ol>
 
-        {/* Recordatorio de cuenta: para reservar hay que iniciar sesión */}
         <motion.div
           initial={{ opacity: 0, y: 30, scale: 0.97 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}

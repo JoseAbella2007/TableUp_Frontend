@@ -5,14 +5,10 @@ import { useAuth } from "../../context/AuthContext";
 import { FOTOS_GALERIA } from "../../data/galeria";
 import { urlImagen, srcSetImagen } from "../../data/medios";
 
-// Foto de fondo: el cordero de la galería, oscurecido con un velo.
 const FOTO = FOTOS_GALERIA.find((foto) => foto.titulo === "Cordero de la quebrada");
 
-// Botones más chicos que los del resto del sitio.
 const BOTON_CHICO = "px-6 py-2.5 text-[11px]";
 
-// Banner final, antes del footer: invita a crear la cuenta para poder reservar.
-// Con la sesión iniciada, invita directamente a reservar.
 const BannerRegistro = () => {
   const { estaLogueado, usuario } = useAuth();
   const nombre = usuario?.nombre?.split(" ")[0];
@@ -22,7 +18,6 @@ const BannerRegistro = () => {
       aria-labelledby="banner-registro-titulo"
       className="tema-oscuro relative isolate overflow-hidden border-t border-oro/45 px-4 py-24 lg:py-28"
     >
-      {/* Foto de fondo con velo oscuro para que se lea el texto */}
       {FOTO && (
         <img
           src={urlImagen(FOTO.id)}

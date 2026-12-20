@@ -4,7 +4,6 @@ import { RUTAS } from "../../routes/rutas";
 import { useAuth } from "../../context/AuthContext";
 import Logo from "./logo";
 
-// Links que ve cada tipo de persona.
 const LINKS_PUBLICOS = [
   { to: RUTAS.INICIO, texto: "Inicio" },
   { to: RUTAS.NOSOTROS, texto: "Quiénes somos" },
@@ -17,7 +16,6 @@ const LINKS_USUARIO = [
 ];
 const LINKS_ADMIN = [{ to: RUTAS.ADMIN, texto: "Panel admin" }];
 
-// NavLink nos dice si el link es la página actual (isActive) para resaltarlo.
 const estiloLink = ({ isActive }) =>
   [
     "relative whitespace-nowrap py-1.5 uppercase tracking-[0.14em] transition-colors duration-300 xl:tracking-[0.12em]",
@@ -42,8 +40,6 @@ const Navbar = () => {
     ...(esAdmin ? LINKS_ADMIN : []),
   ];
 
-  // Cerrar sesión: primero se va al inicio y, recién cuando ya estamos ahí, se borra la sesión.
-  // Si se borrara antes, la página privada en la que estaba la mandaría al login.
   const salir = () => {
     cerrarMenu();
     if (pathname === RUTAS.INICIO) return cerrarSesion();
@@ -58,7 +54,6 @@ const Navbar = () => {
     }
   }, [pathname, cerrarSesion]);
 
-  // Botones de la derecha: "Ingresar" y "Registrarse" sin sesión; nombre y "Cerrar sesión" con sesión.
   const acciones = estaLogueado ? (
     <>
       <span className="flex items-center gap-2 text-sm whitespace-nowrap text-suave">
@@ -96,7 +91,6 @@ const Navbar = () => {
           <span className="font-display text-xl font-medium tracking-[0.42em] sm:text-2xl">ÓNIX</span>
         </Link>
 
-        {/* En celular y tablet el menú es un panel a pantalla completa; desde xl es una fila. */}
         <div
           id="menu-principal"
           className={`${abierto ? "flex" : "hidden"} absolute inset-x-0 top-full h-[calc(100dvh-76px)] flex-col items-center justify-center gap-10 overflow-y-auto bg-fondo xl:static xl:flex xl:h-auto xl:flex-1 xl:flex-row xl:justify-between xl:gap-5 xl:overflow-visible xl:bg-transparent`}

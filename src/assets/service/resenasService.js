@@ -1,22 +1,19 @@
 import api from "./api";
 
-// Reseñas de los comensales (back: /api/resenas). El token lo agrega api.js.
 
-// Públicas
 export const obtenerResenas = async ({ pagina = 1, limite = 6 } = {}) => {
   const { data } = await api.get("/resenas", { params: { pagina, limite } });
-  return data; // { resenas, pagina, limite, total, totalPaginas }
+  return data; 
 };
 
 export const obtenerResumenResenas = async () => {
   const { data } = await api.get("/resenas/resumen");
-  return data; // { promedio, total, porEstrellas: { 1..5 } }
+  return data; 
 };
 
-// Usuario logueado
 export const obtenerMisResenas = async () => {
   const { data } = await api.get("/resenas/mias");
-  return data.reservasResenadas ?? []; // ids de las reservas que ya reseñó
+  return data.reservasResenadas ?? []; 
 };
 
 export const crearResena = async ({ reserva, estrellas, comentario }) => {
@@ -24,7 +21,6 @@ export const crearResena = async ({ reserva, estrellas, comentario }) => {
   return data.resena;
 };
 
-// Solo administrador
 export const obtenerResenasAdmin = async ({ pagina = 1, limite = 10 } = {}) => {
   const { data } = await api.get("/resenas/admin", { params: { pagina, limite } });
   return data;

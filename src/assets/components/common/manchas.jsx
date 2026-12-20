@@ -1,7 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
 
-// Manchas de color difuminadas que se mueven despacio en el fondo de una sección.
-// Son solo decoración: no se leen con lector de pantalla y no reciben clics.
 const MANCHAS = [
   { color: "bg-oro/25", tamano: "size-[420px]", posicion: "-top-32 -left-24", mover: { x: [0, 60, 0], y: [0, 40, 0] }, duracion: 18 },
   { color: "bg-vino/20", tamano: "size-[360px]", posicion: "top-1/3 -right-28", mover: { x: [0, -50, 0], y: [0, 60, 0] }, duracion: 22 },

@@ -10,18 +10,15 @@ import { useAuth } from "../context/AuthContext";
 const AdminUsuarios = () => {
 const { usuario: usuarioLogueado } = useAuth();
 
-  // Usuarios y paginación
 const [usuarios, setUsuarios] = useState([]);
 const [paginacion, setPaginacion] = useState(null);
 const [pagina, setPagina] = useState(1);
 const [busqueda, setBusqueda] = useState("");
 
-  // Estados generales
 const [cargando, setCargando] = useState(true);
 const [error, setError] = useState("");
 const [mensajeExito, setMensajeExito] = useState("");
 
-  // Edición
 const [usuarioSeleccionado, setUsuarioSeleccionado] = useState(null);
 const [datosEdicion, setDatosEdicion] = useState({
     nombre: "",
@@ -31,15 +28,12 @@ const [datosEdicion, setDatosEdicion] = useState({
 const [errores, setErrores] = useState({});
 const [guardando, setGuardando] = useState(false);
 
-  // Suspender / reactivar
 const [usuarioProcesando, setUsuarioProcesando] = useState(null);
 const [usuarioACambiar, setUsuarioACambiar] = useState(null);
 
-  // Eliminar
 const [usuarioAEliminar, setUsuarioAEliminar] = useState(null);
 const [eliminando, setEliminando] = useState(false);
 
-  // Comprobar si es la cuenta del administrador logueado
 const esMiCuenta = (usuario) => {
     const idLogueado = usuarioLogueado?.id ?? usuarioLogueado?._id;
 
@@ -49,7 +43,6 @@ const esMiCuenta = (usuario) => {
     );
 };
 
-  // Mensajes legibles para errores del backend
 const obtenerMensajeError = (error, accion = "realizar esta acción") => {
     const estado = error.response?.status;
     const mensajeBackend = error.response?.data?.mensaje;
@@ -79,7 +72,6 @@ const obtenerMensajeError = (error, accion = "realizar esta acción") => {
     }
 };
 
-  // Cargar usuarios
 const cargarUsuarios = async () => {
     try {
     setCargando(true);
@@ -97,18 +89,13 @@ const cargarUsuarios = async () => {
 };
 
 useEffect(() => {
-    // La carga pone "cargando" en true antes de pedir los datos: es intencional.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     cargarUsuarios();
-}, [pagina]); // eslint-disable-line react-hooks/exhaustive-deps
+}, [pagina]);
 
-  // Actualizar listado después de una operación
 const actualizarListado = async () => {
     const respuesta = await obtenerUsuarios(pagina);
     const lista = respuesta.usuarios || [];
 
-    // Si se elimina el último usuario de una página,
-    // volver a la página anterior.
     if (lista.length === 0 && pagina > 1) {
     setPagina((actual) => actual - 1);
     return;
@@ -126,7 +113,6 @@ const usuariosFiltrados = usuarios.filter((usuario) => {
     );
 });
 
-  // Abrir modal de edición
 const abrirModal = (usuario) => {
     setUsuarioSeleccionado(usuario);
 
@@ -140,7 +126,6 @@ const abrirModal = (usuario) => {
     setMensajeExito("");
 };
 
-  // Cerrar modal
 const cerrarModal = () => {
     if (guardando) return;
 
@@ -148,7 +133,6 @@ const cerrarModal = () => {
     setErrores({});
 };
 
-  // Manejar cambios de inputs
 const manejarCambio = (e) => {
     const { name, value } = e.target;
 
@@ -164,7 +148,6 @@ const manejarCambio = (e) => {
     }));
 };
 
-  // Validar formulario
 const validarFormulario = () => {
     const nuevosErrores = {};
 
@@ -193,7 +176,6 @@ const validarFormulario = () => {
     return Object.keys(nuevosErrores).length === 0;
 };
 
-  // Guardar edición
 const guardarCambios = async (e) => {
     e.preventDefault();
 
@@ -247,7 +229,6 @@ const guardarCambios = async (e) => {
     }
 };
 
-  // Suspender o reactivar usuario
 const manejarCambioEstado = (usuario) => {
 if (esMiCuenta(usuario)) return;
 
@@ -284,14 +265,12 @@ try {
 }
 };
 
-  // Abrir confirmación para eliminar
 const abrirConfirmacionEliminacion = (usuario) => {
     if (esMiCuenta(usuario)) return;
 
     setUsuarioAEliminar(usuario);
 };
 
-  // Eliminar usuario
 const confirmarEliminacion = async () => {
     if (!usuarioAEliminar || esMiCuenta(usuarioAEliminar)) return;
 
@@ -314,7 +293,6 @@ const confirmarEliminacion = async () => {
     }
 };
 
-  // Piezas compartidas entre la tabla y las tarjetas
 const renderEstado = (usuario) => (
     <span
     className={`shrink-0 rounded-full px-3 py-1 text-sm inline-block px-4 text-base font-semibold capitalize ${
@@ -372,20 +350,18 @@ return (
         Gestión de usuarios
     </h1>
 
-      {/* Mensaje de éxito */}
     {mensajeExito && (
         <p className="mb-4 rounded-lg bg-green-100 p-3 text-green-800">
         {mensajeExito}
         </p>
     )}
 
-      {/* Error general */}
     {error && (
         <p className="mb-4 rounded-lg bg-red-100 p-3 text-red-700">
         {error}
         </p>
     )}
-    {/* Buscador de usuarios */}
+
 <div className="mb-6">
     <label
         htmlFor="buscarUsuario"
@@ -416,14 +392,13 @@ return (
     </div>
 </div>
 
-      {/* Tabla */}
     {cargando ? (
         <p className="text-center p-6">
         Cargando usuarios...
         </p>
     ) : (
         <>
-          {/* Tarjetas: celular y tablet */}
+
         {usuariosFiltrados.length === 0 ? (
             <p className="lg:hidden rounded-xl border border-oro-claro p-6 text-center">
             No hay usuarios registrados.
@@ -459,7 +434,6 @@ return (
             </ul>
         )}
 
-          {/* Tabla: escritorio */}
         <div className="hidden lg:block w-full max-w-full overflow-hidden rounded-xl border border-white/10">
             <div className="w-full overflow-x-auto">
             <table className="w-full min-w-[850px] text-left border-collapse">
@@ -523,7 +497,6 @@ return (
             </div>
         </div>
 
-          {/* Paginación */}
         {paginacion && paginacion.totalPaginas > 1 && (
             <div className="flex flex-wrap items-center justify-between gap-4 mt-6">
             <p>
@@ -556,7 +529,6 @@ return (
         </>
     )}
 
-      {/* Modal de edición */}
     {usuarioSeleccionado && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
         <form
@@ -717,7 +689,6 @@ return (
 </div>
 )}
 
-      {/* Modal de confirmación de eliminación */}
     {usuarioAEliminar && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
         <div className="w-full max-w-md rounded-xl bg-card text-tinta p-6 shadow-xl">

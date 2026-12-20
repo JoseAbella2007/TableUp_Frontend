@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 
-// Secciones del inicio que muestra el recorrido (id de cada <section>).
 const SECCIONES = [
   { id: "inicio", nombre: "Inicio" },
   { id: "cocina", nombre: "Cocina" },
@@ -12,10 +11,6 @@ const SECCIONES = [
   { id: "ubicacion", nombre: "Ubicación" },
 ];
 
-// Recorrido de la página: panel fijo a la derecha (solo en pantallas grandes)
-// que marca en qué sección está la persona y permite saltar a otra.
-// Cerrado muestra solo los rombos; al pasar el mouse se abre con los nombres.
-// Texto que solo aparece con el panel abierto (mouse encima o navegando con teclado).
 const ABRE =
   "block max-w-0 overflow-hidden whitespace-nowrap opacity-0 duration-500 group-hover/recorrido:max-w-30 group-hover/recorrido:opacity-100 group-focus-within/recorrido:max-w-30 group-focus-within/recorrido:opacity-100";
 
@@ -24,7 +19,6 @@ const Recorrido = () => {
   const [visible, setVisible] = useState(false);
   const sinMovimiento = useReducedMotion();
 
-  // Línea dorada que se llena a medida que se baja por la página.
   const { scrollYProgress } = useScroll();
   const progreso = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
@@ -38,7 +32,6 @@ const Recorrido = () => {
       }
       setActiva(actual);
 
-      // Se muestra después del hero y se esconde al llegar al footer.
       const pie = document.querySelector("footer");
       const llegoAlPie = pie && pie.getBoundingClientRect().top < window.innerHeight * 0.7;
       setVisible(window.scrollY > window.innerHeight * 0.6 && !llegoAlPie);
@@ -71,7 +64,6 @@ const Recorrido = () => {
       </p>
 
       <div className="relative">
-        {/* Línea de fondo y línea de progreso */}
         <span aria-hidden="true" className="absolute top-1.5 bottom-1.5 left-[4px] w-px bg-oro/20" />
         <motion.span
           aria-hidden="true"

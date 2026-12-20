@@ -1,19 +1,15 @@
-// Reglas del formulario de contacto (las mismas que valida el back).
 export const LIMITES = {
   nombre: { min: 2, max: 50 },
   correo: { max: 100 },
   mensaje: { min: 10, max: 500 },
 };
 
-// Nombre: solo letras (con tildes y ñ), espacios, apóstrofo y guion. Ej: "María José", "O'Connor".
 export const PATRON_NOMBRE = "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' \\-]+";
 const FORMATO_NOMBRE = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' -]+$/;
 
-// Correo: algo@algo.dominio (el dominio con al menos 2 letras).
 export const PATRON_CORREO = "[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}";
 const FORMATO_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Devuelve el error de un campo, o "" si está bien.
 export const validarCampo = (campo, valor) => {
   const texto = valor.trim();
 
@@ -39,7 +35,6 @@ export const validarCampo = (campo, valor) => {
   return "";
 };
 
-// Valida todo el formulario: devuelve { campo: error } solo con los campos que tienen error.
 export const validarContacto = (datos) =>
   Object.fromEntries(
     Object.keys(datos)

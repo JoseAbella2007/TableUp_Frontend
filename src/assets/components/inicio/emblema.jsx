@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
 
-// Emblema decorativo del hero: el logo en grande con dos anillos que giran y flota suave.
 const Emblema = () => {
   const sinMovimiento = useReducedMotion();
 

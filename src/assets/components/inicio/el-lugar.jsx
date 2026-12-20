@@ -7,7 +7,6 @@ import { urlMiniatura, srcSetMiniatura } from "../../data/medios";
 
 const SUAVE = [0.2, 0.8, 0.2, 1];
 
-// Las tres zonas del restaurante (las mismas del plano de mesas), con las fotos reales de la galería.
 const ZONAS = [
   { foto: FOTOS_GALERIA[0], nombre: "Salón", texto: "Mesas largas y velas, el corazón de la casa." },
   { foto: FOTOS_GALERIA[1], nombre: "Ventanal", texto: "Frente al verde del cerro." },

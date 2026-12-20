@@ -6,7 +6,6 @@ import { LIMITES, PATRON_CORREO, PATRON_NOMBRE, validarCampo, validarContacto } 
 const VACIO = { nombre: "", correo: "", mensaje: "" };
 const CAMPOS = ["nombre", "correo", "mensaje"];
 
-// Rosa claro del bordó: se lee bien sobre el fondo oscuro de Contacto.
 const COLOR_ERROR = "text-[#e8a3ad]";
 
 const MENSAJE_ERROR_ENVIO =
@@ -15,8 +14,8 @@ const MENSAJE_ERROR_ENVIO =
 const FormularioContacto = ({ className = "" }) => {
   const [datos, setDatos] = useState(VACIO);
   const [errores, setErrores] = useState({});
-  const [tocados, setTocados] = useState({}); // campos que la persona ya dejó (para validar al salir)
-  const [estado, setEstado] = useState("listo"); // listo | enviando | enviado | fallo
+  const [tocados, setTocados] = useState({});
+  const [estado, setEstado] = useState("listo");
   const refNombre = useRef(null);
   const refCorreo = useRef(null);
   const refMensaje = useRef(null);
@@ -27,7 +26,6 @@ const FormularioContacto = ({ className = "" }) => {
     const { name, value } = e.target;
     setDatos((d) => ({ ...d, [name]: value }));
     if (estado === "enviado" || estado === "fallo") setEstado("listo");
-    // Si el campo ya mostraba un error, se revisa mientras escribe para que el error se vaya solo.
     if (tocados[name] || errores[name]) {
       setErrores((er) => ({ ...er, [name]: validarCampo(name, value) }));
     }
@@ -49,7 +47,6 @@ const FormularioContacto = ({ className = "" }) => {
 
     const primero = CAMPOS.find((campo) => nuevosErrores[campo]);
     if (primero) {
-      // El foco va al primer campo con error, así se ve y se lee qué falta.
       const refs = { nombre: refNombre, correo: refCorreo, mensaje: refMensaje };
       refs[primero].current?.focus();
       return;
@@ -63,7 +60,6 @@ const FormularioContacto = ({ className = "" }) => {
       setTocados({});
       setEstado("enviado");
     } catch (error) {
-      // Si el back rechaza algún dato, el error se muestra debajo de ese campo.
       const delBack = error.response?.data?.errores;
       if (Array.isArray(delBack)) {
         const porCampo = Object.fromEntries(
@@ -71,11 +67,10 @@ const FormularioContacto = ({ className = "" }) => {
         );
         setErrores(porCampo);
       }
-      setEstado("fallo"); // lo que escribió la persona se conserva
+      setEstado("fallo");
     }
   };
 
-  // Props comunes de accesibilidad: el error y el contador se leen junto con el campo.
   const ayuda = (campo, extra = "") => ({
     "aria-invalid": errores[campo] ? "true" : "false",
     "aria-describedby": `${campo}-error${extra}`,
@@ -188,7 +183,6 @@ const FormularioContacto = ({ className = "" }) => {
         )}
       </button>
 
-      {/* Avisos del envío: se leen solos con lector de pantalla */}
       <div aria-live="polite" role="status">
         <AnimatePresence>
           {estado === "enviado" && (

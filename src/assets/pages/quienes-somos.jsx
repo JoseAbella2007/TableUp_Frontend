@@ -8,7 +8,6 @@ import { urlImagen, srcSetImagen } from "../data/medios";
 
 const SUAVE = [0.2, 0.8, 0.2, 1];
 
-// Los párrafos y las tecnologías entran uno detrás de otro.
 const grupo = {
   oculto: {},
   visible: { transition: { staggerChildren: 0.15 } },
@@ -29,7 +28,6 @@ const QuienesSomos = () => {
   const refFoto = useRef(null);
   const refFrase = useRef(null);
 
-  // Parallax: la foto se mueve un poco más lento que la página al hacer scroll.
   const { scrollYProgress } = useScroll({ target: refFoto, offset: ["start end", "end start"] });
   const yFoto = useTransform(scrollYProgress, [0, 1], sinMovimiento ? [0, 0] : [-40, 40]);
 
@@ -38,7 +36,7 @@ const QuienesSomos = () => {
 
   return (
     <>
-      {/* El proyecto */}
+
       <section className="relative isolate overflow-hidden px-4 py-16 lg:py-24">
         <Manchas />
         <div className="mx-auto max-w-6xl">
@@ -83,7 +81,6 @@ const QuienesSomos = () => {
               </motion.ul>
             </motion.div>
 
-            {/* El que "mira" si entró en pantalla es el contenedor: la foto recortada no se detecta sola */}
             <motion.div
               ref={refFoto}
               initial="oculto"
@@ -91,7 +88,6 @@ const QuienesSomos = () => {
               viewport={{ once: true, amount: 0.3 }}
               className="relative"
             >
-              {/* Marco dorado corrido que aparece detrás de la foto */}
               <motion.span
                 aria-hidden="true"
                 variants={{
@@ -125,7 +121,6 @@ const QuienesSomos = () => {
         </div>
       </section>
 
-      {/* Filosofía: foto de fondo con parallax, color vino y la frase que aparece palabra por palabra */}
       <section ref={refFrase} className="tema-oscuro relative isolate overflow-hidden px-4 py-20 lg:py-28">
         <motion.img
           aria-hidden="true"
@@ -181,7 +176,6 @@ const QuienesSomos = () => {
         </blockquote>
       </section>
 
-      {/* Equipo */}
       <section className="relative isolate overflow-hidden px-4 py-16 lg:py-24">
         <Manchas />
         <div className="mx-auto max-w-6xl">

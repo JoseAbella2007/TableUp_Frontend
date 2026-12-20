@@ -37,7 +37,6 @@ const fechaLocal = () => {
   return `${anio}-${mes}-${dia}`;
 };
 
-// "2026-12-18" → "viernes 18 de diciembre"
 const mostrarFechaLarga = (fecha) => {
   const [anio, mes, dia] = fecha.split("-").map(Number);
   const fechaReserva = new Date(anio, mes - 1, dia);
@@ -53,7 +52,6 @@ function Reservas() {
   const [comensales, setComensales] = useState(2);
   const [horario, setHorario] = useState("");
 
-  // Mesa elegida en el plano (opcional): id y datos para mostrar en la confirmación.
   const [mesa, setMesa] = useState(null);
   const [mesaElegida, setMesaElegida] = useState(null);
 
@@ -62,7 +60,6 @@ function Reservas() {
   const [error, setError] = useState("");
   const [confirmacion, setConfirmacion] = useState(null);
 
-  // Seña: el back informa si está activa y el monto por comensal (GET /api/pagos/config).
   const [senaActiva, setSenaActiva] = useState(true);
   const [senaPorComensal, setSenaPorComensal] = useState(SENA_POR_COMENSAL_POR_DEFECTO);
 
@@ -75,21 +72,16 @@ function Reservas() {
         if (config.senaPorComensal) setSenaPorComensal(config.senaPorComensal);
       })
       .catch(() => {
-        // Si no se puede consultar, se mantiene el comportamiento con seña.
       });
     return () => {
       activo = false;
     };
   }, []);
 
-  // Evita dos solicitudes simultáneas por doble clic.
   const envioEnCurso = useRef(false);
 
-  // Liberando la reserva pendiente para cambiar día, horario o mesa.
   const [modificando, setModificando] = useState(false);
 
-  // Si la persona tiene una reserva con la seña sin pagar (por ejemplo, volvió desde
-  // Mercado Pago sin pagar), se la muestra para que pueda pagarla o cambiarla.
   useEffect(() => {
     const token = obtenerToken();
     if (!token) return;
@@ -111,7 +103,6 @@ function Reservas() {
         }
       })
       .catch(() => {
-        // Si no se puede consultar, la página sigue funcionando igual.
       });
 
     return () => {
@@ -119,8 +110,6 @@ function Reservas() {
     };
   }, []);
 
-  // Si la persona vuelve desde Mercado Pago con el botón "Atrás", el navegador puede
-  // mostrar la página tal como quedó (con "Procesando..."). Se destraba el formulario.
   useEffect(() => {
     const alVolver = (evento) => {
       if (evento.persisted) {
@@ -139,13 +128,6 @@ function Reservas() {
 
   const fechaValida = fecha !== "" && fecha >= fechaLocal();
 
-  // ====================================================
-  // CONSULTAR DISPONIBILIDAD
-  // ====================================================
-
-  // Cada consulta tiene una "clave" (fecha, comensales y un contador para volver a pedir).
-  // Mientras la respuesta guardada no corresponda a la clave actual, se está consultando.
-  // Así no hace falta cambiar estados de forma sincrónica dentro del efecto.
   const [recarga, setRecarga] = useState(0);
   const claveConsulta =
     fechaValida && cantidadValida
@@ -195,14 +177,13 @@ function Reservas() {
     return () => {
       activo = false;
     };
-  }, [claveConsulta]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [claveConsulta]); 
 
   const consultando =
     claveConsulta !== null && disponibilidad.clave !== claveConsulta;
   const horarios =
     claveConsulta !== null && !consultando ? disponibilidad.horarios : [];
 
-  // Al cambiar fecha o comensales se limpia lo elegido antes.
   const limpiarEleccion = () => {
     setHorario("");
     setMesa(null);
@@ -227,8 +208,6 @@ function Reservas() {
     setConfirmacion(null);
   };
 
-  // Cambiar día, horario o mesa de una reserva que todavía no se pagó:
-  // se cancela la reserva pendiente (libera la mesa) y se vuelve a elegir.
   const modificarReserva = async () => {
     if (!confirmacion?._id || modificando) return;
 
@@ -242,7 +221,6 @@ function Reservas() {
         navigate("/login");
         return;
       }
-      // Si ya estaba cancelada (por ejemplo, venció), igual se puede elegir de nuevo.
       if (errorCancelar.response?.status !== 400) {
         setError(
           errorCancelar.response?.data?.mensaje ||
@@ -266,10 +244,6 @@ function Reservas() {
     setMesaElegida(id ? datosMesa : null);
   };
 
-  // ====================================================
-  // VALIDAR HORARIO SELECCIONADO
-  // ====================================================
-
   const horarioDisponible = horarios.some(
     (turno) =>
       turno.horario === horario &&
@@ -282,10 +256,6 @@ function Reservas() {
     horarioDisponible &&
     !consultando &&
     !reservando;
-
-  // ====================================================
-  // CREAR RESERVA
-  // ====================================================
 
   const manejarReserva = async (evento) => {
     evento.preventDefault();
@@ -307,8 +277,6 @@ function Reservas() {
     let reserva = confirmacion;
 
     try {
-      // Solo se crea la reserva una vez.
-      // Si falla la preferencia, se reintenta con la misma reserva.
       if (!reserva) {
         const respuesta = await crearReserva(
           {
@@ -331,7 +299,6 @@ function Reservas() {
         setConfirmacion(reserva);
       }
 
-      // Sin seña (SENA_ACTIVA=false en el back): la reserva ya quedó confirmada, no hay nada que pagar.
       if (!reserva.sena?.estado) {
         return;
       }
@@ -395,10 +362,6 @@ function Reservas() {
     }
   };
 
-  // ====================================================
-  // INTERFAZ
-  // ====================================================
-
   return (
     <main className="reservas-pagina">
       <div className="reservas-contenedor">
@@ -431,14 +394,10 @@ function Reservas() {
             >
             <div className="reservas-campos">
 
-              {/* CALENDARIO PERSONALIZADO */}
-
               <CalendarioReserva
                 fecha={fecha}
                 onChange={cambiarFecha}
               />
-
-              {/* CANTIDAD DE COMENSALES */}
 
               <div className="reservas-campo">
                 <label htmlFor="comensales-reserva">
@@ -466,8 +425,6 @@ function Reservas() {
               </div>
 
             </div>
-
-            {/* HORARIOS DISPONIBLES */}
 
             <section className="reservas-horarios">
 
@@ -527,8 +484,6 @@ function Reservas() {
 
             </section>
 
-            {/* PLANO DE MESAS (opcional): aparece al elegir un horario */}
-
             {horarioDisponible && (
               <section className="reservas-plano mt-8 mb-6">
                 <PlanoMesas
@@ -563,8 +518,6 @@ function Reservas() {
                 </p>
               </section>
             )}
-
-            {/* MENSAJES DE ERROR */}
 
             {error && (
               <div
@@ -623,8 +576,6 @@ function Reservas() {
                 </div>
               </section>
             )}
-
-            {/* BOTÓN DE CONFIRMACIÓN */}
 
             <button
               type="submit"

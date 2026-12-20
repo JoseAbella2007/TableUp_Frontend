@@ -1,6 +1,3 @@
-// Equipo que hizo TableUp (página Quiénes somos).
-// "foto" es el Public ID en Cloudinary. Si está en null, se muestran las iniciales.
-// "github" es opcional: si está en null, no se muestra el link.
 export const EQUIPO = [
   {
     nombre: "José Abella",
@@ -25,16 +22,13 @@ export const EQUIPO = [
   },
 ];
 
-// Foto de la sección "El proyecto" (ya está en Cloudinary).
 export const FOTO_PROYECTO = {
   id: "pexels-roman-odintsov-11025241",
   alt: "Mesa larga puesta bajo un árbol en el patio de Ónix, de noche, iluminada por faroles",
 };
 
-// Foto de fondo de la frase (el ventanal que da al cerro, en Cloudinary).
 export const FOTO_FRASE = "pexels-photo-32560944";
 
-// Tecnologías del proyecto. "color" son las clases de borde, fondo y texto de cada chip.
 export const TECNOLOGIAS = [
   { nombre: "React", icono: "fa-brands fa-react", color: "border-[#61dafb]/60 bg-[#61dafb]/10 text-[#13708f]" },
   { nombre: "Node.js", icono: "fa-brands fa-node-js", color: "border-[#3c873a]/50 bg-[#3c873a]/10 text-[#2e6b2c]" },

@@ -16,7 +16,6 @@ const POR_PAGINA = 10;
 const fecha = (iso) =>
   new Date(iso).toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
 
-// Panel admin › Reseñas: ver todas (visibles y ocultas), ocultar/mostrar y eliminar con confirmación.
 const AdminResenas = () => {
   const [resenas, setResenas] = useState([]);
   const [pagina, setPagina] = useState(1);
@@ -29,7 +28,6 @@ const AdminResenas = () => {
   const pedir = (numero) =>
     obtenerResenasAdmin({ pagina: numero, limite: POR_PAGINA })
       .then((datos) => {
-        // Si se borró la última de una página, volvemos a la anterior.
         if (datos.resenas.length === 0 && numero > 1) return pedir(numero - 1);
         setResenas(datos.resenas);
         setPagina(Number(datos.pagina) || 1);
@@ -41,9 +39,8 @@ const AdminResenas = () => {
 
   useEffect(() => {
     pedir(1);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
-  // Vuelve a pedir una página mostrando "Cargando…".
   const traer = (numero) => {
     setCargando(true);
     setErrorCarga(null);
@@ -52,7 +49,7 @@ const AdminResenas = () => {
 
   const manejarError = async (error) => {
     const info = analizarError(error);
-    if (info.estado === 401) return; // api.js ya cerró la sesión y mandó al login
+    if (info.estado === 401) return; 
     await mostrarError(info);
     if (info.estado === 404) traer(pagina);
   };

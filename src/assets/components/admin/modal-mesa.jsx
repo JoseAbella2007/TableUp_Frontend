@@ -3,11 +3,9 @@ import { ZONAS, CAPACIDAD_MIN, CAPACIDAD_MAX, NOMBRE_MAX } from "../../data/mesa
 
 const VACIA = { nombre: "", zona: "", capacidad: "", activa: true };
 
-// Compara nombres sin importar mayúsculas, tildes ni espacios de más.
 const normalizar = (texto) =>
   texto.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-// Devuelve un objeto con el error de cada campo (vacío si está todo bien).
 const validar = (valores, mesas, idActual) => {
   const errores = {};
   const nombre = valores.nombre.trim();
@@ -27,9 +25,6 @@ const validar = (valores, mesas, idActual) => {
   return errores;
 };
 
-// Modal para crear o editar una mesa. Si recibe "mesa", carga sus datos (modo editar).
-// onGuardar debe devolver una promesa; si falla con un error 400 o 409 ya analizado,
-// el modal lo muestra en el formulario.
 const ModalMesa = ({ mesa, mesas, onGuardar, onCerrar }) => {
   const editando = Boolean(mesa);
   const [valores, setValores] = useState(() =>
@@ -45,7 +40,6 @@ const ModalMesa = ({ mesa, mesas, onGuardar, onCerrar }) => {
   const primerCampo = useRef(null);
   const cerrarRef = useRef(onCerrar);
 
-  // Guardamos la última versión de onCerrar sin volver a ejecutar el efecto de abajo.
   useEffect(() => {
     cerrarRef.current = onCerrar;
   }, [onCerrar]);
@@ -56,7 +50,6 @@ const ModalMesa = ({ mesa, mesas, onGuardar, onCerrar }) => {
   }
   const hayErrores = Object.keys(errores).length > 0;
 
-  // Al abrir: foco en el primer campo. Escape cierra y Tab no se escapa del modal.
   useEffect(() => {
     primerCampo.current?.focus();
 

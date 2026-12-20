@@ -1,5 +1,3 @@
-// Reglas de las mesas. Tienen que coincidir con el modelo del back (src/model/mesas.js):
-// si cambian las zonas o el rango de capacidad, hay que cambiarlo en los dos lados.
 export const ZONAS = [
   { valor: "salon", texto: "Salón" },
   { valor: "ventanal", texto: "Ventanal" },

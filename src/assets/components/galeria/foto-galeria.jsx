@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { urlMiniatura, srcSetMiniatura } from "../../data/medios";
 
-// Una foto de la grilla. Es un botón: al tocarla (o Enter/Espacio) abre la vista ampliada.
-// El espacio queda reservado con aspect-ratio 4:3, así nada se mueve mientras carga.
 const FotoGaleria = ({ foto, onAbrir }) => {
   const [cargada, setCargada] = useState(false);
 
@@ -13,7 +11,6 @@ const FotoGaleria = ({ foto, onAbrir }) => {
       aria-label={`Ver en grande: ${foto.titulo}`}
       className="group relative block aspect-[4/3] w-full overflow-hidden border border-oro/30 bg-marfil text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oro-oscuro"
     >
-      {/* Mientras carga se ve un fondo suave con un brillo, en vez de un hueco */}
       {!cargada && <span className="absolute inset-0 animate-pulse bg-oro/10" aria-hidden="true"></span>}
 
       <img

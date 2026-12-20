@@ -88,7 +88,6 @@ const Encabezado = ({ centrado = false }) => (
   </header>
 );
 
-// Contacto centrado: datos en tres columnas y el formulario angosto en el medio, sobre fondo verde mate.
 const Contacto = () => {
   const hoy = diaDeHoy();
   return (

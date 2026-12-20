@@ -1,4 +1,3 @@
-// Estado de la mesa: "Activa" en verde, "Inactiva" en gris.
 const BadgeEstado = ({ activa }) => {
   return activa ? (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-salvia/60 bg-salvia/20 px-3 py-0.5 text-xs tracking-wide text-[#a7d4b2]">

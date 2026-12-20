@@ -99,13 +99,11 @@ const RestablecerContrasena = () => {
         }
     };
 
-    // Clases compartidas de los inputs (text-base en móvil evita el zoom automático de iOS)
     const claseInput = (hayError) =>
         `w-full rounded-lg border bg-white px-4 py-3 pr-12 text-base sm:text-sm text-tinta outline-none transition placeholder:text-niebla focus:border-oro focus:ring-2 focus:ring-oro/20 ${
             hayError ? "border-red-500" : "border-oro/30"
         }`;
 
-    // Botón del ojo con área táctil más grande
     const claseBotonOjo =
         "absolute right-1 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg text-oro-oscuro hover:text-oro";
 
@@ -114,7 +112,6 @@ const RestablecerContrasena = () => {
 
             <div className="w-full max-w-md sm:max-w-xl lg:max-w-5xl overflow-hidden rounded-2xl bg-marfil shadow-2xl grid lg:grid-cols-2">
 
-                {/* Panel decorativo: compacto en móvil, completo en escritorio */}
                 <div className="tema-oscuro flex flex-col justify-between p-6 sm:p-10 lg:p-12 lg:min-h-[560px]">
 
                     <div>
@@ -134,7 +131,6 @@ const RestablecerContrasena = () => {
                         </p>
                     </div>
 
-                    {/* La frase se oculta en pantallas chicas para ir directo al formulario */}
                     <div className="hidden sm:block mt-10 lg:mt-12 border-t border-oro/30 pt-5">
                         <p className="font-display italic text-oro-claro text-xl lg:text-2xl">
                             Cada encuentro merece una buena mesa.

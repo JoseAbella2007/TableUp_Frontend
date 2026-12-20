@@ -1,8 +1,5 @@
 import { motion } from "framer-motion";
 
-// Encabezado de sección del mockup: etiqueta dorada con línea, título grande y bajada opcional.
-// Se reutiliza en el inicio, Galería, Quiénes somos y Contacto.
-// "principal" lo dibuja como h1 (el título de la página); si no, es un h2 (título de sección).
 const Encabezado = ({ etiqueta, titulo, destacado, bajada, principal = false }) => {
   const Titulo = principal ? motion.h1 : motion.h2;
   const aparecer = (demora) => ({

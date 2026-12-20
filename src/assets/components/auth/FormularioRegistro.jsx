@@ -97,7 +97,6 @@ const manejarEnvio = async (e) => {
     setMensaje("");
 
     try {
-// confirmarContraseña solo se usa para validar en el front: no se envía al back.
 const datosRegistro = { ...datos };
 delete datosRegistro.confirmarContraseña;
 
@@ -107,7 +106,6 @@ const respuesta = await registrarUsuario(datosRegistro);
 
 setMensaje(respuesta.mensaje || "Usuario registrado correctamente.");
 
-// Registro exitoso: en un momento lleva al login para iniciar sesión.
 setTimeout(() => navigate(RUTAS.LOGIN, { state: { registrado: true } }), 1500);
 } catch (error) {
     console.error("Error al registrar:", error);

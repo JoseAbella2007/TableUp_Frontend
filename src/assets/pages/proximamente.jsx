@@ -1,4 +1,3 @@
-// Página provisoria para las secciones que todavía no están hechas.
 const Proximamente = ({ titulo }) => {
   return (
     <section className="mx-auto max-w-6xl px-4 py-26">

@@ -1,16 +1,14 @@
 @import "tailwindcss";
 
-/* Identidad de Ónix: cada variable de @theme genera clases de Tailwind.
-   Ej: --color-oro → bg-oro, text-oro, border-oro · --font-display → font-display */
 @theme {
-  --color-fondo: #efe8da; /* arena: fondo de las secciones claras */
+  --color-fondo: #efe8da;
   --color-marfil: #f7f4ee;
   --color-card: #f7f4ee;
-  --color-onix: #0f1412; /* verde-negro: fondo de las secciones oscuras */
+  --color-onix: #0f1412; 
   --color-onix-claro: #161d1a;
   --color-arena: #efe8da;
   --color-niebla: #a39c8e;
-  --color-sobre-oro: #1b1a17; /* texto sobre los botones dorados (no cambia con el tema) */
+  --color-sobre-oro: #1b1a17;
   --color-tinta: #1b1a17;
   --color-suave: #6f6a60;
   --color-oro: #a8843a;
@@ -24,8 +22,6 @@
   --font-body: "Jost", "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Estilos base dentro de @layer base: así cualquier clase de Tailwind
-   (por ejemplo font-body en un h3) los puede reemplazar. */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -49,8 +45,6 @@
     line-height: 1.05;
   }
 
-  /* Tema oscuro para una sección: redefine los colores solo adentro de ella.
-     Así text-tinta, text-suave, text-oro-oscuro, bg-fondo y .btn se adaptan solos. */
   .tema-oscuro {
     --color-fondo: var(--color-onix);
     --color-card: var(--color-onix-claro);
@@ -62,8 +56,6 @@
   }
 }
 
-/* Botones del sitio. .btn = borde dorado que se rellena al pasar el mouse.
-   .btn-solido = relleno dorado fijo. Se usan junto con clases de Tailwind. */
 @layer components {
   .btn {
     position: relative;
@@ -116,7 +108,6 @@
   }
 }
 
-/* Barra de tiempo de los avisos (components/common/avisos.jsx) */
 @keyframes encoger {
   from {
     transform: scaleX(1);

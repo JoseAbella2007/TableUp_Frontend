@@ -7,7 +7,6 @@ import FondoHero from "./fondo-hero";
 import { hayCloudinary } from "../../data/medios";
 import { RESTAURANTE } from "../../data/restaurante";
 
-// Animación de entrada: cada elemento aparece subiendo, uno después del otro.
 const aparecer = (demora = 0) => ({
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
@@ -49,7 +48,6 @@ const Hero = () => {
             </a>
           </motion.div>
 
-          {/* Horarios en una línea, salen de data/restaurante.js */}
           <motion.p {...aparecer(0.65)} className="mt-7 text-xs tracking-[0.2em] text-suave uppercase">
             {RESTAURANTE.horarios
               .filter((h) => h.horas !== "Cerrado")
@@ -58,7 +56,6 @@ const Hero = () => {
           </motion.p>
         </div>
 
-        {/* Sin video, el emblema ocupa la derecha. En celular va arriba del texto (order-first). */}
         {!hayCloudinary && (
           <div className="order-first lg:order-none">
             <Emblema />

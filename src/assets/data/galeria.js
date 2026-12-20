@@ -1,6 +1,3 @@
-// Fotos de la galería: primero los espacios del restaurante y después un plato por cada paso
-// de los tres menús (ver la sección Experiencia del inicio).
-// "id" es el Public ID en Cloudinary. Todas son de Pexels (uso libre, sin atribución obligatoria).
 export const FOTOS_GALERIA = [
   {
     id: "pexels-rachel-claire-4577410",
