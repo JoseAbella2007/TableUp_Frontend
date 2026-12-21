@@ -265,11 +265,11 @@ Vite genera los archivos optimizados dentro de la carpeta `dist`, que es la carp
 
 ## 👥 Equipo de desarrollo
 
-| Integrante | Rol |
-|---|---|
-| José Abella | Líder técnico y desarrollador |
-| María del Pilar Molina | Scrum Master y desarrolladora |
-| Nicolás Brizuela | Desarrollador |
+José Abella: ![Líder técnico](https://img.shields.io/badge/L%C3%ADder_T%C3%A9cnico-blue?style=for-the-badge)
+
+María del Pilar Molina: ![Scrum Master](https://img.shields.io/badge/Scrum_Master-blueviolet?style=for-the-badge)
+
+Nicolás Brizuela: ![Desarrollador](https://img.shields.io/badge/Desarrollador-green?style=for-the-badge)
 
 ---
 
