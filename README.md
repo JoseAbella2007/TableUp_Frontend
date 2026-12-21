@@ -48,7 +48,7 @@ El proyecto se comunica con una API REST desarrollada con Node.js y Express, que
 ![Página de inicio](./screenshots/Inicio.jpeg)
 
 ### Reservas
-![Página de reservas](./screenshots/reservas.png)
+![Página de reservas](./screenshots/Reservas.png)
 
 ### Panel de administración
 ![Panel de Gestion de reservas](./screenshots/gestion_de_reservas.jpeg)
