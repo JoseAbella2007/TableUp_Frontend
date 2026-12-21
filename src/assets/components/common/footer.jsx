@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { RUTAS } from "../../routes/rutas";
 import { RESTAURANTE } from "../../data/restaurante";
 import Logo from "./logo";
@@ -12,11 +12,22 @@ const LINKS = [
 ];
 
 const Footer = () => {
+  const { pathname } = useLocation();
+
+  const irArriba = () => {
+    if (pathname === RUTAS.INICIO) window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer className="tema-oscuro border-t border-oro/40 bg-vino px-4 pt-14 pb-8 [--color-oro:var(--color-oro-claro)] [--color-suave:#e2d3c4]">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <Link to={RUTAS.INICIO} className="inline-flex items-center gap-3" aria-label="Ónix, ir al inicio">
+          <Link
+            to={RUTAS.INICIO}
+            onClick={irArriba}
+            className="inline-flex items-center gap-3"
+            aria-label="Ónix, ir al inicio"
+          >
             <Logo className="h-8 w-8" />
             <span className="font-display text-xl font-medium tracking-[0.42em]">ÓNIX</span>
           </Link>
@@ -30,7 +41,11 @@ const Footer = () => {
           <ul className="mt-3 grid gap-1.5 text-sm">
             {LINKS.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="text-suave transition-colors hover:text-tinta">
+                <Link
+                  to={link.to}
+                  onClick={link.to === RUTAS.INICIO ? irArriba : undefined}
+                  className="text-suave transition-colors hover:text-tinta"
+                >
                   {link.texto}
                 </Link>
               </li>
