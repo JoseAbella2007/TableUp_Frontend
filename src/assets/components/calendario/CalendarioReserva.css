@@ -1,0 +1,133 @@
+.calendario-reserva {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.calendario-reserva label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #242622;
+}
+
+.calendario-reserva-boton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  min-height: 51px;
+  padding: 14px 16px;
+
+  background: #fffdf9;
+  color: #242622;
+
+  border: 1px solid #ded5c9;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.calendario-reserva-boton:hover,
+.calendario-reserva-boton-activo {
+  border-color: #c5a65b;
+}
+
+.calendario-reserva-boton:focus-visible {
+  outline: 2px solid #c5a65b;
+  outline-offset: 2px;
+}
+
+.calendario-reserva-boton span:last-child {
+  color: #a58544;
+  font-size: 21px;
+}
+
+.calendario-reserva-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 100;
+
+  width: max-content;
+  max-width: min(350px, 90vw);
+
+  padding: 18px;
+
+  background: #fffdf9;
+  border: 1px solid #e8dfd2;
+  border-radius: 12px;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.calendario-reserva-panel .rdp-root {
+  --rdp-accent-color: #a58544;
+  --rdp-accent-background-color: #f3e9d1;
+  --rdp-day_button-border-radius: 7px;
+  --rdp-day_button-width: 36px;
+  --rdp-day_button-height: 36px;
+
+  color: #242622;
+  font-family: inherit;
+}
+
+.calendario-reserva-panel .rdp-month_caption {
+  font-family: Georgia, serif;
+  color: #242622;
+  font-size: 17px;
+}
+
+.calendario-reserva-panel .rdp-weekday {
+  color: #a58544;
+  font-size: 12px;
+}
+
+.calendario-reserva-panel .rdp-day_button {
+  transition: background 0.2s ease;
+}
+
+.calendario-reserva-panel
+  .rdp-day_button:hover:not(:disabled) {
+  background: #f1eadf;
+  color: #242622;
+}
+
+.calendario-reserva-panel .rdp-selected .rdp-day_button {
+  background: #a58544;
+  color: #fff;
+  border-color: #a58544;
+}
+
+.calendario-reserva-panel .rdp-disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.calendario-reserva-panel .rdp-today:not(.rdp-selected) {
+  color: #a58544;
+  font-weight: 700;
+}
+
+.calendario-reserva-panel .rdp-chevron {
+  fill: #a58544;
+}
+
+@media (max-width: 480px) {
+  .calendario-reserva-panel {
+    max-width: 85vw;
+    padding: 10px;
+  }
+
+  .calendario-reserva-panel .rdp-root {
+    --rdp-day_button-width: 32px;
+    --rdp-day_button-height: 32px;
+  }
+}

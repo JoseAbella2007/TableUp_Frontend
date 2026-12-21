@@ -1,122 +1,68 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Routes, Route } from "react-router-dom";
+
+import { RUTAS } from "./assets/routes/rutas";
+
+import Layout from "./assets/components/layout";
+import RutaPrivada from "./assets/components/rutas/ruta-privada";
+import RutaAdmin from "./assets/components/rutas/ruta-admin";
+
+import Home from "./assets/pages/home";
+import QuienesSomos from "./assets/pages/quienes-somos";
+import Contacto from "./assets/pages/contacto";
+import MisReservas from "./assets/pages/MisReservas";
+import Reservas from "./assets/pages/Reservas";
+import ResultadoPago from "./assets/pages/ResultadoPago";
+import AdminInicio from "./assets/pages/admin-inicio";
+import AdminMesas from "./assets/pages/admin-mesas";
+import AdminResenas from "./assets/pages/admin-resenas";
+import Galeria from "./assets/pages/galeria";
+import NoEncontrada from "./assets/pages/no-encontrada";
+import Login from "./assets/pages/Login";
+import Registro from "./assets/pages/Registro";
+import AdminUsuarios from "./assets/pages/AdminUsuario";
+import AdminReservas from "./assets/pages/admin-reservas";
+import RestablecerContrasena from "./assets/pages/restablecerContrasena";
+import RecuperarContrasena from "./assets/pages/recuperarContrasena";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <Routes>
+      <Route element={<Layout />}>
 
-      <div className="ticks"></div>
+        <Route path={RUTAS.INICIO} element={<Home />} />
+        <Route path={RUTAS.GALERIA} element={<Galeria />} />
+        <Route path={RUTAS.NOSOTROS} element={<QuienesSomos />} />
+        <Route path={RUTAS.CONTACTO} element={<Contacto />} />
+        <Route path={RUTAS.LOGIN} element={<Login />} />
+        <Route path={RUTAS.REGISTRO} element={<Registro />} />
+        <Route path={RUTAS.RESTABLECER_CONTRASENA} element={<RestablecerContrasena />}/>
+        <Route path={RUTAS.RECUPERAR_CONTRASENA} element={<RecuperarContrasena />}/>
+        <Route element={<RutaPrivada />}>
+          <Route path={RUTAS.PAGO_RESULTADO} element={<ResultadoPago />} />
+          <Route
+            path={RUTAS.RESERVAS}
+            element={<Reservas />}
+          />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <Route
+            path={RUTAS.MIS_RESERVAS}
+            element={<MisReservas />}
+          />
+        </Route>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <Route element={<RutaAdmin />}>
+          <Route path={RUTAS.ADMIN} element={<AdminInicio />} />
+          <Route path={RUTAS.ADMIN_USUARIOS} element={<AdminUsuarios />} />
+          <Route path={RUTAS.ADMIN_RESERVAS} element={<AdminReservas />} />
+          <Route path={RUTAS.ADMIN_MESAS} element={<AdminMesas />} />
+          <Route path={RUTAS.ADMIN_RESENAS} element={<AdminResenas />} />
+        </Route>
+
+        <Route path="*" element={<NoEncontrada />} />
+
+      </Route>
+    </Routes>
+  );
 }
 
-export default App
+export default App;
