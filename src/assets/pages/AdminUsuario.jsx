@@ -295,7 +295,7 @@ const confirmarEliminacion = async () => {
 
 const renderEstado = (usuario) => (
     <span
-    className={`shrink-0 rounded-full px-3 py-1 text-sm inline-block px-4 text-base font-semibold capitalize ${
+    className={`shrink-0 inline-block rounded-full px-3 py-1 text-sm font-semibold capitalize ${
         usuario.estado === "activo"
         ? "bg-green-100 text-green-700"
         : "bg-red-100 text-red-700"
@@ -309,12 +309,15 @@ const renderAcciones = (usuario, contenedor) => {
     const esUsuarioLogueado = esMiCuenta(usuario);
     const procesando = usuarioProcesando === usuario._id;
 
+    const claseBoton =
+        "btn flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-2 min-w-0 min-h-11 !px-1 !py-2 lg:!px-3 !text-xs lg:!text-sm !leading-tight !tracking-normal";
+
     return (
     <div className={contenedor}>
         <button
         type="button"
         onClick={() => abrirModal(usuario)}
-        className="btn btn-solido min-h-11 justify-center gap-2 px-2 sm:px-3 text-sm"
+        className={`${claseBoton} btn-solido`}
         >
         <i className="fa-solid fa-pen" aria-hidden="true"></i> Editar
         </button>
@@ -323,8 +326,12 @@ const renderAcciones = (usuario, contenedor) => {
         type="button"
         onClick={() => manejarCambioEstado(usuario)}
         disabled={esUsuarioLogueado || procesando}
-        className="btn min-h-11 justify-center gap-2 px-2 sm:px-3 text-sm border border-oro/40 text-oro-claro hover:bg-oro hover:text-black disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-oro-claro disabled:cursor-not-allowed"
+        className={`${claseBoton} border border-oro/40 text-oro-claro hover:bg-oro hover:text-black disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-oro-claro disabled:cursor-not-allowed`}
         >
+        <i
+            className={`fa-solid ${usuario.estado === "activo" ? "fa-ban" : "fa-rotate-left"}`}
+            aria-hidden="true"
+        ></i>{" "}
         {procesando
             ? "Procesando..."
             : usuario.estado === "activo"
@@ -336,7 +343,7 @@ const renderAcciones = (usuario, contenedor) => {
         type="button"
         onClick={() => abrirConfirmacionEliminacion(usuario)}
         disabled={esUsuarioLogueado || procesando || eliminando}
-        className="btn min-h-11 justify-center gap-2 px-2 sm:px-3 text-sm border border-red-400/60 text-red-300 hover:bg-red-600 hover:border-red-600 hover:text-black disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:border-red-400/60 disabled:hover:text-red-300 disabled:cursor-not-allowed"
+        className={`${claseBoton} border border-red-400/60 text-red-300 hover:bg-red-600 hover:border-red-600 hover:text-black disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:border-red-400/60 disabled:hover:text-red-300 disabled:cursor-not-allowed`}
         >
         <i className="fa-solid fa-trash" aria-hidden="true"></i> Eliminar
         </button>
