@@ -44,6 +44,15 @@ El proyecto se comunica con una API REST desarrollada con Node.js y Express, que
 
 ---
 
+### Página de inicio
+![Página de inicio](./screenshots/Inicio.jpeg)
+
+### Reservas
+![Página de reservas](./screenshots/reservas.png)
+
+### Panel de administración
+![Panel de Gestion de reservas](./screenshots/gestion_de_reservas.jpeg)
+
 ## 🛠️ Tecnologías utilizadas
 
 | Tecnología | Versión | Uso |
@@ -112,6 +121,22 @@ El proyecto se comunica con una API REST desarrollada con Node.js y Express, que
 - Administración de mesas.
 - Gestión de reseñas y su visibilidad.
 - Consulta de estadísticas y resumen de valoraciones.
+
+🛡️ Usuario administrador
+
+Para probar las funcionalidades del panel de administración, es necesario crear un usuario administrador.
+
+El backend incluye un comando para generar este usuario:
+
+pnpm seed:admin
+
+Antes de ejecutarlo, asegurarse de haber configurado las variables de entorno necesarias en el archivo .env, especialmente MONGO_URI y ADMIN_PASSWORD.
+
+Una vez creado, se puede iniciar sesión desde el frontend utilizando el correo y la contraseña configurados para el administrador.
+
+El usuario administrador cuenta con permisos para acceder al panel de administración y gestionar usuarios, reservas, mesas y reseñas.
+
+Importante: Las credenciales del administrador se configuran en el backend y no deben publicarse en el repositorio.
 
 ### 🏠 Secciones institucionales
 
@@ -252,6 +277,7 @@ El frontend está desplegado en **Vercel**.
 
 - **Aplicación:** https://table-up-frontend.vercel.app
 - **Backend:** https://tableup-backend.onrender.com
+- [![Trello](https://img.shields.io/badge/Trello-Tablero-0052CC?logo=trello&logoColor=white)](https://trello.com/b/BJ9f704B/tableup)
 
 Para generar una compilación de producción:
 
